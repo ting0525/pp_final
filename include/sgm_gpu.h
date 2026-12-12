@@ -35,6 +35,7 @@ struct GpuBenchResult {
     TimingStats agg_horiz, agg_vert_diag, agg_total, full_pipeline;
     double empty_launch_us = 0;
     std::size_t gpu_mem_bytes = 0;
+    std::size_t launch_count = 0;  // Vertical and diagonal cooperative launches per iteration.
 };
 
 double measure_empty_kernel_launch_us(int warmup = 100, int iters = 1000);
@@ -47,5 +48,9 @@ void sgm_v2a_gpu(const GrayImage& left, const GrayImage& right, const SgmParams&
                  SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res);
 void sgm_v2b_gpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
                  SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res);
+void sgm_v2c_gpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
+                 SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res);
 void sgm_v3_gpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
                 SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res);
+void sgm_v3c_gpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
+                 SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res);

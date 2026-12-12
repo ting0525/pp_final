@@ -4,14 +4,6 @@ namespace {
 
 using namespace sgm_gpu_detail;
 
-struct MaterializedCost {
-    const std::uint8_t* volume;
-
-    __device__ __forceinline__ std::uint8_t operator()(std::size_t, int, int, std::size_t offset) const {
-        return volume[offset];
-    }
-};
-
 template <int DIR_Y, int D_VAL, int COLS_PAR>
 __global__ void sweep_merged_v2_kernel(const std::uint8_t* __restrict__ C,
                                       std::uint16_t* __restrict__ S,

@@ -10,3 +10,7 @@ std::vector<std::uint8_t> sgm_aggregate_1d_line(const std::vector<std::uint8_t>&
 
 void sgm_v0_cpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
                 SgmOutputs& out, StageTimings* timings = nullptr);
+
+void sgm_v4_cpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
+                SgmOutputs& out, StageTimings* timings = nullptr, int num_threads = 0);
+bool sgm_v4_uses_avx512(const SgmParams& params);

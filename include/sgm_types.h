@@ -32,6 +32,7 @@ struct StageTimings {
     double agg_vert_diag_ms = 0, agg_total_ms = 0, wta_lr_ms = 0;
     double d2h_ms = 0, total_ms = 0;
     std::size_t gpu_mem_bytes = 0;
+    int cpu_threads = 1;  // Actual team size in the CPU cost stage.
 };
 
 struct DiffReport {

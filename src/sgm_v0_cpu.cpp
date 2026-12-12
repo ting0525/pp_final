@@ -1,87 +1,28 @@
-#include "sgm_cpu.h"
-
-#include <algorithm>
-#include <chrono>
-#include <cstdlib>
-#include <limits>
-#include <stdexcept>
+#include "sgm_cpu_common.h"
 
 namespace {
 
-using Clock = std::chrono::steady_clock;
-
-double elapsed_ms(Clock::time_point start, Clock::time_point end) {
-    return std::chrono::duration<double, std::milli>(end - start).count();
-}
-
-void validate_recurrence(int D, int P1, int P2) {
-    constexpr int max_penalty = std::numeric_limits<std::int32_t>::max() - 255;
-    if (D <= 0 || P1 < 0 || P2 < 0 || P1 > max_penalty || P2 > max_penalty) {
-        throw std::invalid_argument("Expected positive D and nonnegative penalties that fit the recurrence");
-    }
-}
+using namespace sgm_cpu_detail;
 
 void aggregate_step(const std::uint8_t* cost, const std::uint8_t* previous,
                     std::uint8_t* current, int D, int P1, int P2) {
-    const std::int32_t minimum = *std::min_element(previous, previous + D);
+    const int minimum = *std::min_element(previous, previous + D);
     for (int d = 0; d < D; ++d) {
-        std::int32_t best = std::min<std::int32_t>(previous[d], minimum + P2);
-        if (d > 0) {
-            best = std::min<std::int32_t>(best, previous[d - 1] + P1);
-        }
-        if (d + 1 < D) {
-            best = std::min<std::int32_t>(best, previous[d + 1] + P1);
-        }
-        current[d] = static_cast<std::uint8_t>(cost[d] + (best - minimum));
+        current[d] = scalar_path_value(cost[d], previous, d, D, P1, minimum + P2, minimum);
     }
 }
 
 void census(const GrayImage& image, std::vector<std::uint64_t>& output) {
-    const int width = image.width;
     output.assign(image.data.size(), 0);
     for (int y = CENSUS_RY; y < image.height - CENSUS_RY; ++y) {
-        for (int x = CENSUS_RX; x < width - CENSUS_RX; ++x) {
-            const std::size_t pixel = static_cast<std::size_t>(y) * width + x;
-            const auto center = image.data[pixel];
-            std::uint64_t code = 0;
-            for (int dy = -CENSUS_RY; dy <= CENSUS_RY; ++dy) {
-                const std::size_t row = static_cast<std::size_t>(y + dy) * width;
-                for (int dx = -CENSUS_RX; dx <= CENSUS_RX; ++dx) {
-                    if (dx != 0 || dy != 0) {
-                        code = (code << 1) | (image.data[row + (x + dx)] < center);
-                    }
-                }
-            }
-            output[pixel] = code;
-        }
+        census_row(image, output, y);
     }
-}
-
-std::uint8_t hamming_cost(std::uint64_t bits) {
-#if defined(__GNUC__) || defined(__clang__)
-    return static_cast<std::uint8_t>(__builtin_popcountll(bits));
-#else
-    std::uint8_t count = 0;
-    while (bits != 0) {
-        bits &= bits - 1;
-        ++count;
-    }
-    return count;
-#endif
 }
 
 void build_cost(int width, int height, int D, SgmOutputs& out) {
     out.cost.assign(out.censusL.size() * D, MAX_CENSUS_COST);
     for (int y = 0; y < height; ++y) {
-        const std::size_t row = static_cast<std::size_t>(y) * width;
-        for (int x = 0; x < width; ++x) {
-            const std::size_t pixel = row + x;
-            const auto left = out.censusL[pixel];
-            const int last = std::min(D - 1, x);
-            for (int d = 0; d <= last; ++d) {
-                out.cost[pixel * D + d] = hamming_cost(left ^ out.censusR[pixel - d]);
-            }
-        }
+        build_cost_row(width, D, out, y);
     }
 }
 
@@ -129,38 +70,7 @@ void select_disparities(int width, int height, int D, SgmOutputs& out) {
     out.dispR.resize(out.censusL.size());
     out.dispLR.resize(out.censusL.size());
     for (int y = 0; y < height; ++y) {
-        const std::size_t row = static_cast<std::size_t>(y) * width;
-        for (int x = 0; x < width; ++x) {
-            const std::size_t pixel = row + x;
-            int left_d = 0;
-            auto left_min = out.S[pixel * D];
-            const int last_left = std::min(D - 1, x);
-            for (int d = 1; d <= last_left; ++d) {
-                const auto score = out.S[pixel * D + d];
-                if (score < left_min) {
-                    left_min = score;
-                    left_d = d;
-                }
-            }
-            out.dispL[pixel] = static_cast<std::int16_t>(left_d);
-
-            int right_d = 0;
-            auto right_min = out.S[pixel * D];
-            const int last_right = std::min(D - 1, width - 1 - x);
-            for (int d = 1; d <= last_right; ++d) {
-                const auto score = out.S[(pixel + d) * D + d];
-                if (score < right_min) {
-                    right_min = score;
-                    right_d = d;
-                }
-            }
-            out.dispR[pixel] = static_cast<std::int16_t>(right_d);
-        }
-        for (int x = 0; x < width; ++x) {
-            const std::size_t pixel = row + x;
-            const auto d = out.dispL[pixel];
-            out.dispLR[pixel] = std::abs(d - out.dispR[pixel - d]) <= 1 ? d : -1;
-        }
+        select_disparities_row(width, D, out, y);
     }
 }
 
@@ -191,24 +101,7 @@ std::vector<std::uint8_t> sgm_aggregate_1d_line(const std::vector<std::uint8_t>&
 void sgm_v0_cpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
                 SgmOutputs& out, StageTimings* timings) {
     const auto start = Clock::now();
-    validate_recurrence(params.D, params.P1, params.P2);
-    if (params.D - 1 > std::numeric_limits<std::int16_t>::max()) {
-        throw std::invalid_argument("D exceeds the int16 disparity range");
-    }
-    if (params.num_paths != 4 && params.num_paths != 8) {
-        throw std::invalid_argument("Number of paths must be 4 or 8");
-    }
-    if (left.width <= 0 || left.height <= 0 || left.width != right.width || left.height != right.height ||
-        static_cast<std::size_t>(left.width) > std::numeric_limits<std::size_t>::max() / left.height) {
-        throw std::invalid_argument("Input images must have matching, positive dimensions");
-    }
-    const std::size_t pixels = static_cast<std::size_t>(left.width) * left.height;
-    if (left.data.size() != pixels || right.data.size() != pixels) {
-        throw std::invalid_argument("Input data sizes must match image dimensions");
-    }
-    if (pixels > out.S.max_size() / params.D || pixels > out.cost.max_size() / params.D) {
-        throw std::length_error("Cost volume is too large");
-    }
+    validate_inputs(left, right, params, out);
 
     StageTimings measured;
     const auto census_start = Clock::now();
@@ -219,8 +112,6 @@ void sgm_v0_cpu(const GrayImage& left, const GrayImage& right, const SgmParams& 
     const auto agg_start = Clock::now();
     out.S.assign(out.cost.size(), 0);
     std::vector<std::uint8_t> scratch(static_cast<std::size_t>(2) * params.D);
-    const int directions[][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1},
-                                 {1, 1}, {-1, 1}, {1, -1}, {-1, -1}};
     for (int i = 0; i < 2; ++i) {
         aggregate_direction(left.width, left.height, directions[i][0], directions[i][1], params, out, scratch);
     }

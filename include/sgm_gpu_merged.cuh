@@ -4,6 +4,96 @@
 
 namespace sgm_gpu_detail {
 
+struct MaterializedCost {
+    const std::uint8_t* volume;
+
+    __device__ __forceinline__ std::uint8_t operator()(std::size_t, int, int, std::size_t offset) const {
+        return volume[offset];
+    }
+};
+
+struct CensusCost {
+    const std::uint64_t* left;
+    const std::uint64_t* right;
+
+    __device__ __forceinline__ std::uint8_t operator()(std::size_t row, int gx, int d, std::size_t) const {
+        // Disparity lanes share the left descriptor and read contiguous right descriptors.
+        return static_cast<std::uint8_t>(
+            gx < d ? MAX_CENSUS_COST : __popcll(__ldg(&left[row + gx]) ^ __ldg(&right[row + gx - d])));
+    }
+};
+
+template <int D_VAL>
+static __global__ void aggregate_v3_horiz_kernel(const std::uint64_t* __restrict__ censusL,
+                                                 const std::uint64_t* __restrict__ censusR,
+                                                 std::uint16_t* __restrict__ S,
+                                                 int W, int H, int dx, int P1, int P2) {
+    constexpr int NUM_WARPS = D_VAL / 32;
+    __shared__ int sh_L[2][D_VAL + 2];
+    __shared__ int warp_mins[2][NUM_WARPS];
+
+    const int y = static_cast<int>(blockIdx.x);
+    if (y >= H) {
+        return;
+    }
+    const int d = static_cast<int>(threadIdx.x);
+    const int wid = d / 32;
+    const int lane = d % 32;
+    const auto row = static_cast<std::size_t>(y) * W;
+    const CensusCost cost_at{censusL, censusR};
+    int x = dx > 0 ? 0 : W - 1;
+
+    if (d == 0) {
+        sh_L[0][0] = sh_L[1][0] = INF_PEN;
+        sh_L[0][D_VAL + 1] = sh_L[1][D_VAL + 1] = INF_PEN;
+    }
+
+    auto offset = (row + x) * D_VAL + d;
+    int curL = cost_at(row, x, d, offset);
+    S[offset] += static_cast<std::uint16_t>(curL);
+    sh_L[0][d + 1] = curL;
+    int reduced = warp_min(curL);
+    if (lane == 0) {
+        warp_mins[0][wid] = reduced;
+    }
+    __syncthreads();
+
+    int prev_b = 0;
+    for (x += dx; x >= 0 && x < W; x += dx) {
+        const int cur_b = prev_b ^ 1;
+        int m = warp_mins[prev_b][0];
+        #pragma unroll
+        for (int w = 1; w < NUM_WARPS; ++w) {
+            m = min(m, warp_mins[prev_b][w]);
+        }
+        const int p_same = sh_L[prev_b][d + 1];
+        const int p_m1 = sh_L[prev_b][d] + P1;
+        const int p_p1 = sh_L[prev_b][d + 2] + P1;
+        const int best = min(min(p_same, m + P2), min(p_m1, p_p1));
+        offset = (row + x) * D_VAL + d;
+        const auto cur_cost = cost_at(row, x, d, offset);
+        // Narrow before reusing the path value, as in V0 and V1b.
+        curL = static_cast<std::uint8_t>(cur_cost + (best - m));
+        S[offset] += static_cast<std::uint16_t>(curL);
+        sh_L[cur_b][d + 1] = curL;
+        reduced = warp_min(curL);
+        if (lane == 0) {
+            warp_mins[cur_b][wid] = reduced;
+        }
+        __syncthreads();
+        prev_b = cur_b;
+    }
+}
+
+template <int D>
+void launch_v3_horiz(const std::uint64_t* censusL, const std::uint64_t* censusR, std::uint16_t* S,
+                    int W, int H, int P1, int P2) {
+    aggregate_v3_horiz_kernel<D><<<H, D>>>(censusL, censusR, S, W, H, 1, P1, P2);
+    CUDA_CHECK(cudaGetLastError());
+    aggregate_v3_horiz_kernel<D><<<H, D>>>(censusL, censusR, S, W, H, -1, P1, P2);
+    CUDA_CHECK(cudaGetLastError());
+}
+
 template <int D>
 __device__ __forceinline__ void store_merged_path(std::uint8_t* sh_L, std::uint8_t* sh_wmin,
                                                  std::size_t slot, int d, std::uint8_t value) {
