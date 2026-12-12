@@ -10,7 +10,7 @@ IMAGE_OBJECT := $(BUILD_DIR)/src/image_io.o
 CLI_OBJECT := $(BUILD_DIR)/src/main_cpu.o
 TEST_OBJECT := $(BUILD_DIR)/tests/test_unit.o
 HALF_OBJECT := $(BUILD_DIR)/tools/make_half.o
-GPU_OBJECTS := $(BUILD_DIR)/src/main_gpu.o $(BUILD_DIR)/src/sgm_v1_gpu.o
+GPU_OBJECTS := $(BUILD_DIR)/src/main_gpu.o $(BUILD_DIR)/src/sgm_v1_gpu.o $(BUILD_DIR)/src/sgm_v2_gpu.o
 OBJECTS := $(CPU_OBJECT) $(IMAGE_OBJECT) $(CLI_OBJECT) $(TEST_OBJECT) $(HALF_OBJECT) $(GPU_OBJECTS)
 
 .PHONY: all cpu gpu test make_half clean

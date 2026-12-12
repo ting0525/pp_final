@@ -12,9 +12,10 @@
 namespace {
 
 constexpr char usage[] =
-    "Usage: sgm_gpu --version v1a|v1b --left <path> --right <path> --D 64|128|256 "
-    "[--paths 8|4] [--warmup 5] [--iters 20] [--verify] "
+    "Usage: sgm_gpu --version v1a|v1b|v2a|v2b --left <path> --right <path> --D 64|128|256 "
+    "[--paths 8|4] [--K 8] [--Wb 32] [--warmup 5] [--iters 20] [--verify] "
     "[--gt <path>] [--gt-scale <float>] [--empty-launch]\n"
+    "       v2a forces K=1. v2a and v2b require --paths 8.\n"
     "       sgm_gpu --empty-launch\n";
 
 struct Options {
@@ -25,6 +26,8 @@ struct Options {
     float gt_scale = 4.0f;
     bool verify = false;
     bool empty_launch = false;
+
+    bool is_v2() const { return version == "v2a" || version == "v2b"; }
 };
 
 int parse_int(std::string_view text, std::string_view option) {
@@ -66,6 +69,10 @@ Options parse_options(int argc, char* argv[]) {
             have_D = true;
         } else if (option == "--paths") {
             options.params.num_paths = parse_int(value, option);
+        } else if (option == "--K") {
+            options.bench.K = parse_int(value, option);
+        } else if (option == "--Wb") {
+            options.bench.Wb = parse_int(value, option);
         } else if (option == "--warmup") {
             options.bench.warmup = parse_int(value, option);
         } else if (option == "--iters") {
@@ -85,14 +92,25 @@ Options parse_options(int argc, char* argv[]) {
     if (options.version.empty() || options.left.empty() || options.right.empty() || !have_D) {
         throw std::invalid_argument("--version, --left, --right, and --D are required");
     }
-    if (options.version != "v1a" && options.version != "v1b") {
-        throw std::invalid_argument("--version must be v1a or v1b");
+    if (options.version != "v1a" && options.version != "v1b" && !options.is_v2()) {
+        throw std::invalid_argument("--version must be v1a, v1b, v2a, or v2b");
     }
     if (options.params.D != 64 && options.params.D != 128 && options.params.D != 256) {
         throw std::invalid_argument("--D must be 64, 128, or 256");
     }
     if (options.params.num_paths != 4 && options.params.num_paths != 8) {
         throw std::invalid_argument("--paths must be 4 or 8");
+    }
+    if (options.is_v2()) {
+        if (options.params.num_paths != 8) {
+            throw std::invalid_argument("GPU V2 requires --paths 8");
+        }
+        if (options.version == "v2a") {
+            options.bench.K = 1;
+        }
+        if (options.bench.K <= 0 || options.bench.Wb <= 0) {
+            throw std::invalid_argument("--K and --Wb must be positive for GPU V2");
+        }
     }
     if (options.bench.warmup < 0 || options.bench.iters <= 0) {
         throw std::invalid_argument("--warmup must be nonnegative and --iters must be positive");
@@ -127,6 +145,12 @@ void print_benchmark(const GrayImage& image, const Options& options, const GpuBe
               << "d2h_ms=" << times.d2h_ms << '\n'
               << "total_ms=" << times.total_ms << '\n'
               << "throughput_g_updates_per_s=" << throughput << '\n';
+    if (options.is_v2()) {
+        const auto batches = static_cast<std::size_t>((image.height - 1) / options.bench.K + 1);
+        std::cout << "K=" << options.bench.K << '\n'
+                  << "Wb=" << options.bench.Wb << '\n'
+                  << "launch_count=" << 2 * batches << '\n';
+    }
     print_stats("agg_horiz", result.agg_horiz);
     print_stats("agg_vert_diag", result.agg_vert_diag);
     print_stats("agg_total", result.agg_total);
@@ -199,7 +223,14 @@ int main(int argc, char* argv[]) {
         const auto right = load_gray(options.right);
         SgmOutputs output;
         GpuBenchResult result;
-        const auto run = options.version == "v1a" ? sgm_v1a_gpu : sgm_v1b_gpu;
+        auto run = sgm_v1b_gpu;
+        if (options.version == "v1a") {
+            run = sgm_v1a_gpu;
+        } else if (options.version == "v2a") {
+            run = sgm_v2a_gpu;
+        } else if (options.version == "v2b") {
+            run = sgm_v2b_gpu;
+        }
         run(left, right, options.params, options.verify || !options.gt.empty() ? &output : nullptr,
             options.bench, result);
         if (options.empty_launch) {
