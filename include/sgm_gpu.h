@@ -47,3 +47,5 @@ void sgm_v2a_gpu(const GrayImage& left, const GrayImage& right, const SgmParams&
                  SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res);
 void sgm_v2b_gpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
                  SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res);
+void sgm_v3_gpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
+                SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res);

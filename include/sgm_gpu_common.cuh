@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <array>
 #include <limits>
+#include <optional>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -281,14 +282,17 @@ inline std::size_t validate_image_sizes(const GrayImage& left, const GrayImage& 
 
 enum StageBoundary { Start, CensusEnd, CostEnd, MemsetEnd, HorizEnd, AggEnd, End, BoundaryCount };
 
-template <typename CostT, typename SumT, int D, typename LaunchVertDiag>
+template <typename CostT, typename SumT, int D, bool MaterializeCost = true,
+          typename LaunchVertDiag, typename LaunchHoriz = std::nullptr_t>
 void run_gpu_pipeline(const GrayImage& left, const GrayImage& right, const SgmParams& params,
                       SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res,
-                      std::size_t pixels, std::size_t boundary_bytes, LaunchVertDiag launch_vert_diag) {
+                      std::size_t pixels, std::size_t boundary_bytes, LaunchVertDiag launch_vert_diag,
+                      [[maybe_unused]] LaunchHoriz launch_horiz = nullptr) {
     const int W = left.width;
     const int H = left.height;
     constexpr std::size_t pixel_bytes = 2 * sizeof(std::uint8_t) + 2 * sizeof(std::uint64_t) +
-                                         3 * sizeof(std::int16_t) + D * (sizeof(CostT) + sizeof(SumT));
+                                         3 * sizeof(std::int16_t) + D * sizeof(SumT) +
+                                         (MaterializeCost ? D * sizeof(CostT) : 0);
     if (pixels > (std::numeric_limits<std::size_t>::max() - boundary_bytes) / pixel_bytes) {
         throw std::length_error("GPU buffer sizes overflow size_t");
     }
@@ -297,11 +301,15 @@ void run_gpu_pipeline(const GrayImage& left, const GrayImage& right, const SgmPa
     const std::size_t volume = pixels * D;
     const DeviceBuffer<std::uint8_t> d_imgL(pixels), d_imgR(pixels);
     const DeviceBuffer<std::uint64_t> d_censusL(pixels), d_censusR(pixels);
-    const DeviceBuffer<CostT> d_cost(volume);
+    std::optional<DeviceBuffer<CostT>> d_cost;
+    std::size_t cost_bytes = 0;
+    if constexpr (MaterializeCost) {
+        cost_bytes = d_cost.emplace(volume).bytes();
+    }
     const DeviceBuffer<SumT> d_S(volume);
     const DeviceBuffer<std::int16_t> d_dispL(pixels), d_dispR(pixels), d_dispLR(pixels);
     res.gpu_mem_bytes = d_imgL.bytes() + d_imgR.bytes() + d_censusL.bytes() + d_censusR.bytes() +
-                        d_cost.bytes() + d_S.bytes() + d_dispL.bytes() + d_dispR.bytes() +
+                        cost_bytes + d_S.bytes() + d_dispL.bytes() + d_dispR.bytes() +
                         d_dispLR.bytes() + boundary_bytes;
 
     CudaEventTimer copy_start, copy_end;
@@ -315,7 +323,6 @@ void run_gpu_pipeline(const GrayImage& left, const GrayImage& right, const SgmPa
 
     const dim3 image_block(16, 16);
     const dim3 image_grid((W - 1) / 16 + 1, std::min((H - 1) / 16 + 1, 65535));
-    const dim3 cost_grid(W, std::min(H, 65535));
     constexpr int output_threads = 256;
     const auto output_blocks = static_cast<unsigned>(
         std::min<std::size_t>((pixels - 1) / output_threads + 1, std::numeric_limits<int>::max()));
@@ -336,15 +343,27 @@ void run_gpu_pipeline(const GrayImage& left, const GrayImage& right, const SgmPa
         census_9x7_kernel<<<image_grid, image_block>>>(d_imgR.data(), d_censusR.data(), W, H);
         CUDA_CHECK(cudaGetLastError());
         mark(CensusEnd);
-        cost_hamming_kernel<<<cost_grid, D>>>(d_censusL.data(), d_censusR.data(), d_cost.data(), W, H, D);
-        CUDA_CHECK(cudaGetLastError());
-        mark(CostEnd);
+        if constexpr (MaterializeCost) {
+            const dim3 cost_grid(W, std::min(H, 65535));
+            cost_hamming_kernel<<<cost_grid, D>>>(
+                d_censusL.data(), d_censusR.data(), d_cost->data(), W, H, D);
+            CUDA_CHECK(cudaGetLastError());
+            mark(CostEnd);
+        }
         CUDA_CHECK(cudaMemsetAsync(d_S.data(), 0, d_S.bytes()));
         mark(MemsetEnd);
-        launch_v1_path<CostT, SumT, D>(d_cost.data(), d_S.data(), W, H, 0, H, P1, params.P2);
-        launch_v1_path<CostT, SumT, D>(d_cost.data(), d_S.data(), W, H, 1, H, P1, params.P2);
+        if constexpr (MaterializeCost) {
+            launch_v1_path<CostT, SumT, D>(d_cost->data(), d_S.data(), W, H, 0, H, P1, params.P2);
+            launch_v1_path<CostT, SumT, D>(d_cost->data(), d_S.data(), W, H, 1, H, P1, params.P2);
+        } else {
+            launch_horiz(d_censusL.data(), d_censusR.data(), d_S.data(), P1, params.P2);
+        }
         mark(HorizEnd);
-        launch_vert_diag(d_cost.data(), d_S.data(), P1, params.P2);
+        if constexpr (MaterializeCost) {
+            launch_vert_diag(d_cost->data(), d_S.data(), P1, params.P2);
+        } else {
+            launch_vert_diag(d_censusL.data(), d_censusR.data(), d_S.data(), P1, params.P2);
+        }
         mark(AggEnd);
         if (compute_outputs) {
             wta_left_right_kernel<<<output_blocks, output_threads>>>(
@@ -369,14 +388,21 @@ void run_gpu_pipeline(const GrayImage& left, const GrayImage& right, const SgmPa
     };
     StageSamples census{Start, CensusEnd, {}}, cost{CensusEnd, CostEnd, {}},
         horiz{MemsetEnd, HorizEnd, {}}, vert_diag{HorizEnd, AggEnd, {}},
-        agg{CostEnd, AggEnd, {}}, wta{AggEnd, End, {}}, full{Start, End, {}};
-    const std::array samples{&census, &cost, &horiz, &vert_diag, &agg, &wta, &full};
+        agg{MaterializeCost ? CostEnd : CensusEnd, AggEnd, {}}, wta{AggEnd, End, {}},
+        full{Start, End, {}};
+    const std::array samples{&census, &horiz, &vert_diag, &agg, &wta, &full};
+    if constexpr (MaterializeCost) {
+        cost.ms.reserve(cfg.iters);
+    }
     for (auto* sample : samples) {
         sample->ms.reserve(cfg.iters);
     }
     for (int i = 0; i < cfg.iters; ++i) {
         pipeline(&events);
         events[End].synchronize();
+        if constexpr (MaterializeCost) {
+            cost.ms.push_back(events[cost.begin].elapsed_ms(events[cost.end]));
+        }
         for (auto* sample : samples) {
             sample->ms.push_back(events[sample->begin].elapsed_ms(events[sample->end]));
         }
@@ -386,7 +412,7 @@ void run_gpu_pipeline(const GrayImage& left, const GrayImage& right, const SgmPa
     res.agg_total = agg.stats();
     res.full_pipeline = full.stats();
     stages.census_ms = census.stats().median_ms;
-    stages.cost_ms = cost.stats().median_ms;
+    stages.cost_ms = MaterializeCost ? cost.stats().median_ms : 0.0;
     stages.agg_horiz_ms = res.agg_horiz.median_ms;
     stages.agg_vert_diag_ms = res.agg_vert_diag.median_ms;
     stages.agg_total_ms = res.agg_total.median_ms;
@@ -407,7 +433,11 @@ void run_gpu_pipeline(const GrayImage& left, const GrayImage& right, const SgmPa
         if (out != nullptr) {
             download(d_censusL, out->censusL);
             download(d_censusR, out->censusR);
-            download(d_cost, out->cost);
+            if constexpr (MaterializeCost) {
+                download(*d_cost, out->cost);
+            } else {
+                out->cost.clear();
+            }
             download(d_S, out->S);
             download(d_dispR, out->dispR);
         }

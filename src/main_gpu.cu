@@ -12,10 +12,10 @@
 namespace {
 
 constexpr char usage[] =
-    "Usage: sgm_gpu --version v1a|v1b|v2a|v2b --left <path> --right <path> --D 64|128|256 "
+    "Usage: sgm_gpu --version v1a|v1b|v2a|v2b|v3 --left <path> --right <path> --D 64|128|256 "
     "[--paths 8|4] [--K 8] [--Wb 32] [--warmup 5] [--iters 20] [--verify] "
     "[--gt <path>] [--gt-scale <float>] [--empty-launch]\n"
-    "       v2a forces K=1. v2a and v2b require --paths 8.\n"
+    "       v2a forces K=1. v2a, v2b, and v3 require --paths 8.\n"
     "       sgm_gpu --empty-launch\n";
 
 struct Options {
@@ -27,7 +27,7 @@ struct Options {
     bool verify = false;
     bool empty_launch = false;
 
-    bool is_v2() const { return version == "v2a" || version == "v2b"; }
+    bool uses_tiled_sweep() const { return version == "v2a" || version == "v2b" || version == "v3"; }
 };
 
 int parse_int(std::string_view text, std::string_view option) {
@@ -92,8 +92,8 @@ Options parse_options(int argc, char* argv[]) {
     if (options.version.empty() || options.left.empty() || options.right.empty() || !have_D) {
         throw std::invalid_argument("--version, --left, --right, and --D are required");
     }
-    if (options.version != "v1a" && options.version != "v1b" && !options.is_v2()) {
-        throw std::invalid_argument("--version must be v1a, v1b, v2a, or v2b");
+    if (options.version != "v1a" && options.version != "v1b" && !options.uses_tiled_sweep()) {
+        throw std::invalid_argument("--version must be v1a, v1b, v2a, v2b, or v3");
     }
     if (options.params.D != 64 && options.params.D != 128 && options.params.D != 256) {
         throw std::invalid_argument("--D must be 64, 128, or 256");
@@ -101,15 +101,16 @@ Options parse_options(int argc, char* argv[]) {
     if (options.params.num_paths != 4 && options.params.num_paths != 8) {
         throw std::invalid_argument("--paths must be 4 or 8");
     }
-    if (options.is_v2()) {
+    if (options.uses_tiled_sweep()) {
+        const std::string gpu = options.version == "v3" ? "GPU V3" : "GPU V2";
         if (options.params.num_paths != 8) {
-            throw std::invalid_argument("GPU V2 requires --paths 8");
+            throw std::invalid_argument(gpu + " requires --paths 8");
         }
         if (options.version == "v2a") {
             options.bench.K = 1;
         }
         if (options.bench.K <= 0 || options.bench.Wb <= 0) {
-            throw std::invalid_argument("--K and --Wb must be positive for GPU V2");
+            throw std::invalid_argument("--K and --Wb must be positive for " + gpu);
         }
     }
     if (options.bench.warmup < 0 || options.bench.iters <= 0) {
@@ -145,7 +146,7 @@ void print_benchmark(const GrayImage& image, const Options& options, const GpuBe
               << "d2h_ms=" << times.d2h_ms << '\n'
               << "total_ms=" << times.total_ms << '\n'
               << "throughput_g_updates_per_s=" << throughput << '\n';
-    if (options.is_v2()) {
+    if (options.uses_tiled_sweep()) {
         const auto batches = static_cast<std::size_t>((image.height - 1) / options.bench.K + 1);
         std::cout << "K=" << options.bench.K << '\n'
                   << "Wb=" << options.bench.Wb << '\n'
@@ -171,7 +172,7 @@ void print_metrics(const EvalMetrics& metrics) {
               << "bad2_lr_pct=" << metrics.bad2_lr_pct << '\n';
 }
 
-bool verify_outputs(const SgmOutputs& ref, const SgmOutputs& got) {
+bool verify_outputs(const SgmOutputs& ref, const SgmOutputs& got, const Options& options) {
     bool exact = true;
     auto compare = [&](std::string_view label, const auto& expected, const auto& actual) {
         const auto diff = diff_vectors(expected, actual);
@@ -185,7 +186,11 @@ bool verify_outputs(const SgmOutputs& ref, const SgmOutputs& got) {
     };
     compare("censusL", ref.censusL, got.censusL);
     compare("censusR", ref.censusR, got.censusR);
-    compare("cost", ref.cost, got.cost);
+    if (options.version == "v3") {
+        std::cout << "diff_cost=skipped\n";
+    } else {
+        compare("cost", ref.cost, got.cost);
+    }
     compare("S", ref.S, got.S);
     compare("dispL", ref.dispL, got.dispL);
     compare("dispR", ref.dispR, got.dispR);
@@ -230,6 +235,8 @@ int main(int argc, char* argv[]) {
             run = sgm_v2a_gpu;
         } else if (options.version == "v2b") {
             run = sgm_v2b_gpu;
+        } else if (options.version == "v3") {
+            run = sgm_v3_gpu;
         }
         run(left, right, options.params, options.verify || !options.gt.empty() ? &output : nullptr,
             options.bench, result);
@@ -241,7 +248,7 @@ int main(int argc, char* argv[]) {
         if (options.verify) {
             SgmOutputs reference;
             sgm_v0_cpu(left, right, options.params, reference);
-            exact = verify_outputs(reference, output);
+            exact = verify_outputs(reference, output, options);
         }
         if (!options.gt.empty()) {
             const auto gt = load_ground_truth(options.gt, options.gt_scale);
