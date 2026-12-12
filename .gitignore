@@ -1,0 +1,11 @@
+build/
+data/
+results/
+*.o
+*.out
+*.ncu-rep
+*.nsys-rep
+*.bin
+*.pgm
+.remote_env
+__pycache__/
