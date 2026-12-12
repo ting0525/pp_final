@@ -60,7 +60,115 @@ void run_v3(const GrayImage& left, const GrayImage& right, const SgmParams& para
         launch_vert_diag, launch_horiz);
 }
 
+template <int D_VAL>
+__global__ void aggregate_v1c_path_kernel(const std::uint64_t* __restrict__ censusL,
+                                          const std::uint64_t* __restrict__ censusR,
+                                          std::uint16_t* __restrict__ S,
+                                          int W, int H, int dx, int dy, int P1, int P2) {
+    constexpr int NUM_WARPS = D_VAL / 32;
+    __shared__ int sh_L[2][D_VAL + 2];
+    __shared__ int warp_mins[2][NUM_WARPS];
+
+    const int route = static_cast<int>(blockIdx.x);
+    const int d = static_cast<int>(threadIdx.x);
+    const int wid = d / 32;
+    const int lane = d % 32;
+    int x = dx > 0 ? 0 : W - 1;
+    int y = dy > 0 ? 0 : H - 1;
+    if (dy == 0) {
+        y = route;
+    } else if (route < W) {
+        x = route;
+    } else {
+        y = route - W + (dy > 0 ? 1 : 0);
+    }
+
+    if (d == 0) {
+        sh_L[0][0] = sh_L[1][0] = INF_PEN;
+        sh_L[0][D_VAL + 1] = sh_L[1][D_VAL + 1] = INF_PEN;
+    }
+
+    const CensusCost cost_at{censusL, censusR};
+    auto row = static_cast<std::size_t>(y) * W;
+    auto offset = (row + x) * D_VAL + d;
+    int curL = cost_at(row, x, d, offset);
+    S[offset] += static_cast<std::uint16_t>(curL);
+    sh_L[0][d + 1] = curL;
+    int reduced = warp_min(curL);
+    if (lane == 0) {
+        warp_mins[0][wid] = reduced;
+    }
+    __syncthreads();
+
+    int prev_b = 0;
+    for (x += dx, y += dy; x >= 0 && x < W && y >= 0 && y < H; x += dx, y += dy) {
+        const int cur_b = prev_b ^ 1;
+        int m = warp_mins[prev_b][0];
+        #pragma unroll
+        for (int w = 1; w < NUM_WARPS; ++w) {
+            m = min(m, warp_mins[prev_b][w]);
+        }
+        const int p_same = sh_L[prev_b][d + 1];
+        const int p_m1 = sh_L[prev_b][d] + P1;
+        const int p_p1 = sh_L[prev_b][d + 2] + P1;
+        const int best = min(min(p_same, m + P2), min(p_m1, p_p1));
+        row = static_cast<std::size_t>(y) * W;
+        offset = (row + x) * D_VAL + d;
+        const int cur_cost = cost_at(row, x, d, offset);
+        curL = static_cast<std::uint8_t>(cur_cost + (best - m));
+        S[offset] += static_cast<std::uint16_t>(curL);
+        sh_L[cur_b][d + 1] = curL;
+        reduced = warp_min(curL);
+        if (lane == 0) {
+            warp_mins[cur_b][wid] = reduced;
+        }
+        __syncthreads();
+        prev_b = cur_b;
+    }
+}
+
+template <int D>
+void run_v1c(const GrayImage& left, const GrayImage& right, const SgmParams& params,
+             SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res) {
+    const std::size_t pixels = validate_image_sizes(left, right);
+    const int W = left.width;
+    const int H = left.height;
+    const std::size_t diagonal_routes = static_cast<std::size_t>(W) + H - 1;
+
+    auto launch_horiz = [&](const std::uint64_t* censusL, const std::uint64_t* censusR,
+                            std::uint16_t* S, int P1, int P2) {
+        launch_v3_horiz<D>(censusL, censusR, S, W, H, P1, P2);
+    };
+    auto launch_vert_diag = [&](const std::uint64_t* censusL, const std::uint64_t* censusR,
+                                std::uint16_t* S, int P1, int P2) {
+        for (int i = 2; i < params.num_paths; ++i) {
+            const int dx = directions[i][0];
+            const int dy = directions[i][1];
+            const auto routes = static_cast<unsigned>(dx == 0 ? W : diagonal_routes);
+            aggregate_v1c_path_kernel<D><<<routes, D>>>(censusL, censusR, S, W, H, dx, dy, P1, P2);
+            CUDA_CHECK(cudaGetLastError());
+        }
+    };
+    run_gpu_pipeline<std::uint8_t, std::uint16_t, D, false>(
+        left, right, params, out, cfg, res, pixels, 0, launch_vert_diag, launch_horiz);
+}
+
 }  // namespace
+
+void sgm_v1c_gpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
+                 SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res) {
+    if (params.num_paths != 4 && params.num_paths != 8) {
+        throw std::invalid_argument("Number of paths must be 4 or 8");
+    }
+    validate_iterations(cfg.warmup, cfg.iters);
+    validate_penalties(params);
+    switch (params.D) {
+        case 64: return run_v1c<64>(left, right, params, out, cfg, res);
+        case 128: return run_v1c<128>(left, right, params, out, cfg, res);
+        case 256: return run_v1c<256>(left, right, params, out, cfg, res);
+        default: throw std::invalid_argument("GPU D must be 64, 128, or 256");
+    }
+}
 
 void sgm_v3_gpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
                 SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res) {

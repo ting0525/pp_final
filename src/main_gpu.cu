@@ -12,7 +12,7 @@
 namespace {
 
 constexpr char usage[] =
-    "Usage: sgm_gpu --version v1a|v1b|v2a|v2b|v2c|v3|v3c --left <path> --right <path> --D 64|128|256 "
+    "Usage: sgm_gpu --version v1a|v1b|v1c|v2a|v2b|v2c|v3|v3c --left <path> --right <path> --D 64|128|256 "
     "[--paths 8|4] [--K 8] [--Wb 32] [--warmup 5] [--iters 20] [--verify] "
     "[--gt <path>] [--gt-scale <float>] [--empty-launch]\n"
     "       v2a forces K=1. v2a, v2b, v2c, v3, and v3c require --paths 8.\n"
@@ -93,9 +93,9 @@ Options parse_options(int argc, char* argv[]) {
     if (options.version.empty() || options.left.empty() || options.right.empty() || !have_D) {
         throw std::invalid_argument("--version, --left, --right, and --D are required");
     }
-    if (options.version != "v1a" && options.version != "v1b" &&
+    if (options.version != "v1a" && options.version != "v1b" && options.version != "v1c" &&
         !options.uses_tiled_sweep() && !options.uses_cooperative_sweep()) {
-        throw std::invalid_argument("--version must be v1a, v1b, v2a, v2b, v2c, v3, or v3c");
+        throw std::invalid_argument("--version must be v1a, v1b, v1c, v2a, v2b, v2c, v3, or v3c");
     }
     if (options.params.D != 64 && options.params.D != 128 && options.params.D != 256) {
         throw std::invalid_argument("--D must be 64, 128, or 256");
@@ -193,7 +193,7 @@ bool verify_outputs(const SgmOutputs& ref, const SgmOutputs& got, const Options&
     };
     compare("censusL", ref.censusL, got.censusL);
     compare("censusR", ref.censusR, got.censusR);
-    if (options.version == "v3" || options.version == "v3c") {
+    if (options.version == "v1c" || options.version == "v3" || options.version == "v3c") {
         std::cout << "diff_cost=skipped\n";
     } else {
         compare("cost", ref.cost, got.cost);
@@ -238,6 +238,8 @@ int main(int argc, char* argv[]) {
         auto run = sgm_v1b_gpu;
         if (options.version == "v1a") {
             run = sgm_v1a_gpu;
+        } else if (options.version == "v1c") {
+            run = sgm_v1c_gpu;
         } else if (options.version == "v2a") {
             run = sgm_v2a_gpu;
         } else if (options.version == "v2b") {
