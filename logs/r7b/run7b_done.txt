@@ -1,0 +1,12 @@
+jobC 1 rc=0 ## summary section 1: PASS 1  FAIL 0  UNSUPPORTED 0
+jobC 3 rc=0 ## summary section 3: PASS 48  FAIL 0  UNSUPPORTED 0
+jobC 4a rc=0 ## summary section 4a: PASS 2  FAIL 0  UNSUPPORTED 0
+jobC 4b rc=0 ## summary section 4b: PASS 2  FAIL 0  UNSUPPORTED 0
+jobC 4c rc=0 ## summary section 4c: PASS 2  FAIL 0  UNSUPPORTED 0
+jobC 5 rc=0 ## summary section 5: PASS 48  FAIL 0  UNSUPPORTED 12
+jobC 7b rc=0 ## summary section 7b: PASS 4  FAIL 0  UNSUPPORTED 0
+jobT cmp 31 rc=0 26 ok, 0 bad
+jobT cmp 32 rc=0 26 ok, 0 bad
+jobT cmp 33 rc=0 26 ok, 0 bad
+jobN ncuV2 rc=0
+ALLDONE

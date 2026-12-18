@@ -1,0 +1,199 @@
+srun: job 426097 queued and waiting for resources
+srun: job 426097 has been allocated resources
+# jobT amd seed 73 2026-12-17T10:01:26Z src 8b8364494c81 binary 121a47f40ecd lib 148ae16cad18 host gpu4 job 426097
+No devices were found
+# amd visible 0 
+GPU[0]		: Temperature (Sensor edge) (C): 64.0
+GPU[0]		: mclk clock level: 0: (96Mhz)
+GPU[0]		: sclk clock level: S: (0Mhz)
+=================================== Power Consumption ====================================
+GPU[0]		: Average Graphics Package Power (W): 20.0
+GPU[0]		: Card Series: 		AMD Radeon AI PRO R9700
+# other jobs on the node: yez:gres/gpu:amd:1:16 pp26group29:gres/gpu:amd:1:32 nk:gres/gpu:nvidia:1:96 pp26s044:gres/gpu:nvidia:1:2 
+## amd order: moto128:W5 cones:W3 moto128:W3s cones:W9w cones:W3s moto128:W2 moto128:W9w cones:W5v2 moto128:W1 moto128:W3 cones:W0 cones:W1 cones:W9 cones:W2 moto128:W0 moto128:W5v2 moto128:W9 cones:W5 
+### moto128 W5
+  aggregation: 32 lanes x 4 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5  census 0.112  cost/memset 0.010  agg 5.004  wta+lr 2.419  total 7.536 ms (min 7.347 max 7.717, n=20)  agg 303.3 Gcell-upd/s  device 1.553 GB
+  samples total ms: 7.612 7.717 7.674 7.634 7.693 7.564 7.593 7.592 7.558 7.498 7.536 7.472 7.521 7.455 7.457 7.485 7.402 7.381 7.400 7.347
+  memory: requested 1.5531 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 1.7239 GB
+  e2e W5  pinned host images -> final disparity on host: 7.839 ms (min 7.625 max 7.894, n=20)
+  samples e2e ms: 7.625 7.761 7.884 7.840 7.855 7.823 7.873 7.839 7.818 7.856 7.849 7.815 7.811 7.860 7.894 7.854 7.830 7.798 7.831 7.818
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W3
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W3  census 0.025  cost/memset 0.010  agg 1.545  wta+lr 0.123  total 1.703 ms (min 1.630 max 1.753, n=20)  agg 55.9 Gcell-upd/s  device 0.090 GB
+  samples total ms: 1.753 1.674 1.630 1.630 1.635 1.639 1.652 1.657 1.669 1.693 1.707 1.714 1.696 1.707 1.716 1.705 1.709 1.704 1.703 1.705
+  memory: requested 0.0905 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.2559 GB
+  e2e W3  pinned host images -> final disparity on host: 1.748 ms (min 1.710 max 1.763, n=20)
+  samples e2e ms: 1.749 1.750 1.755 1.763 1.760 1.750 1.754 1.748 1.746 1.749 1.741 1.740 1.744 1.750 1.730 1.732 1.739 1.733 1.718 1.710
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W3s
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W3s  census 0.166  cost/memset 0.024  agg 6.853  wta+lr 2.441  total 9.493 ms (min 9.110 max 9.728, n=20)  agg 221.5 Gcell-upd/s  device 1.553 GB
+  samples total ms: 9.676 9.661 9.608 9.513 9.473 9.545 9.728 9.661 9.493 9.565 9.533 9.457 9.437 9.188 9.318 9.256 9.110 9.260 9.312 9.145
+  memory: requested 1.5531 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 1.7281 GB
+  e2e W3s  pinned host images -> final disparity on host: 9.744 ms (min 9.675 max 9.922, n=20)
+  samples e2e ms: 9.675 9.760 9.739 9.808 9.744 9.785 9.775 9.922 9.734 9.742 9.753 9.683 9.728 9.814 9.784 9.742 9.694 9.769 9.741 9.680
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W9w
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9w  census 0.025  cost/memset 0.024  agg 1.564  wta+lr 0.112  total 1.723 ms (min 1.645 max 1.795, n=20)  agg 55.2 Gcell-upd/s  device 0.026 GB
+  samples total ms: 1.795 1.722 1.655 1.646 1.645 1.656 1.679 1.727 1.729 1.717 1.721 1.720 1.723 1.726 1.733 1.746 1.727 1.722 1.735 1.743
+  memory: requested 0.0256 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1908 GB
+  e2e W9w  pinned host images -> final disparity on host: 1.761 ms (min 1.741 max 1.780, n=20)
+  samples e2e ms: 1.780 1.766 1.767 1.768 1.765 1.757 1.769 1.774 1.766 1.759 1.760 1.745 1.767 1.761 1.751 1.759 1.741 1.759 1.758 1.751
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W3s
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W3s  census 0.083  cost/memset 0.024  agg 2.232  wta+lr 0.132  total 2.475 ms (min 2.430 max 2.633, n=20)  agg 38.7 Gcell-upd/s  device 0.090 GB
+  samples total ms: 2.451 2.437 2.633 2.462 2.430 2.442 2.479 2.479 2.473 2.480 2.468 2.477 2.483 2.482 2.487 2.484 2.465 2.452 2.475 2.472
+  memory: requested 0.0905 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.2600 GB
+  e2e W3s  pinned host images -> final disparity on host: 2.704 ms (min 2.613 max 2.745, n=20)
+  samples e2e ms: 2.613 2.635 2.745 2.700 2.659 2.703 2.697 2.715 2.685 2.718 2.704 2.679 2.718 2.711 2.724 2.710 2.702 2.716 2.649 2.707
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W2
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W2  census 0.108  cost/memset 0.010  agg 8.161  wta+lr 2.424  total 10.702 ms (min 10.213 max 11.101, n=20)  agg 185.9 Gcell-upd/s  device 1.553 GB
+  samples total ms: 11.101 11.059 11.032 10.947 10.885 10.898 10.830 10.741 10.642 10.703 10.607 10.490 10.500 10.384 10.547 10.265 10.403 10.302 10.213 10.702
+  memory: requested 1.5531 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 1.7239 GB
+  e2e W2  pinned host images -> final disparity on host: 10.931 ms (min 10.846 max 10.971, n=20)
+  samples e2e ms: 10.911 10.890 10.846 10.962 10.857 10.903 10.940 10.913 10.867 10.920 10.942 10.931 10.913 10.958 10.948 10.936 10.971 10.940 10.934 10.915
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W9w
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9w  census 0.111  cost/memset 0.525  agg 11.411  wta+lr 0.600  total 12.650 ms (min 12.570 max 12.792, n=20)  agg 133.0 Gcell-upd/s  device 0.415 GB
+  samples total ms: 12.659 12.608 12.655 12.636 12.586 12.615 12.601 12.592 12.667 12.570 12.662 12.698 12.684 12.629 12.691 12.610 12.792 12.650 12.644 12.651
+  memory: requested 0.4150 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.5851 GB
+  e2e W9w  pinned host images -> final disparity on host: 12.928 ms (min 12.868 max 13.001, n=20)
+  samples e2e ms: 13.001 12.936 12.994 12.960 12.873 12.898 12.871 12.941 12.891 12.868 12.901 12.976 12.917 12.895 12.922 12.936 12.915 12.958 12.928 12.960
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W5v2
+  aggregation: 16 lanes x 4 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v2  census 0.025  cost/memset 0.010  agg 1.525  wta+lr 0.123  total 1.683 ms (min 1.617 max 1.773, n=20)  agg 56.6 Gcell-upd/s  device 0.090 GB
+  samples total ms: 1.773 1.701 1.632 1.617 1.618 1.621 1.642 1.655 1.670 1.673 1.673 1.682 1.683 1.689 1.700 1.718 1.709 1.692 1.690 1.697
+  memory: requested 0.0905 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.2559 GB
+  e2e W5v2  pinned host images -> final disparity on host: 1.724 ms (min 1.710 max 1.737, n=20)
+  samples e2e ms: 1.735 1.733 1.732 1.737 1.731 1.730 1.726 1.730 1.724 1.717 1.719 1.720 1.720 1.726 1.716 1.716 1.710 1.713 1.712 1.712
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W1
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W1  census 0.109  cost/memset 0.525  agg 12.079  wta+lr 0.595  total 13.308 ms (min 13.143 max 13.567, n=20)  agg 125.6 Gcell-upd/s  device 0.415 GB
+  samples total ms: 13.417 13.567 13.256 13.296 13.349 13.225 13.211 13.160 13.307 13.299 13.143 13.196 13.308 13.338 13.296 13.499 13.317 13.414 13.537 13.493
+  memory: requested 0.4150 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.5851 GB
+  e2e W1  pinned host images -> final disparity on host: 13.549 ms (min 13.450 max 13.682, n=20)
+  samples e2e ms: 13.521 13.476 13.553 13.518 13.581 13.549 13.571 13.682 13.524 13.659 13.534 13.567 13.498 13.489 13.450 13.572 13.590 13.472 13.577 13.467
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W3
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W3  census 0.111  cost/memset 0.010  agg 6.649  wta+lr 2.422  total 9.189 ms (min 8.821 max 9.567, n=20)  agg 228.3 Gcell-upd/s  device 1.553 GB
+  samples total ms: 9.516 9.567 9.477 9.505 9.299 9.352 9.351 9.207 9.265 9.189 9.094 9.168 9.069 9.014 9.008 9.017 9.005 8.867 8.936 8.821
+  memory: requested 1.5531 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 1.7239 GB
+  e2e W3  pinned host images -> final disparity on host: 9.616 ms (min 9.463 max 9.738, n=20)
+  samples e2e ms: 9.573 9.641 9.616 9.684 9.463 9.631 9.559 9.581 9.539 9.626 9.619 9.730 9.579 9.738 9.543 9.642 9.516 9.518 9.633 9.557
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W0
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W0  census 0.025  cost/memset 0.066  agg 4.823  wta+lr 0.108  total 5.021 ms (min 5.016 max 5.034, n=20)  agg 17.9 Gcell-upd/s  device 0.036 GB
+  samples total ms: 5.023 5.023 5.019 5.021 5.025 5.034 5.016 5.021 5.026 5.031 5.016 5.018 5.028 5.016 5.018 5.022 5.020 5.018 5.021 5.016
+  memory: requested 0.0365 GB (3.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.2034 GB
+  e2e W0  pinned host images -> final disparity on host: 5.011 ms (min 5.006 max 5.021, n=20)
+  samples e2e ms: 5.016 5.014 5.008 5.007 5.008 5.017 5.011 5.021 5.012 5.009 5.010 5.006 5.011 5.007 5.012 5.007 5.008 5.009 5.011 5.015
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W1
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W1  census 0.025  cost/memset 0.024  agg 5.701  wta+lr 0.108  total 5.859 ms (min 5.849 max 5.874, n=20)  agg 15.2 Gcell-upd/s  device 0.026 GB
+  samples total ms: 5.855 5.853 5.849 5.852 5.864 5.850 5.862 5.851 5.857 5.849 5.853 5.853 5.865 5.859 5.862 5.861 5.860 5.872 5.862 5.874
+  memory: requested 0.0256 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1908 GB
+  e2e W1  pinned host images -> final disparity on host: 5.856 ms (min 5.846 max 5.873, n=20)
+  samples e2e ms: 5.852 5.856 5.852 5.850 5.862 5.859 5.858 5.873 5.861 5.868 5.855 5.856 5.848 5.859 5.851 5.846 5.856 5.846 5.868 5.851
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W9
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9  census 0.025  cost/memset 0.024  agg 1.550  wta+lr 0.111  total 1.710 ms (min 1.657 max 1.784, n=20)  agg 55.8 Gcell-upd/s  device 0.026 GB
+  samples total ms: 1.784 1.704 1.657 1.659 1.659 1.657 1.666 1.687 1.707 1.698 1.710 1.727 1.724 1.713 1.710 1.715 1.717 1.713 1.721 1.717
+  memory: requested 0.0256 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1908 GB
+  e2e W9  pinned host images -> final disparity on host: 1.753 ms (min 1.734 max 1.765, n=20)
+  samples e2e ms: 1.751 1.758 1.765 1.763 1.765 1.760 1.762 1.747 1.755 1.751 1.748 1.753 1.765 1.753 1.754 1.749 1.747 1.739 1.739 1.734
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W2
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W2  census 0.025  cost/memset 0.009  agg 5.228  wta+lr 0.131  total 5.394 ms (min 5.385 max 5.403, n=20)  agg 16.5 Gcell-upd/s  device 0.090 GB
+  samples total ms: 5.403 5.386 5.393 5.396 5.389 5.396 5.394 5.392 5.390 5.388 5.394 5.390 5.398 5.385 5.395 5.397 5.401 5.388 5.394 5.389
+  memory: requested 0.0905 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.2559 GB
+  e2e W2  pinned host images -> final disparity on host: 5.386 ms (min 5.379 max 5.390, n=20)
+  samples e2e ms: 5.388 5.379 5.387 5.387 5.384 5.386 5.381 5.385 5.382 5.388 5.381 5.385 5.387 5.384 5.387 5.386 5.386 5.384 5.390 5.382
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W0
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W0  census 0.103  cost/memset 1.220  agg 13.378  wta+lr 0.592  total 15.295 ms (min 15.270 max 15.315, n=20)  agg 113.4 Gcell-upd/s  device 0.605 GB
+  samples total ms: 15.309 15.315 15.301 15.293 15.274 15.294 15.288 15.270 15.287 15.289 15.306 15.289 15.307 15.287 15.295 15.304 15.297 15.289 15.310 15.310
+  memory: requested 0.6047 GB (3.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.7759 GB
+  e2e W0  pinned host images -> final disparity on host: 15.471 ms (min 15.449 max 15.499, n=20)
+  samples e2e ms: 15.476 15.462 15.453 15.476 15.455 15.449 15.474 15.496 15.458 15.478 15.499 15.494 15.465 15.468 15.463 15.461 15.475 15.461 15.476 15.471
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W5v2
+  aggregation: 32 lanes x 4 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v2  census 0.111  cost/memset 0.010  agg 4.954  wta+lr 2.421  total 7.504 ms (min 7.339 max 7.654, n=20)  agg 306.3 Gcell-upd/s  device 1.553 GB
+  samples total ms: 7.609 7.654 7.648 7.611 7.583 7.542 7.648 7.458 7.504 7.506 7.472 7.534 7.430 7.440 7.398 7.382 7.359 7.363 7.340 7.339
+  memory: requested 1.5531 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 1.7239 GB
+  e2e W5v2  pinned host images -> final disparity on host: 7.822 ms (min 7.731 max 7.886, n=20)
+  samples e2e ms: 7.751 7.875 7.735 7.746 7.859 7.827 7.851 7.857 7.731 7.805 7.886 7.822 7.834 7.800 7.859 7.787 7.821 7.836 7.780 7.818
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W9
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9  census 0.114  cost/memset 0.524  agg 11.388  wta+lr 0.598  total 12.621 ms (min 12.537 max 12.775, n=20)  agg 133.3 Gcell-upd/s  device 0.415 GB
+  samples total ms: 12.589 12.594 12.612 12.576 12.612 12.604 12.537 12.553 12.594 12.621 12.697 12.775 12.679 12.631 12.642 12.655 12.647 12.630 12.606 12.630
+  memory: requested 0.4150 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.5851 GB
+  e2e W9  pinned host images -> final disparity on host: 12.877 ms (min 12.827 max 12.979, n=20)
+  samples e2e ms: 12.827 12.907 12.979 12.967 12.897 12.871 12.860 12.877 12.928 12.844 12.916 12.836 12.860 12.906 12.864 12.863 12.865 12.952 12.876 12.877
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W5
+  aggregation: 16 lanes x 4 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5  census 0.025  cost/memset 0.010  agg 1.516  wta+lr 0.123  total 1.672 ms (min 1.616 max 1.784, n=20)  agg 57.0 Gcell-upd/s  device 0.090 GB
+  samples total ms: 1.784 1.709 1.637 1.620 1.616 1.620 1.624 1.632 1.659 1.662 1.661 1.661 1.675 1.679 1.696 1.681 1.672 1.676 1.686 1.694
+  memory: requested 0.0905 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.2559 GB
+  e2e W5  pinned host images -> final disparity on host: 1.713 ms (min 1.690 max 1.734, n=20)
+  samples e2e ms: 1.726 1.725 1.734 1.721 1.719 1.717 1.709 1.713 1.713 1.706 1.711 1.704 1.718 1.716 1.713 1.705 1.707 1.693 1.690 1.699
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+No devices were found
+# end 2026-12-17T10:01:38Z

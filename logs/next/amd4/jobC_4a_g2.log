@@ -1,0 +1,10 @@
+srun: job 426513 queued and waiting for resources
+srun: job 426513 has been allocated resources
+# jobC 2026-12-17T16:48:08Z src sgm_hip.cpp 3f15b95a6e83 binary 45b38bf019df (build.sha256 verified) backend hip host gpu4 job 426513 gpu No devices were found
+## 4a. moto128: L planes by sha256 (32 lanes x 4)
+RESULT moto128 W5  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT moto128 W6  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT moto128 W5t  : PASS aggregation: 32 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT moto128 W6t  : PASS aggregation: 32 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT moto128 W7  : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+## summary section 4a: PASS 5  FAIL 0  UNSUPPORTED 0

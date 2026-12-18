@@ -1,0 +1,54 @@
+srun: job 426026 queued and waiting for resources
+srun: job 426026 has been allocated resources
+# jobD motofull 2026-12-17T09:33:42Z binary be7db382506c lib 148ae16cad18 host gpu4 job 426026 nsys NVIDIA Nsight Systems version 2026.1.3.425-261338342291v0
+NVIDIA GeForce RTX 5090, 595.112.07, 607 MHz, 34
+### motofull W2 : ./sgm /home/pp26s052/sgm/data/motofull W2 3
+gpu W2  census 0.136  cost/memset 0.002  agg 18.987  wta+lr 7.269  total 26.412 ms (min 26.390 max 26.578, n=3)  agg 639.4 Gcell-upd/s  device 12.283 GB
+  memory: requested 12.2828 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 12.2956 GB
+  e2e W2  pinned host images -> final disparity on host: 27.980 ms (min 27.775 max 28.044, n=3)
+  quality: bad-2px 19.82% (left WTA, |d - truth| > 2, 5761176 px with truth > 0); after L-R check kept 83.1%, bad among kept 9.15%
+  check: ALL MATCH reference disparities (3/3 files)
+Collecting data...
+Generating '/home/pp26s052/sgm/runs/r7b/tmpn/nsys-report-736e.qdstrm'
+[1/1] [0%                          ] motofull_W2.nsys-rep[1/1] [0%                          ] motofull_W2.nsys-rep[1/1] [14%                         ] motofull_W2.nsys-rep[1/1] [====26%                     ] motofull_W2.nsys-rep[1/1] [=========45%                ] motofull_W2.nsys-rep[1/1] [===============65%          ] motofull_W2.nsys-rep[1/1] [===================81%      ] motofull_W2.nsys-rep[1/1] [=======================96%  ] motofull_W2.nsys-rep[1/1] [========================97% ] motofull_W2.nsys-rep[1/1] [========================100%] motofull_W2.nsys-rep[1/1] [========================100%] motofull_W2.nsys-rep
+Generated:
+	/home/pp26s052/sgm/runs/r7b/nsys/motofull_W2.nsys-rep
+profile rc=0
+stats rc=0 nsys/motofull_W2_cuda_api_trace.csv nsys/motofull_W2_cuda_gpu_trace.csv 
+### motofull W3 : ./sgm /home/pp26s052/sgm/data/motofull W3 3
+gpu W3  census 0.146  cost/memset 0.002  agg 17.162  wta+lr 7.271  total 24.574 ms (min 24.457 max 24.742, n=3)  agg 707.4 Gcell-upd/s  device 12.283 GB
+  memory: requested 12.2828 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 12.2956 GB
+  e2e W3  pinned host images -> final disparity on host: 25.517 ms (min 25.429 max 25.696, n=3)
+  quality: bad-2px 19.82% (left WTA, |d - truth| > 2, 5761176 px with truth > 0); after L-R check kept 83.1%, bad among kept 9.15%
+  check: ALL MATCH reference disparities (3/3 files)
+Collecting data...
+Generating '/home/pp26s052/sgm/runs/r7b/tmpn/nsys-report-a04e.qdstrm'
+[1/1] [0%                          ] motofull_W3.nsys-rep[1/1] [0%                          ] motofull_W3.nsys-rep[1/1] [13%                         ] motofull_W3.nsys-rep[1/1] [====25%                     ] motofull_W3.nsys-rep[1/1] [==========47%               ] motofull_W3.nsys-rep[1/1] [================68%         ] motofull_W3.nsys-rep[1/1] [===================81%      ] motofull_W3.nsys-rep[1/1] [=======================94%  ] motofull_W3.nsys-rep[1/1] [=======================96%  ] motofull_W3.nsys-rep[1/1] [========================98% ] motofull_W3.nsys-rep[1/1] [========================100%] motofull_W3.nsys-rep[1/1] [========================100%] motofull_W3.nsys-rep
+Generated:
+	/home/pp26s052/sgm/runs/r7b/nsys/motofull_W3.nsys-rep
+profile rc=0
+stats rc=0 nsys/motofull_W3_cuda_api_trace.csv nsys/motofull_W3_cuda_gpu_trace.csv 
+### motofull W3s : ./sgm /home/pp26s052/sgm/data/motofull W3s 3
+gpu W3s  census 0.147  cost/memset 0.001  agg 16.567  wta+lr 7.275  total 23.981 ms (min 23.868 max 24.325, n=3)  agg 732.8 Gcell-upd/s  device 12.283 GB
+  memory: requested 12.2828 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 12.2956 GB
+  e2e W3s  pinned host images -> final disparity on host: 24.647 ms (min 24.560 max 24.653, n=3)
+  quality: bad-2px 19.82% (left WTA, |d - truth| > 2, 5761176 px with truth > 0); after L-R check kept 83.1%, bad among kept 9.15%
+  check: ALL MATCH reference disparities (3/3 files)
+Collecting data...
+Generating '/home/pp26s052/sgm/runs/r7b/tmpn/nsys-report-b7cc.qdstrm'
+[1/1] [0%                          ] motofull_W3s.nsys-rep[1/1] [0%                          ] motofull_W3s.nsys-rep[1/1] [5%                          ] motofull_W3s.nsys-rep[1/1] [=16%                        ] motofull_W3s.nsys-rep[1/1] [====27%                     ] motofull_W3s.nsys-rep[1/1] [==========47%               ] motofull_W3s.nsys-rep[1/1] [===============67%          ] motofull_W3s.nsys-rep[1/1] [===================80%      ] motofull_W3s.nsys-rep[1/1] [=======================94%  ] motofull_W3s.nsys-rep[1/1] [========================100%] motofull_W3s.nsys-rep[1/1] [========================100%] motofull_W3s.nsys-rep
+Generated:
+	/home/pp26s052/sgm/runs/r7b/nsys/motofull_W3s.nsys-rep
+profile rc=0
+stats rc=0 nsys/motofull_W3s_cuda_api_trace.csv nsys/motofull_W3s_cuda_gpu_trace.csv 
+### motofull lib : /home/pp26s052/sgm/libsgm_bench /home/pp26s052/sgm/data/motofull 3
+libSGM plain census  total 18.942 ms (min 18.752 max 19.073, n=3)  e2e 19.576 ms (min 19.550 max 19.900)
+  memory from baseline (GB): external in/out 0.0252, +construction 0.1594, after first execute 12.3061, lowest free seen 12.3061; libSGM own = 12.2809
+  quality: kept 86.9%, bad among kept 8.62% (|d - truth| > 2, after its median filter)
+Collecting data...
+Generating '/home/pp26s052/sgm/runs/r7b/tmpn/nsys-report-b777.qdstrm'
+[1/1] [0%                          ] motofull_lib.nsys-rep[1/1] [0%                          ] motofull_lib.nsys-rep[1/1] [=15%                        ] motofull_lib.nsys-rep[1/1] [====27%                     ] motofull_lib.nsys-rep[1/1] [=========45%                ] motofull_lib.nsys-rep[1/1] [==============63%           ] motofull_lib.nsys-rep[1/1] [==================78%       ] motofull_lib.nsys-rep[1/1] [=======================93%  ] motofull_lib.nsys-rep[1/1] [=======================94%  ] motofull_lib.nsys-rep[1/1] [=======================95%  ] motofull_lib.nsys-rep[1/1] [========================100%] motofull_lib.nsys-rep[1/1] [========================100%] motofull_lib.nsys-rep
+Generated:
+	/home/pp26s052/sgm/runs/r7b/nsys/motofull_lib.nsys-rep
+profile rc=0
+stats rc=0 nsys/motofull_lib_cuda_api_trace.csv nsys/motofull_lib_cuda_gpu_trace.csv 

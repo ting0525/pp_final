@@ -1,0 +1,22 @@
+srun: job 426446 queued and waiting for resources
+srun: job 426446 has been allocated resources
+# jobC 2026-12-17T16:10:09Z src sgm_hip.cpp 0d609c091346 binary e7a3d92638c2 backend hip host gpu4 job 426446 gpu No devices were found
+## 6. negative tests (each must be rejected)
+NEG ok   rc=1 : ./sgm /home/pp26s052/sgm/runs/amd3/out_426446_tsTKmL/t1 W5 2
+NEG ok   rc=3 : ./sgm /home/pp26s052/sgm/runs/amd3/out_426446_tsTKmL/t2 W5 2
+NEG ok   rc=1 : ./sgm /home/pp26s052/sgm/runs/amd3/out_426446_tsTKmL/t1 W5 2
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/runs/amd3/out_426446_tsTKmL/t3 W5 2 --dump /home/pp26s052/sgm/runs/amd3/out_426446_tsTKmL/t3/
+NEG ok   copy untouched
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 2 --block 16
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 2 --block 48
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 0
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 2 --bogus
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W3 2 --lanes 16
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/moto144 W7 2
+NEG ok   rc=64 UNSUPPORTED : W4 on HIP
+NEG ok   rc=64 UNSUPPORTED : W4t on HIP
+NEG ok   rc=64 UNSUPPORTED : W8 on HIP
+NEG ok   rc=64 UNSUPPORTED : W8b on HIP
+NEG ok   rc=1 : python3 /home/pp26s052/sgm/compare.py /home/pp26s052/sgm/data/tiny /home/pp26s052/sgm/runs/amd3/out_426446_tsTKmL/e --need L_right.u8,L_left.u8,L_down.u8,L_up.u8,L_downright.u8,L_downleft.u8,L_upright.u8,L_upleft.u8,census_left.u64,census_right.u64,disp_left.i16,disp_right.i16,disp_final.i16
+NEG ok   rc=1 : python3 /home/pp26s052/sgm/compare.py /home/pp26s052/sgm/data/tiny /home/pp26s052/sgm/data/tiny
+## summary section 6: PASS 17  FAIL 0  UNSUPPORTED 0

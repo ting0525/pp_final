@@ -1,0 +1,424 @@
+# jobA 2026-12-17T00:02:23Z binary 9129863ec5ed on gpu4 NVIDIA GeForce RTX 5090
+## cpu tiny
+data /home/pp26s052/sgm/data/tiny  40x24x16  cells 0.0M  version cpu
+cpu threads 2  census 0.1  cost 0.1  agg 0.2  wta+lr 0.0  total 0.4 ms
+  check: ALL MATCH reference disparities
+[對] C.u8: 15,360 個值全部相同
+[對] S.u16: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：5 個正確，0 個錯誤
+## cpu cones
+data /home/pp26s052/sgm/data/cones  450x375x64  cells 10.8M  version cpu
+cpu threads 2  census 6.8  cost 31.3  agg 122.3  wta+lr 9.0  total 170.7 ms
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] C.u8: 10,800,000 個值全部相同
+[對] S.u16: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：5 個正確，0 個錯誤
+## cpu teddy
+data /home/pp26s052/sgm/data/teddy  450x375x64  cells 10.8M  version cpu
+cpu threads 2  census 6.9  cost 30.6  agg 122.5  wta+lr 9.0  total 170.4 ms
+  quality: bad-2px 16.35% (left WTA, 165344 px with truth); after L-R check kept 88.6%, bad among kept 8.43%
+  check: ALL MATCH reference disparities
+[對] C.u8: 10,800,000 個值全部相同
+[對] S.u16: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：5 個正確，0 個錯誤
+## cpu moto128
+data /home/pp26s052/sgm/data/moto128  1482x1000x128  cells 189.7M  version cpu
+cpu threads 2  census 60.8  cost 538.1  agg 2386.1  wta+lr 257.2  total 3254.0 ms
+  quality: bad-2px 15.33% (left WTA, 1440244 px with truth); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities
+[對] C.u8: 189,696,000 個值全部相同
+[對] S.u16: 189,696,000 個值全部相同
+[對] disp_left.i16: 1,482,000 個值全部相同
+[對] disp_right.i16: 1,482,000 個值全部相同
+[對] disp_final.i16: 1,482,000 個值全部相同
+結果：5 個正確，0 個錯誤
+## cpu moto144
+data /home/pp26s052/sgm/data/moto144  1482x1000x144  cells 213.4M  version cpu
+cpu threads 2  census 60.7  cost 599.3  agg 2618.2  wta+lr 373.2  total 3663.2 ms
+  quality: bad-2px 15.34% (left WTA, 1440244 px with truth); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities
+[對] C.u8: 213,408,000 個值全部相同
+[對] S.u16: 213,408,000 個值全部相同
+[對] disp_left.i16: 1,482,000 個值全部相同
+[對] disp_right.i16: 1,482,000 個值全部相同
+[對] disp_final.i16: 1,482,000 個值全部相同
+結果：5 個正確，0 個錯誤
+## W0 tiny
+  check: ALL MATCH reference disparities
+[對] C.u8: 15,360 個值全部相同
+[對] S.u16: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：5 個正確，0 個錯誤
+## W0 cones
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] C.u8: 10,800,000 個值全部相同
+[對] S.u16: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：5 個正確，0 個錯誤
+## W1 tiny
+  check: ALL MATCH reference disparities
+[對] S.u16: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：4 個正確，0 個錯誤
+## W1 cones
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] S.u16: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：4 個正確，0 個錯誤
+## W2 tiny
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 15,360 個值全部相同
+[對] L_left.u8: 15,360 個值全部相同
+[對] L_down.u8: 15,360 個值全部相同
+[對] L_up.u8: 15,360 個值全部相同
+[對] L_downright.u8: 15,360 個值全部相同
+[對] L_downleft.u8: 15,360 個值全部相同
+[對] L_upright.u8: 15,360 個值全部相同
+[對] L_upleft.u8: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：11 個正確，0 個錯誤
+## W2 cones
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 10,800,000 個值全部相同
+[對] L_left.u8: 10,800,000 個值全部相同
+[對] L_down.u8: 10,800,000 個值全部相同
+[對] L_up.u8: 10,800,000 個值全部相同
+[對] L_downright.u8: 10,800,000 個值全部相同
+[對] L_downleft.u8: 10,800,000 個值全部相同
+[對] L_upright.u8: 10,800,000 個值全部相同
+[對] L_upleft.u8: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：11 個正確，0 個錯誤
+## W3 tiny
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 15,360 個值全部相同
+[對] L_left.u8: 15,360 個值全部相同
+[對] L_down.u8: 15,360 個值全部相同
+[對] L_up.u8: 15,360 個值全部相同
+[對] L_downright.u8: 15,360 個值全部相同
+[對] L_downleft.u8: 15,360 個值全部相同
+[對] L_upright.u8: 15,360 個值全部相同
+[對] L_upleft.u8: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：11 個正確，0 個錯誤
+## W3 cones
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 10,800,000 個值全部相同
+[對] L_left.u8: 10,800,000 個值全部相同
+[對] L_down.u8: 10,800,000 個值全部相同
+[對] L_up.u8: 10,800,000 個值全部相同
+[對] L_downright.u8: 10,800,000 個值全部相同
+[對] L_downleft.u8: 10,800,000 個值全部相同
+[對] L_upright.u8: 10,800,000 個值全部相同
+[對] L_upleft.u8: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：11 個正確，0 個錯誤
+## W3s tiny
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 15,360 個值全部相同
+[對] L_left.u8: 15,360 個值全部相同
+[對] L_down.u8: 15,360 個值全部相同
+[對] L_up.u8: 15,360 個值全部相同
+[對] L_downright.u8: 15,360 個值全部相同
+[對] L_downleft.u8: 15,360 個值全部相同
+[對] L_upright.u8: 15,360 個值全部相同
+[對] L_upleft.u8: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：11 個正確，0 個錯誤
+## W3s cones
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 10,800,000 個值全部相同
+[對] L_left.u8: 10,800,000 個值全部相同
+[對] L_down.u8: 10,800,000 個值全部相同
+[對] L_up.u8: 10,800,000 個值全部相同
+[對] L_downright.u8: 10,800,000 個值全部相同
+[對] L_downleft.u8: 10,800,000 個值全部相同
+[對] L_upright.u8: 10,800,000 個值全部相同
+[對] L_upleft.u8: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：11 個正確，0 個錯誤
+## W4 tiny
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 15,360 個值全部相同
+[對] L_left.u8: 15,360 個值全部相同
+[對] L_down.u8: 15,360 個值全部相同
+[對] L_up.u8: 15,360 個值全部相同
+[對] L_downright.u8: 15,360 個值全部相同
+[對] L_downleft.u8: 15,360 個值全部相同
+[對] L_upright.u8: 15,360 個值全部相同
+[對] L_upleft.u8: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：11 個正確，0 個錯誤
+## W4 cones
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 10,800,000 個值全部相同
+[對] L_left.u8: 10,800,000 個值全部相同
+[對] L_down.u8: 10,800,000 個值全部相同
+[對] L_up.u8: 10,800,000 個值全部相同
+[對] L_downright.u8: 10,800,000 個值全部相同
+[對] L_downleft.u8: 10,800,000 個值全部相同
+[對] L_upright.u8: 10,800,000 個值全部相同
+[對] L_upleft.u8: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：11 個正確，0 個錯誤
+## W0t tiny
+  check: ALL MATCH reference disparities
+[對] C.u8: 15,360 個值全部相同
+[對] L_right.u8: 15,360 個值全部相同
+[對] L_left.u8: 15,360 個值全部相同
+[對] L_down.u8: 15,360 個值全部相同
+[對] L_up.u8: 15,360 個值全部相同
+[對] L_downright.u8: 15,360 個值全部相同
+[對] L_downleft.u8: 15,360 個值全部相同
+[對] L_upright.u8: 15,360 個值全部相同
+[對] L_upleft.u8: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：12 個正確，0 個錯誤
+## W0t cones
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] C.u8: 10,800,000 個值全部相同
+[對] L_right.u8: 10,800,000 個值全部相同
+[對] L_left.u8: 10,800,000 個值全部相同
+[對] L_down.u8: 10,800,000 個值全部相同
+[對] L_up.u8: 10,800,000 個值全部相同
+[對] L_downright.u8: 10,800,000 個值全部相同
+[對] L_downleft.u8: 10,800,000 個值全部相同
+[對] L_upright.u8: 10,800,000 個值全部相同
+[對] L_upleft.u8: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：12 個正確，0 個錯誤
+## W4t tiny
+  check: ALL MATCH reference disparities
+[對] C.u8: 15,360 個值全部相同
+[對] L_right.u8: 15,360 個值全部相同
+[對] L_left.u8: 15,360 個值全部相同
+[對] L_down.u8: 15,360 個值全部相同
+[對] L_up.u8: 15,360 個值全部相同
+[對] L_downright.u8: 15,360 個值全部相同
+[對] L_downleft.u8: 15,360 個值全部相同
+[對] L_upright.u8: 15,360 個值全部相同
+[對] L_upleft.u8: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：12 個正確，0 個錯誤
+## W4t cones
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] C.u8: 10,800,000 個值全部相同
+[對] L_right.u8: 10,800,000 個值全部相同
+[對] L_left.u8: 10,800,000 個值全部相同
+[對] L_down.u8: 10,800,000 個值全部相同
+[對] L_up.u8: 10,800,000 個值全部相同
+[對] L_downright.u8: 10,800,000 個值全部相同
+[對] L_downleft.u8: 10,800,000 個值全部相同
+[對] L_upright.u8: 10,800,000 個值全部相同
+[對] L_upleft.u8: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：12 個正確，0 個錯誤
+## W5 tiny
+  aggregation: 16 lanes x 4 disparities per path
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 15,360 個值全部相同
+[對] L_left.u8: 15,360 個值全部相同
+[對] L_down.u8: 15,360 個值全部相同
+[對] L_up.u8: 15,360 個值全部相同
+[對] L_downright.u8: 15,360 個值全部相同
+[對] L_downleft.u8: 15,360 個值全部相同
+[對] L_upright.u8: 15,360 個值全部相同
+[對] L_upleft.u8: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：11 個正確，0 個錯誤
+## W5 cones
+  aggregation: 16 lanes x 4 disparities per path
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 10,800,000 個值全部相同
+[對] L_left.u8: 10,800,000 個值全部相同
+[對] L_down.u8: 10,800,000 個值全部相同
+[對] L_up.u8: 10,800,000 個值全部相同
+[對] L_downright.u8: 10,800,000 個值全部相同
+[對] L_downleft.u8: 10,800,000 個值全部相同
+[對] L_upright.u8: 10,800,000 個值全部相同
+[對] L_upleft.u8: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：11 個正確，0 個錯誤
+## W6 tiny
+  aggregation: 16 lanes x 4 disparities per path
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 15,360 個值全部相同
+[對] L_left.u8: 15,360 個值全部相同
+[對] L_down.u8: 15,360 個值全部相同
+[對] L_up.u8: 15,360 個值全部相同
+[對] L_downright.u8: 15,360 個值全部相同
+[對] L_downleft.u8: 15,360 個值全部相同
+[對] L_upright.u8: 15,360 個值全部相同
+[對] L_upleft.u8: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：11 個正確，0 個錯誤
+## W6 cones
+  aggregation: 16 lanes x 4 disparities per path
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 10,800,000 個值全部相同
+[對] L_left.u8: 10,800,000 個值全部相同
+[對] L_down.u8: 10,800,000 個值全部相同
+[對] L_up.u8: 10,800,000 個值全部相同
+[對] L_downright.u8: 10,800,000 個值全部相同
+[對] L_downleft.u8: 10,800,000 個值全部相同
+[對] L_upright.u8: 10,800,000 個值全部相同
+[對] L_upleft.u8: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：11 個正確，0 個錯誤
+## W5t tiny
+  aggregation: 16 lanes x 4 disparities per path
+  check: ALL MATCH reference disparities
+[對] C.u8: 15,360 個值全部相同
+[對] L_right.u8: 15,360 個值全部相同
+[對] L_left.u8: 15,360 個值全部相同
+[對] L_down.u8: 15,360 個值全部相同
+[對] L_up.u8: 15,360 個值全部相同
+[對] L_downright.u8: 15,360 個值全部相同
+[對] L_downleft.u8: 15,360 個值全部相同
+[對] L_upright.u8: 15,360 個值全部相同
+[對] L_upleft.u8: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：12 個正確，0 個錯誤
+## W5t cones
+  aggregation: 16 lanes x 4 disparities per path
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] C.u8: 10,800,000 個值全部相同
+[對] L_right.u8: 10,800,000 個值全部相同
+[對] L_left.u8: 10,800,000 個值全部相同
+[對] L_down.u8: 10,800,000 個值全部相同
+[對] L_up.u8: 10,800,000 個值全部相同
+[對] L_downright.u8: 10,800,000 個值全部相同
+[對] L_downleft.u8: 10,800,000 個值全部相同
+[對] L_upright.u8: 10,800,000 個值全部相同
+[對] L_upleft.u8: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：12 個正確，0 個錯誤
+## W6t tiny
+  aggregation: 16 lanes x 4 disparities per path
+  check: ALL MATCH reference disparities
+[對] C.u8: 15,360 個值全部相同
+[對] L_right.u8: 15,360 個值全部相同
+[對] L_left.u8: 15,360 個值全部相同
+[對] L_down.u8: 15,360 個值全部相同
+[對] L_up.u8: 15,360 個值全部相同
+[對] L_downright.u8: 15,360 個值全部相同
+[對] L_downleft.u8: 15,360 個值全部相同
+[對] L_upright.u8: 15,360 個值全部相同
+[對] L_upleft.u8: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：12 個正確，0 個錯誤
+## W6t cones
+  aggregation: 16 lanes x 4 disparities per path
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] C.u8: 10,800,000 個值全部相同
+[對] L_right.u8: 10,800,000 個值全部相同
+[對] L_left.u8: 10,800,000 個值全部相同
+[對] L_down.u8: 10,800,000 個值全部相同
+[對] L_up.u8: 10,800,000 個值全部相同
+[對] L_downright.u8: 10,800,000 個值全部相同
+[對] L_downleft.u8: 10,800,000 個值全部相同
+[對] L_upright.u8: 10,800,000 個值全部相同
+[對] L_upleft.u8: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：12 個正確，0 個錯誤
+## W7 tiny
+  aggregation: 16 lanes x 4 disparities per path
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 15,360 個值全部相同
+[對] L_left.u8: 15,360 個值全部相同
+[對] L_down.u8: 15,360 個值全部相同
+[對] L_up.u8: 15,360 個值全部相同
+[對] L_downright.u8: 15,360 個值全部相同
+[對] L_downleft.u8: 15,360 個值全部相同
+[對] L_upright.u8: 15,360 個值全部相同
+[對] L_upleft.u8: 15,360 個值全部相同
+[對] disp_left.i16: 960 個值全部相同
+[對] disp_right.i16: 960 個值全部相同
+[對] disp_final.i16: 960 個值全部相同
+結果：11 個正確，0 個錯誤
+## W7 cones
+  aggregation: 16 lanes x 4 disparities per path
+  quality: bad-2px 15.02% (left WTA, 163321 px with truth); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities
+[對] L_right.u8: 10,800,000 個值全部相同
+[對] L_left.u8: 10,800,000 個值全部相同
+[對] L_down.u8: 10,800,000 個值全部相同
+[對] L_up.u8: 10,800,000 個值全部相同
+[對] L_downright.u8: 10,800,000 個值全部相同
+[對] L_downleft.u8: 10,800,000 個值全部相同
+[對] L_upright.u8: 10,800,000 個值全部相同
+[對] L_upleft.u8: 10,800,000 個值全部相同
+[對] disp_left.i16: 168,750 個值全部相同
+[對] disp_right.i16: 168,750 個值全部相同
+[對] disp_final.i16: 168,750 個值全部相同
+結果：11 個正確，0 個錯誤

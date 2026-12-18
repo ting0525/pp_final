@@ -1,0 +1,7 @@
+srun: job 425419 queued and waiting for resources
+srun: job 425419 has been allocated resources
+# jobN ncuW 2026-12-17T02:31:31Z src 8ae8a4216030 binary 898cf63d42c4 job 425419
+NCU W5 wta_ moto128 launches 1  time 966272.000 ms  warp-inst 1.674e+08  dram R 1.518e+09 W 9.107e+06 byte  dram% 89.5  L2 bytes 1.529e+09  L2 hit 0.4%  L1 hit 0.5%  active warps 92.2%  eligible/cycle 0.21  issue active 10.9%  regs 38  local ld/st 0/0  SM% 10.6  top stalls long_scoreboard_pipe_l1tex 55.20, long_scoreboard 55.20, mio_throttle_pipe_mio 21.17, mio_throttle 21.17
+NCU W5 wta_ motofull launches 1  time 7588544.000 ms  warp-inst 1.241e+09  dram R 1.214e+10 W 3.807e+07 byte  dram% 91.0  L2 bytes 2.399e+10  L2 hit 49.2%  L1 hit 1.6%  active warps 76.9%  eligible/cycle 0.20  issue active 10.2%  regs 40  local ld/st 0/0  SM% 10.1  top stalls long_scoreboard_pipe_l1tex 37.86, long_scoreboard 37.86, mio_throttle_pipe_mio 24.35, mio_throttle 24.35
+NCU W5 wta_ sw_2964x2000_d128 launches 1  time 3865664.000 ms  warp-inst 6.667e+08  dram R 6.07e+09 W 3.515e+07 byte  dram% 89.5  L2 bytes 6.117e+09  L2 hit 0.4%  L1 hit 0.5%  active warps 77.5%  eligible/cycle 0.17  issue active 10.9%  regs 38  local ld/st 0/0  SM% 10.5  top stalls long_scoreboard_pipe_l1tex 55.38, long_scoreboard 55.38, mio_throttle_pipe_mio 11.38, mio_throttle 11.38
+# end 2026-12-17T02:31:38Z

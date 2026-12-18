@@ -1,0 +1,35 @@
+cpu threads 2  census 60.7  cost 711.1  agg 3587.6  wta+lr 292.4  total 4662.9 ms  (cold, first run)
+  check: skipped (--noref)
+sw_1482x1000_d192 1ff9f01aaa4c2b3d71a732dfa0224361fbe4f20134e2a7814ead09980edf0dd3  disp_left.i16
+sw_1482x1000_d192 33a2d83e3942a10e29f76d921fafac9e49be2d49aa6548afb2fc15d49af54b9e  disp_right.i16
+sw_1482x1000_d192 0781251ce388cd2a39e9166b3b0a215e37cd79aef20d21ee8a89bf987bde2fe2  disp_final.i16
+cpu threads 2  census 60.9  cost 934.5  agg 4628.9  wta+lr 420.8  total 6055.1 ms  (cold, first run)
+  check: skipped (--noref)
+sw_1482x1000_d256 be9d3b2c7b31cf0288889cf15a20bf766e4d5d1e9a262c9665d426afe2c2c8ab  disp_left.i16
+sw_1482x1000_d256 a249511ada2b117a415bee38a8a4ccd2b1a7b5f4e464b3f2b6d17c6962b2d474  disp_right.i16
+sw_1482x1000_d256 47400de9699e0e1bfcbe0fa02e1715ccd8d12d0ab7ad1bfdce48e8492027a6fc  disp_final.i16
+cpu threads 2  census 60.7  cost 249.0  agg 1353.5  wta+lr 81.1  total 1755.1 ms  (cold, first run)
+  check: skipped (--noref)
+sw_1482x1000_d64 2cc77aeaaf1660f4f5f10b6de68b9b1a2359b874b659588675ed8da014985b5a  disp_left.i16
+sw_1482x1000_d64 a46d76aa435f3982b059b90572d24f446c21bb9252c02f643d3c98e6537e0fe2  disp_right.i16
+sw_1482x1000_d64 e34a1b36fb94146fa1b3bb38cbe64ae654691a435d0af4bd75a6003a3bc043f0  disp_final.i16
+cpu threads 2  census 137.0  cost 1103.1  agg 5593.4  wta+lr 599.5  total 7457.0 ms  (cold, first run)
+  check: skipped (--noref)
+sw_2224x1501_d128 7ac2d4a5fc9cfb6efbf03a40bd256ab0ec347d5fc592a091a886e7783f055f7d  disp_left.i16
+sw_2224x1501_d128 681d66ea0e3c34e482c55c4f91338467a1c0c8f0997a7726aefec2fa2d8b1f5c  disp_right.i16
+sw_2224x1501_d128 14a36c49c98ff57c34fcee659b86dacff9357c3122d92d6eec04601bba30c955  disp_final.i16
+cpu threads 2  census 244.1  cost 2018.8  agg 10352.4  wta+lr 1157.8  total 13814.4 ms  (cold, first run)
+  check: skipped (--noref)
+sw_2964x2000_d128 682b1c22494f581ae40ae717ae666a48181f8de841dd1e60a643d7f54a1808f2  disp_left.i16
+sw_2964x2000_d128 8ccd6f8e33419534dc1c20a2cbe0f276e4721e4b2a21bb257354823d20551bb4  disp_right.i16
+sw_2964x2000_d128 d13cb2e98e09f46bdf673ecd723ccf1f64349b116c453bc16deeb569bc51fee2  disp_final.i16
+cpu threads 2  census 3.8  cost 28.9  agg 136.4  wta+lr 11.0  total 180.9 ms  (cold, first run)
+  check: skipped (--noref)
+sw_372x251_d128 3da079e24dd555ad74df7029e8f853e1c689f5ba5748b220caff2a97fb56f965  disp_left.i16
+sw_372x251_d128 b092e3db51b87b7b21db59b4a1536b99b5b68880f9638a5c88401fd98721cde4  disp_right.i16
+sw_372x251_d128 12fa52a979ddae09a82ca7d994de2275e2b1b271f7996ee28c531b9e775af5bd  disp_final.i16
+cpu threads 2  census 15.3  cost 118.6  agg 561.9  wta+lr 59.5  total 757.9 ms  (cold, first run)
+  check: skipped (--noref)
+sw_740x499_d128 285beda0237a9df7d576bb536f2c8571af912d11a74d11cac39f23e7907ef2f0  disp_left.i16
+sw_740x499_d128 904bec3b1e64d77571ac5660ed9f1d797ffccf61f461e10e3752c5f3eff9528b  disp_right.i16
+sw_740x499_d128 18a8674135edbe9e98ad23bcc703ef78aca9d223345eb3a1678e430ec141b8d9  disp_final.i16

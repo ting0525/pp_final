@@ -1,0 +1,8 @@
+srun: job 426042 queued and waiting for resources
+srun: job 426042 has been allocated resources
+# jobC 2026-12-17T09:45:28Z src 1eb75d86d7cc binary 69bca3173ff4 host gpu4 job 426042 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 9b. W9q / W9 on moto128, moto144 (S and 8 L by sha256), motofull (three disparities + S sha256 streamed through a fifo)
+RESULT moto128 W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT motofull W9w disp+S-sha256 : PASS
+## summary section 9b: PASS 3  FAIL 0  UNSUPPORTED 0

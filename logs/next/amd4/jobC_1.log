@@ -1,0 +1,25 @@
+srun: job 426487 queued and waiting for resources
+srun: job 426487 has been allocated resources
+# jobC 2026-12-17T16:44:56Z src sgm_hip.cpp 3f15b95a6e83 binary 45b38bf019df (build.sha256 verified) backend hip host gpu4 job 426487 gpu No devices were found
+## 1. selftest (path coverage, crafted WTA)
+  device 0 AMD Radeon AI PRO R9700 (gfx1201), multiProcessorCount 32, warpSize 32, sharedMemPerBlock 65536, totalGlobalMem 34.2 GB
+  path cover 1x1: 8/8 directions visit every cell exactly once
+  path cover 1x9: 8/8 directions visit every cell exactly once
+  path cover 9x1: 8/8 directions visit every cell exactly once
+  path cover 3x2: 8/8 directions visit every cell exactly once
+  path cover 7x11: 8/8 directions visit every cell exactly once
+  path cover 8x9: 8/8 directions visit every cell exactly once
+  path cover 9x7: 8/8 directions visit every cell exactly once
+  path cover 9x8: 8/8 directions visit every cell exactly once
+  path cover 17x13: 8/8 directions visit every cell exactly once
+  path cover 257x9: 8/8 directions visit every cell exactly once
+  path cover 40x7: 8/8 directions visit every cell exactly once
+  path cover 40x24: 8/8 directions visit every cell exactly once
+  path cover 1482x1000: 8/8 directions visit every cell exactly once
+  path cover 2964x2000: 8/8 directions visit every cell exactly once
+  atomic pack: 65536 / 65536 words hold 0x05B005B0 (two halves of 1456) after 8 concurrent packed adds
+  atomic pack (distinct halves): 32-bit 65536 / 65536 words = (1456, 8), 64-bit 65536 / 65536 words = (1456, 0, 8, 1448), guard words still zero at the end: 32-bit 65536 / 65536, 64-bit 65536 / 65536
+  wta: 240/240 crafted cases match cpu_wta (cells with |r-l|=1: 870, =2: 601, invalidated: 9767)
+  selftest: PASS
+RESULT selftest rc=0
+## summary section 1: PASS 1  FAIL 0  UNSUPPORTED 0

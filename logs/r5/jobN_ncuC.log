@@ -1,0 +1,7 @@
+srun: job 425418 queued and waiting for resources
+srun: job 425418 has been allocated resources
+# jobN ncuC 2026-12-17T02:31:21Z src 8ae8a4216030 binary 898cf63d42c4 job 425418
+NCU W3 agg_ sw_2964x2000_d128 launches 1  time 7393408.000 ms  warp-inst 7.732e+09  dram R 7.717e+08 W 6.136e+09 byte  dram% 52.9  L2 bytes 1.268e+10  L2 hit 45.3%  L1 hit 93.6%  active warps 91.2%  eligible/cycle 2.51  issue active 69.9%  regs 37  local ld/st 26955776/103016448  SM% 66.4  top stalls long_scoreboard_pipe_l1tex 8.06, long_scoreboard 8.06, not_selected 2.58, math_pipe_throttle 1.93
+NCU W5 agg_ sw_2964x2000_d128 launches 1  time 6596512.000 ms  warp-inst 4.653e+09  dram R 7.129e+08 W 6.134e+09 byte  dram% 58.8  L2 bytes 1.16e+10  L2 hit 41.0%  L1 hit 94.1%  active warps 92.3%  eligible/cycle 1.01  issue active 46.1%  regs 40  local ld/st 26955776/103016448  SM% 44.1  top stalls long_scoreboard_pipe_l1tex 17.51, long_scoreboard 17.51, mio_throttle_pipe_mio 1.31, mio_throttle 1.31
+NCU W6 agg_ sw_2964x2000_d128 launches 1  time 6737152.000 ms  warp-inst 6.502e+09  dram R 7.244e+08 W 6.133e+09 byte  dram% 57.7  L2 bytes 1.155e+10  L2 hit 40.4%  L1 hit 94.2%  active warps 62.6%  eligible/cycle 1.41  issue active 60.9%  regs 60  local ld/st 26955776/103016448  SM% 60.2  top stalls long_scoreboard_pipe_l1tex 7.77, long_scoreboard 7.77, not_selected 1.31, selected 1.00
+# end 2026-12-17T02:31:29Z

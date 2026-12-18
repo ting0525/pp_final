@@ -1,0 +1,10 @@
+# 2026-12-17T17:28:27Z tools/timeline.py failure conditions (REVIEW_FIXES3 P2-4); timeline.py sha256 b95e22234a05
+## 1. full set logs/next/nsys (files: moto128_W2_cuda_gpu_trace.csv moto128_W3_cuda_gpu_trace.csv moto128_W3s_cuda_gpu_trace.csv moto128_lib_cuda_gpu_trace.csv motofull_W2_cuda_gpu_trace.csv motofull_W3_cuda_gpu_trace.csv motofull_W3s_cuda_gpu_trace.csv motofull_lib_cuda_gpu_trace.csv )
+# exit code 0
+output identical to logs/next/timeline_table.md (diff exit 0)
+## 2. only the four moto128 files (files: moto128_W2_cuda_gpu_trace.csv moto128_W3_cuda_gpu_trace.csv moto128_W3s_cuda_gpu_trace.csv moto128_lib_cuda_gpu_trace.csv )
+trace files ['moto128_W2', 'moto128_W3', 'moto128_W3s', 'moto128_lib'] != expected ['moto128_W2', 'moto128_W3', 'moto128_W3s', 'moto128_lib', 'motofull_W2', 'motofull_W3', 'motofull_W3s', 'motofull_lib']
+# exit code 1
+## 3. empty directory (files: 0)
+trace files [] != expected ['moto128_W2', 'moto128_W3', 'moto128_W3s', 'moto128_lib', 'motofull_W2', 'motofull_W3', 'motofull_W3s', 'motofull_lib']
+# exit code 1

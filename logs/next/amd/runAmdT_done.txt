@@ -1,0 +1,10 @@
+jobT amd_a 71 rc=0 18 ok, 0 bad
+jobT amd_b 71 rc=0 9 ok, 0 bad
+jobT amd_a 72 rc=0 18 ok, 0 bad
+jobT amd_b 72 rc=0 9 ok, 0 bad
+jobT amd_a 73 rc=0 18 ok, 0 bad
+jobT amd_b 73 rc=0 9 ok, 0 bad
+jobT amdd 71 rc=0 20 ok, 0 bad
+jobT amdd 72 rc=0 20 ok, 0 bad
+jobT amdd 73 rc=0 20 ok, 0 bad
+ALLDONE

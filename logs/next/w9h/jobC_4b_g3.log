@@ -1,0 +1,10 @@
+srun: job 426503 queued and waiting for resources
+srun: job 426503 has been allocated resources
+# jobC 2026-12-17T16:47:02Z src sgm.cu 2044ab554998 binary 6b5967f48732 (build.sha256 verified) backend cuda host gpu4 job 426503 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 4b. moto144: L planes by sha256 (32 lanes x 8)
+RESULT moto144 W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT moto144 W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT moto144 W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W9w  : PASS  結果：14 個正確，0 個錯誤
+## summary section 4b: PASS 5  FAIL 0  UNSUPPORTED 0

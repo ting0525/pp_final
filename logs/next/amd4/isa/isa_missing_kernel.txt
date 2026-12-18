@@ -1,0 +1,3 @@
+# 2026-12-17T17:28:34Z python3 isa_diff.py sgm_hip-hip-amdgcn-amd-amdhsa-gfx1201.s _Z1nosuch _Z13agg_h2_kernelILi32ELi1ELb1ELb0ELi1ELi0EEv7AggArgs
+ERROR kernel _Z1nosuch not found
+# exit code 2

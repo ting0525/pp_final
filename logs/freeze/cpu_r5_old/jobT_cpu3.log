@@ -1,0 +1,17 @@
+# jobT cpu3 seed 1 2026-12-17T02:25:46Z src 8ae8a4216030 binary 898cf63d42c4 lib 148ae16cad18 host gpu4 job 425410
+NVIDIA GeForce RTX 5090, 595.112.07, 195 MHz, 3105 MHz, 50, 13.61 W
+### sw_2964x2000_d128 cpu threads 2
+cpu threads 2  census 244.3  cost 2017.8  agg 10328.2  wta+lr 1094.3  total 13725.6 ms  (cold, first run)
+cpu threads 2  census 245.7  cost 1719.0  agg 9598.6  wta+lr 1022.8  total 12618.7 ms (min 12618.7 max 12618.7, n=1, warm)
+  samples total ms: 12618.7
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### motofull cpu threads 2
+cpu threads 2  census 244.5  cost 4033.4  agg 19651.3  wta+lr 1465.3  total 25435.1 ms  (cold, first run)
+cpu threads 2  census 246.1  cost 3452.2  agg 18959.2  wta+lr 1459.1  total 24148.8 ms (min 24148.8 max 24148.8, n=1, warm)
+  samples total ms: 24148.8
+  quality: bad-2px 19.82% (left WTA, |d - truth| > 2, 5761176 px with truth > 0); after L-R check kept 83.1%, bad among kept 9.15%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+195 MHz, 44
+# end 2026-12-17T02:27:03Z

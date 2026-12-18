@@ -1,0 +1,20 @@
+srun: job 425867 queued and waiting for resources
+srun: job 425867 has been allocated resources
+# jobT cpu3 seed 0 2026-12-17T08:27:03Z src 1df29d7c6b4e binary be7db382506c lib 148ae16cad18 host gpu4 job 425867
+NVIDIA GeForce RTX 5090, 595.112.07, 427 MHz, 3105 MHz, 43, 45.31 W
+# other jobs on the node: yez:gres/gpu:amd:1:16 pp26group29:gres/gpu:amd:1:32 pp26s016:gres/gpu:nvidia:1:2 pp26s016:gres/gpu:nvidia:1:2 
+### sw_2964x2000_d128 cpu threads 2
+cpu threads 2  census 243.7  cost 2036.6  agg 11162.5  wta+lr 1222.9  total 14705.9 ms  (cold, first run)
+cpu threads 2  census 245.6  cost 1719.4  agg 10133.5  wta+lr 1129.5  total 13370.2 ms (min 13252.6 max 13424.7, n=3, warm)
+  samples total ms: 13370.2 13252.6 13424.7
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### motofull cpu threads 2
+cpu threads 2  census 243.7  cost 4035.9  agg 21447.2  wta+lr 1486.0  total 27253.6 ms  (cold, first run)
+cpu threads 2  census 245.5  cost 3563.9  agg 17829.1  wta+lr 1452.0  total 23120.7 ms (min 22802.6 max 24778.6, n=3, warm)
+  samples total ms: 24778.6 23120.7 22802.6
+  quality: bad-2px 19.82% (left WTA, |d - truth| > 2, 5761176 px with truth > 0); after L-R check kept 83.1%, bad among kept 9.15%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+195 MHz, 37
+# end 2026-12-17T08:29:37Z

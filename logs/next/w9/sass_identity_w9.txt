@@ -1,0 +1,5 @@
+common kernels: 77 IDENTICAL, 0 DIFFERENT
+only in new: _Z10agg_kernelILi16ELi1ELb1ELb0ELi2EEv7AggArgs (1010 lines)
+only in new: _Z10agg_kernelILi32ELi1ELb1ELb0ELi2EEv7AggArgs (802 lines)
+only in new: _Z10agg_kernelILi32ELi2ELb1ELb0ELi2EEv7AggArgs (1250 lines)
+only in new: _Z16atom_pack_kernelPji (98 lines)

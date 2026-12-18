@@ -1,0 +1,10 @@
+srun: job 426424 queued and waiting for resources
+srun: job 426424 has been allocated resources
+# jobC 2026-12-17T16:05:59Z src sgm.cu 7bf5f5795c52 binary 018189b35e21 backend cuda host gpu4 job 426424 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 4a. moto128: L planes by sha256 (32 lanes x 4)
+RESULT moto128 W5v  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT moto128 W5v2  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT moto128 W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto128 W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto128 W9w  : PASS  結果：14 個正確，0 個錯誤
+## summary section 4a: PASS 5  FAIL 0  UNSUPPORTED 0

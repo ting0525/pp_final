@@ -1,0 +1,35 @@
+srun: job 426044 queued and waiting for resources
+srun: job 426044 has been allocated resources
+# jobC 2026-12-17T09:46:21Z src 1eb75d86d7cc binary 69bca3173ff4 host gpu4 job 426044 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 9c. W9: block sizes, repeated runs with other direction orders, negative tests, memcheck
+RESULT edge/e_17x13_d16_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --stress 20 : PASS stress: 20 / 20
+RESULT cones W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_1x1_d4_const W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d132_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d256_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge2/e_265x13_d256_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT moto128 W9w --stress 20 : PASS stress: 20 / 20
+NEG ok   W9w --neg skip : run rc=3 compare rc=1 (MISMATCH S)
+NEG ok   W9w --neg dup : run rc=3 compare rc=1 (MISMATCH S)
+NEG ok   W9w --neg nozero : run rc=3 compare rc=1 (MISMATCH S)
+SANITIZER memcheck W9w tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9w edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9w edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9w edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9w edge2/e_265x13_d252_rand : ok ERROR SUMMARY: 0 errors
+## summary section 9c: PASS 30  FAIL 0  UNSUPPORTED 0

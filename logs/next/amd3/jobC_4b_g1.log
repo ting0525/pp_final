@@ -1,0 +1,11 @@
+srun: job 426435 queued and waiting for resources
+srun: job 426435 has been allocated resources
+# jobC 2026-12-17T16:07:32Z src sgm_hip.cpp 0d609c091346 binary e7a3d92638c2 backend hip host gpu4 job 426435 gpu No devices were found
+## 4b. moto144: L planes by sha256 (32 lanes x 8)
+RESULT moto144 W0  : PASS  結果：15 個正確，0 個錯誤
+RESULT moto144 W1  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W2  : PASS  結果：13 個正確，0 個錯誤
+RESULT moto144 W3  : PASS  結果：13 個正確，0 個錯誤
+RESULT moto144 W3s  : PASS  結果：13 個正確，0 個錯誤
+RESULT moto144 W0t  : PASS  結果：14 個正確，0 個錯誤
+## summary section 4b: PASS 6  FAIL 0  UNSUPPORTED 0

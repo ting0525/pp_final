@@ -1,0 +1,8 @@
+  740 /tmp/pp_v0.txt
+  740 /tmp/pp_v2.txt
+ 1480 total
+Q=1 SASS VEC=0 vs VEC=2: IDENTICAL
+  932 /tmp/pp_w0.txt
+  932 /tmp/pp_w2.txt
+ 1864 total
+G=16 Q=1 SASS VEC=0 vs VEC=2: IDENTICAL

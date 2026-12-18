@@ -1,0 +1,18 @@
+# _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs
+ok   same: exit 0 (want 0)  IDENTICAL  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [1194 lines, body 0f2336e162d5, meta 181976a83816]  vs  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1E
+ok   branch: exit 1 (want 1)  DIFFERENT  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [1194 lines, body 0f2336e162d5, meta 181976a83816]  vs  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1E
+ok   resource: exit 1 (want 1)  DIFFERENT  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [1194 lines, body 0f2336e162d5, meta 181976a83816]  vs  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1E
+ok   instr: exit 1 (want 1)  DIFFERENT  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [1194 lines, body 0f2336e162d5, meta 181976a83816]  vs  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1E
+ok   end: exit 2 (want 2)  ERROR /tmp/tmpq15253fs/end.s: _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs metadata refers to another function end: .amdhsa_inst_pref_size ((instprefsi
+ok   nometa: exit 2 (want 2)  ERROR /tmp/tmpq15253fs/nometa.s: no metadata block for kernel _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs
+ok   dupmeta: exit 2 (want 2)  ERROR /tmp/tmpq15253fs/dupmeta.s: two metadata blocks for _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs
+isa_diff selftest: 7 / 7 as expected
+# _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs
+ok   same: exit 0 (want 0)  IDENTICAL  _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs [776 lines, body 166ee41d4e75, meta 1993a4356979]  vs  _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs 
+ok   branch: exit 1 (want 1)  DIFFERENT  _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs [776 lines, body 166ee41d4e75, meta 1993a4356979]  vs  _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs 
+ok   resource: exit 1 (want 1)  DIFFERENT  _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs [776 lines, body 166ee41d4e75, meta 1993a4356979]  vs  _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs 
+ok   instr: exit 1 (want 1)  DIFFERENT  _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs [776 lines, body 166ee41d4e75, meta 1993a4356979]  vs  _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs 
+ok   end: exit 2 (want 2)  ERROR /tmp/tmpqsq9bo_w/end.s: _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs metadata refers to another function end: .amdhsa_inst_pref_size ((instprefsize(.Lfu
+ok   nometa: exit 2 (want 2)  ERROR /tmp/tmpqsq9bo_w/nometa.s: no metadata block for kernel _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs
+ok   dupmeta: exit 2 (want 2)  ERROR /tmp/tmpqsq9bo_w/dupmeta.s: two metadata blocks for _Z10agg_kernelILi32ELi1ELb1ELb0ELi3EEv7AggArgs
+isa_diff selftest: 7 / 7 as expected

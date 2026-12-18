@@ -1,0 +1,41 @@
+srun: job 425434 queued and waiting for resources
+srun: job 425434 has been allocated resources
+# jobAB 2026-12-17T02:45:07Z A=r5 898cf63d42c4 B=r6 8db1a262afaa job 425434
+2415 MHz, 14001 MHz, 3105 MHz, 42, 73.76 W, P0
+### cones W5 A
+gpu W5  census 0.010  cost/memset 0.002  agg 0.181  wta+lr 0.022  total 0.214 ms (min 0.211 max 0.221, n=20)  agg 478.1 Gcell-upd/s  device 0.090 GB
+### cones W5 B
+gpu W5  census 0.010  cost/memset 0.002  agg 0.181  wta+lr 0.023  total 0.214 ms (min 0.210 max 0.221, n=20)  agg 477.5 Gcell-upd/s  device 0.090 GB
+### moto128 W5 A
+gpu W5  census 0.041  cost/memset 0.002  agg 1.647  wta+lr 0.972  total 2.659 ms (min 2.638 max 2.702, n=20)  agg 921.4 Gcell-upd/s  device 1.553 GB
+### moto128 W5 B
+gpu W5  census 0.040  cost/memset 0.002  agg 1.604  wta+lr 0.975  total 2.617 ms (min 2.592 max 2.676, n=20)  agg 946.1 Gcell-upd/s  device 1.553 GB
+### motofull W5 A
+gpu W5  census 0.153  cost/memset 0.002  agg 17.295  wta+lr 7.599  total 25.048 ms (min 24.749 max 25.247, n=20)  agg 702.0 Gcell-upd/s  device 12.283 GB
+### motofull W5 B
+gpu W5  census 0.153  cost/memset 0.002  agg 17.334  wta+lr 7.597  total 25.089 ms (min 24.871 max 25.204, n=20)  agg 700.4 Gcell-upd/s  device 12.283 GB
+### cones W5 A
+gpu W5  census 0.010  cost/memset 0.002  agg 0.181  wta+lr 0.022  total 0.214 ms (min 0.211 max 0.219, n=20)  agg 478.1 Gcell-upd/s  device 0.090 GB
+### cones W5 B
+gpu W5  census 0.010  cost/memset 0.002  agg 0.181  wta+lr 0.022  total 0.214 ms (min 0.212 max 0.221, n=20)  agg 478.1 Gcell-upd/s  device 0.090 GB
+### moto128 W5 A
+gpu W5  census 0.041  cost/memset 0.002  agg 1.661  wta+lr 0.971  total 2.674 ms (min 2.642 max 2.718, n=20)  agg 913.4 Gcell-upd/s  device 1.553 GB
+### moto128 W5 B
+gpu W5  census 0.040  cost/memset 0.002  agg 1.604  wta+lr 0.977  total 2.618 ms (min 2.601 max 2.674, n=20)  agg 946.1 Gcell-upd/s  device 1.553 GB
+### motofull W5 A
+gpu W5  census 0.153  cost/memset 0.002  agg 17.278  wta+lr 7.599  total 25.032 ms (min 24.856 max 25.213, n=20)  agg 702.6 Gcell-upd/s  device 12.283 GB
+### motofull W5 B
+gpu W5  census 0.152  cost/memset 0.002  agg 17.276  wta+lr 7.597  total 25.041 ms (min 24.780 max 25.154, n=20)  agg 702.7 Gcell-upd/s  device 12.283 GB
+### cones W5 A
+gpu W5  census 0.010  cost/memset 0.002  agg 0.181  wta+lr 0.022  total 0.214 ms (min 0.211 max 0.220, n=20)  agg 478.1 Gcell-upd/s  device 0.090 GB
+### cones W5 B
+gpu W5  census 0.010  cost/memset 0.002  agg 0.181  wta+lr 0.022  total 0.215 ms (min 0.211 max 0.219, n=20)  agg 478.4 Gcell-upd/s  device 0.090 GB
+### moto128 W5 A
+gpu W5  census 0.041  cost/memset 0.002  agg 1.651  wta+lr 0.973  total 2.667 ms (min 2.644 max 2.699, n=20)  agg 919.1 Gcell-upd/s  device 1.553 GB
+### moto128 W5 B
+gpu W5  census 0.040  cost/memset 0.002  agg 1.606  wta+lr 0.975  total 2.625 ms (min 2.592 max 2.661, n=20)  agg 944.8 Gcell-upd/s  device 1.553 GB
+### motofull W5 A
+gpu W5  census 0.152  cost/memset 0.002  agg 17.260  wta+lr 7.597  total 25.007 ms (min 24.729 max 25.229, n=20)  agg 703.4 Gcell-upd/s  device 12.283 GB
+### motofull W5 B
+gpu W5  census 0.153  cost/memset 0.002  agg 17.307  wta+lr 7.597  total 25.061 ms (min 24.808 max 25.215, n=20)  agg 701.5 Gcell-upd/s  device 12.283 GB
+2407 MHz, 14001 MHz, 50, 413.64 W, P0

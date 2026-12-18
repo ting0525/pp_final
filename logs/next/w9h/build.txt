@@ -1,0 +1,3 @@
+backend cuda
+command nvcc -O3 -std=c++17 -arch=sm_120 -lineinfo -Xcompiler -fopenmp -Xptxas -v -o sgm sgm.cu
+nvcc Build cuda_13.4.r13.4/compiler.38855100_0

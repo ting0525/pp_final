@@ -1,0 +1,23 @@
+# 2026-12-17T17:28:46Z permissions and mounts of ~/sgm/data on gpu4
+entries under ~/sgm/data: 669; with any write bit (find -perm /222): 0
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/cones
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/edge
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/edge2
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/moto128
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/moto144
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/motofull
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/sw_1482x1000_d192
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/sw_1482x1000_d256
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/sw_1482x1000_d64
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/sw_2224x1501_d128
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/sw_2964x2000_d128
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/sw_372x251_d128
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/sw_740x499_d128
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/teddy
+dr-xr-xr-x pp26s052 /home/pp26s052/sgm/data/tiny
+## findmnt -T ~/sgm/data
+TARGET SOURCE                          FSTYPE OPTIONS
+/home  /dev/mapper/ubuntu--vg-home--lv xfs    rw,relatime,inode64,logbufs=8,logbsize=32k,usrquota,prjquota
+## mounts whose target is under the home directory
+(end of list)

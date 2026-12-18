@@ -1,0 +1,12 @@
+section 1 rc=0 ## summary section 1: PASS 1  FAIL 0  UNSUPPORTED 0
+section 2 rc=0 ## summary section 2: PASS 27  FAIL 0  UNSUPPORTED 0
+section 3 rc=0 ## summary section 3: PASS 308  FAIL 0  UNSUPPORTED 4
+section 4a rc=0 ## summary section 4a: PASS 13  FAIL 0  UNSUPPORTED 0
+section 4b rc=0 ## summary section 4b: PASS 12  FAIL 0  UNSUPPORTED 1
+section 4c rc=0 ## summary section 4c: PASS 13  FAIL 0  UNSUPPORTED 0
+section 5 rc=0 ## summary section 5: PASS 78  FAIL 0  UNSUPPORTED 12
+section 6 rc=0 ## summary section 6: PASS 12  FAIL 0  UNSUPPORTED 0
+section 7a rc=0 ## summary section 7a: PASS 28  FAIL 0  UNSUPPORTED 0
+section 7b rc=0 ## summary section 7b: PASS 23  FAIL 1  UNSUPPORTED 0
+section 7c rc=0 ## summary section 7c: PASS 18  FAIL 2  UNSUPPORTED 0
+ALLDONE

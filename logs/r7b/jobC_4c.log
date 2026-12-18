@@ -1,0 +1,7 @@
+srun: job 425455 queued and waiting for resources
+srun: job 425455 has been allocated resources
+# jobC 2026-12-17T02:56:12Z src 1df29d7c6b4e binary be7db382506c host gpu4 job 425455 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 4c. motofull: three disparities
+RESULT motofull W5 disp-only : PASS
+RESULT motofull W5v2 disp-only : PASS
+## summary section 4c: PASS 2  FAIL 0  UNSUPPORTED 0

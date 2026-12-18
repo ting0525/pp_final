@@ -1,0 +1,14 @@
+srun: job 426519 queued and waiting for resources
+srun: job 426519 has been allocated resources
+# jobC 2026-12-17T16:48:34Z src sgm.cu 2044ab554998 binary 6b5967f48732 (build.sha256 verified) backend cuda host gpu4 job 426519 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 9b. W9q / W9 on moto128, moto144 (S and 8 L by sha256), motofull (three disparities + S sha256 streamed through a fifo)
+RESULT moto128 W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto128 W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto128 W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT motofull W9q disp+S-sha256 : PASS (run rc=0, reader rc=0, bytes 3035136000, S sha256 e0f189234dbcdf5b7509f3fcdaa5314b2bf316177e09b5cb8385354068a311f4, want e0f189234dbcdf5b7509f3fcdaa5314b2bf316177e09b5cb8385354068a311f4)
+RESULT motofull W9 disp+S-sha256 : PASS (run rc=0, reader rc=0, bytes 3035136000, S sha256 e0f189234dbcdf5b7509f3fcdaa5314b2bf316177e09b5cb8385354068a311f4, want e0f189234dbcdf5b7509f3fcdaa5314b2bf316177e09b5cb8385354068a311f4)
+RESULT motofull W9w disp+S-sha256 : PASS (run rc=0, reader rc=0, bytes 3035136000, S sha256 e0f189234dbcdf5b7509f3fcdaa5314b2bf316177e09b5cb8385354068a311f4, want e0f189234dbcdf5b7509f3fcdaa5314b2bf316177e09b5cb8385354068a311f4)
+## summary section 9b: PASS 9  FAIL 0  UNSUPPORTED 0

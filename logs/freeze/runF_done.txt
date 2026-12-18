@@ -1,0 +1,9 @@
+jobC 7c rc=0 ## summary section 7c: PASS 8  FAIL 0  UNSUPPORTED 0
+jobT main 41 rc=0 51 ok, 0 bad
+jobT sweep 41 rc=0 34 ok, 0 bad
+jobT main 42 rc=0 51 ok, 0 bad
+jobT sweep 42 rc=0 34 ok, 0 bad
+jobT main 43 rc=0 51 ok, 0 bad
+jobT sweep 43 rc=0 34 ok, 0 bad
+jobN ncuF rc=0
+ALLDONE

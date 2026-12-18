@@ -1,0 +1,3 @@
+backend hip
+command (in isa/) hipcc -O3 -std=c++17 --offload-arch=gfx1201 --save-temps -Wl,-rpath,/opt/rocm/core-10.0/lib -o ../sgm ../sgm_hip.cpp
+hipcc HIP version: 7.15.26333-0000000

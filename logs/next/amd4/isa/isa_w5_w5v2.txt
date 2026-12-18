@@ -1,0 +1,13 @@
+# 2026-12-17T16:45:15Z W5 (VEC=0) vs W5v2 (VEC=2): (32,1), (16,1) expected IDENTICAL; Q=2 pairs as positive controls expected DIFFERENT
+# python3 isa_diff.py sgm_hip-hip-amdgcn-amd-amdhsa-gfx1201.s _Z13agg_h2_kernelILi32ELi1ELb1ELb0ELi1ELi0EEv7AggArgs _Z13agg_h2_kernelILi32ELi1ELb1ELb0ELi1ELi2EEv7AggArgs
+IDENTICAL  _Z13agg_h2_kernelILi32ELi1ELb1ELb0ELi1ELi0EEv7AggArgs [788 lines, body dd1a085f6852, meta 1993a4356979]  vs  _Z13agg_h2_kernelILi32ELi1ELb1ELb0ELi1ELi2EEv7AggArgs [788 lines, body dd1a085f6852, meta 1993a4356979]
+# exit code 0
+# python3 isa_diff.py sgm_hip-hip-amdgcn-amd-amdhsa-gfx1201.s _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi0EEv7AggArgs _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs
+DIFFERENT  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi0EEv7AggArgs [1058 lines, body 8752762d370a, meta b89864d2d90e]  vs  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [1194 lines, body 0f2336e162d5, meta 181976a83816]  body differs from line 43; metadata differs
+# exit code 1
+# python3 isa_diff.py sgm_hip-hip-amdgcn-amd-amdhsa-gfx1201.s _Z13agg_h2_kernelILi16ELi1ELb1ELb0ELi1ELi0EEv7AggArgs _Z13agg_h2_kernelILi16ELi1ELb1ELb0ELi1ELi2EEv7AggArgs
+IDENTICAL  _Z13agg_h2_kernelILi16ELi1ELb1ELb0ELi1ELi0EEv7AggArgs [1607 lines, body fd9d782d235e, meta 4781ac87df6b]  vs  _Z13agg_h2_kernelILi16ELi1ELb1ELb0ELi1ELi2EEv7AggArgs [1607 lines, body fd9d782d235e, meta 4781ac87df6b]
+# exit code 0
+# python3 isa_diff.py sgm_hip-hip-amdgcn-amd-amdhsa-gfx1201.s _Z13agg_h2_kernelILi16ELi2ELb1ELb0ELi1ELi0EEv7AggArgs _Z13agg_h2_kernelILi16ELi2ELb1ELb0ELi1ELi2EEv7AggArgs
+DIFFERENT  _Z13agg_h2_kernelILi16ELi2ELb1ELb0ELi1ELi0EEv7AggArgs [1897 lines, body ea37c6329491, meta 8c5b7745cdd6]  vs  _Z13agg_h2_kernelILi16ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [2032 lines, body 1f19608358d8, meta 1d4bbbdf12a9]  body differs from line 43; metadata differs
+# exit code 1

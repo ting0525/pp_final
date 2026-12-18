@@ -1,0 +1,10 @@
+srun: job 426137 queued and waiting for resources
+srun: job 426137 has been allocated resources
+# jobC 2026-12-17T10:42:36Z src sgm_hip.cpp 3e7588575ee3 binary 81b794e08cdb host gpu4 job 426137 gpu No devices were found
+## 4b. moto144: L planes by sha256 (32 lanes x 8)
+RESULT moto144 W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT moto144 W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT moto144 W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W9w  : PASS  結果：14 個正確，0 個錯誤
+## summary section 4b: PASS 5  FAIL 0  UNSUPPORTED 0

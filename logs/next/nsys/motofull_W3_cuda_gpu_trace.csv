@@ -1,0 +1,94 @@
+Start (ns),Duration (ns),CorrId,GrdX,GrdY,GrdZ,BlkX,BlkY,BlkZ,Reg/Trd,StcSMem (MB),DymSMem (MB),Bytes (MB),Throughput (MB/s),SrcMemKd,DstMemKd,Device,Ctx,GreenCtx,Strm,Name
+764944650,692063,128,,,,,,,,,,5.928,8560.032,Pageable,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+765759400,695711,129,,,,,,,,,,5.928,8518.536,Pageable,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+770687996,56704,158,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+770744924,67232,160,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+770818684,16514550,166,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+787336818,7266541,170,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+794606015,53440,174,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+794659679,60544,176,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+794723199,17003093,181,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+811728948,7273197,184,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+819003969,57632,188,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+819061857,67936,190,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+819133345,17337300,195,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+836472981,7276397,198,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+843750882,57728,202,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+843808866,67200,204,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+843878210,16983221,209,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+860863479,7265709,212,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+868132260,56384,216,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+868188900,64992,218,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+868257572,17017461,223,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+885277689,7273293,226,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+892667494,59008,233,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+892726790,80256,235,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+892811910,17016501,240,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+909830043,7270125,243,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+917125448,60512,253,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+917186216,75232,255,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+917264904,17325716,260,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+934592412,7265741,263,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+941878505,56992,273,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+941935753,70304,275,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+942010857,17159476,280,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+959172381,7271054,283,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+966495179,1345628,293,,,,,,,,,,11.856,8809.008,Device,Pageable,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+967960551,1341820,294,,,,,,,,,,11.856,8832.720,Device,Pageable,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+969424163,1299165,295,,,,,,,,,,11.856,9117.264,Device,Pageable,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+987605813,209983,299,,,,,,,,,,5.928,28229.136,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+987816180,210336,300,,,,,,,,,,5.928,28181.712,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+988033492,61504,303,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+988095252,80224,305,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+988177908,16544949,310,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+1004725961,7272174,313,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+1012001975,467263,315,,,,,,,,,,11.856,25371.840,Device,Pinned,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+1012487446,210399,317,,,,,,,,,,5.928,28169.856,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1012698229,209984,318,,,,,,,,,,5.928,28229.136,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1012913237,54464,321,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1012967957,68287,323,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1013039668,17274581,328,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+1030315624,7270894,331,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+1037595766,420031,333,,,,,,,,,,11.856,28217.280,Device,Pinned,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+1038028437,209983,335,,,,,,,,,,5.928,28229.136,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1038238836,209856,336,,,,,,,,,,5.928,28246.920,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1038455828,58336,339,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1038514420,78463,341,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1038596499,16886294,346,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+1055485513,7272077,349,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+1062760502,424287,351,,,,,,,,,,11.856,27932.736,Device,Pinned,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+1063211669,219871,353,,,,,,,,,,5.928,26960.544,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1063431924,209856,354,,,,,,,,,,5.928,28246.920,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1063648212,61504,357,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1063709972,81439,359,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1063794995,17672820,364,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+1081470439,7278413,367,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+1088754676,420095,369,,,,,,,,,,11.856,28217.280,Device,Pinned,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+1089194899,209855,371,,,,,,,,,,5.928,28246.920,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1089405138,209824,372,,,,,,,,,,5.928,28246.920,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1089622930,57600,375,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1089680786,76000,377,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1089759474,16921173,382,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+1106683335,7271117,385,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+1113957300,428639,387,,,,,,,,,,11.856,27648.192,Device,Pinned,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+1114407187,212703,389,,,,,,,,,,5.928,27867.528,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1114620274,233504,390,,,,,,,,,,5.928,25383.696,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1114862418,56512,393,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1114919186,74495,395,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1114996945,17387956,400,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+1132387685,7267950,403,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+1139659635,420223,405,,,,,,,,,,11.856,28205.424,Device,Pinned,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+1140104210,210079,407,,,,,,,,,,5.928,28217.280,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1140314705,212096,408,,,,,,,,,,5.928,27944.592,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1140531985,62143,411,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1140594384,81952,413,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1140678768,17126581,418,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+1157807461,7272301,421,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+1165083442,425247,423,,,,,,,,,,11.856,27873.456,Device,Pinned,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+1165535441,210080,425,,,,,,,,,,5.928,28217.280,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1165745905,213151,426,,,,,,,,,,5.928,27808.248,Pinned,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+1165965008,57536,429,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1166022800,76320,431,24,2000,1,128,1,1,40,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"census_kernel(const unsigned char *, int, int, unsigned long *)"
+1166101584,17218356,436,3726,1,1,256,1,1,39,0.000,0.000,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void agg_kernel<(int)32, (int)2, (bool)1, (bool)0, (int)1>(AggArgs)"
+1183322340,7274445,439,2000,1,1,256,1,1,40,0.000,0.018,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void wta_kernel<(int)32, (int)2, (bool)0>(const unsigned short *, const unsigned char *, int, int, int, short *, short *, short *)"
+1190604529,426271,441,,,,,,,,,,11.856,27802.320,Device,Pinned,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]

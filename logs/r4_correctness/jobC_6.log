@@ -1,0 +1,16 @@
+# jobC 2026-12-17T02:15:40Z src 4e215ace7b39 binary 6f63d3d650e0 host gpu4 job 425392 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 6. negative tests (each must be rejected)
+NEG ok   rc=1 : ./sgm out/t1 W5 2
+NEG ok   rc=3 : ./sgm out/t2 W5 2
+NEG ok   rc=1 : ./sgm out/t1 W5 2
+NEG ok   rc=64 : ./sgm out/t3 W5 2 --dump out/t3/
+NEG ok   copy untouched
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 2 --block 16
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 2 --block 48
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 0
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 2 --bogus
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W3 2 --lanes 16
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/moto144 W7 2
+NEG ok   rc=1 : python3 /home/pp26s052/sgm/compare.py /home/pp26s052/sgm/data/tiny out/e --need L_right.u8,L_left.u8,L_down.u8,L_up.u8,L_downright.u8,L_downleft.u8,L_upright.u8,L_upleft.u8,census_left.u64,census_right.u64,disp_left.i16,disp_right.i16,disp_final.i16
+NEG ok   rc=1 : python3 /home/pp26s052/sgm/compare.py /home/pp26s052/sgm/data/tiny /home/pp26s052/sgm/data/tiny
+## summary section 6: PASS 12  FAIL 0  UNSUPPORTED 0

@@ -1,0 +1,13 @@
+srun: job 425508 queued and waiting for resources
+srun: job 425508 has been allocated resources
+# jobC 2026-12-17T03:03:32Z src 1df29d7c6b4e binary be7db382506c host gpu4 job 425508 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 7c. compute-sanitizer racecheck, synccheck
+SANITIZER racecheck W5v tiny : ok 
+SANITIZER racecheck W5v edge/e_257x9_d144_rand : ok 
+SANITIZER racecheck W5v2 tiny : ok 
+SANITIZER racecheck W5v2 edge/e_257x9_d144_rand : ok 
+SANITIZER synccheck W5v tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER synccheck W5v edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER synccheck W5v2 tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER synccheck W5v2 edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+## summary section 7c: PASS 8  FAIL 0  UNSUPPORTED 0

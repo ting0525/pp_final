@@ -1,0 +1,33 @@
+srun: job 426531 queued and waiting for resources
+srun: job 426531 has been allocated resources
+# jobC 2026-12-17T16:51:03Z src sgm_hip.cpp 3f15b95a6e83 binary 45b38bf019df (build.sha256 verified) backend hip host gpu4 job 426531 gpu No devices were found
+## 8. vector census loads at the boundary: W5 (control), W5v, W5v2
+RESULT edge2/e_265x13_d192_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W5 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d192_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W5v --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W5v --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5v --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d192_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W5v2 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W5v2 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5v2 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v2 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+SANITIZER skipped: compute-sanitizer not available on this platform
+## summary section 8: PASS 27  FAIL 0  UNSUPPORTED 0

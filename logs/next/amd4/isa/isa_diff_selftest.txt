@@ -1,0 +1,19 @@
+# 2026-12-17T17:03:58Z python3 isa_diff_selftest.py sgm_hip-hip-amdgcn-amd-amdhsa-gfx1201.s _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs
+ok   same: exit 0 (want 0)  IDENTICAL  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [1194 lines, body 0f2336e162d5, meta 181976a83816]  vs  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1E
+ok   branch: exit 1 (want 1)  DIFFERENT  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [1194 lines, body 0f2336e162d5, meta 181976a83816]  vs  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1E
+ok   resource: exit 1 (want 1)  DIFFERENT  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [1194 lines, body 0f2336e162d5, meta 181976a83816]  vs  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1E
+ok   instr: exit 1 (want 1)  DIFFERENT  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [1194 lines, body 0f2336e162d5, meta 181976a83816]  vs  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1E
+ok   end: exit 2 (want 2, text 'refers to another function end')  ERROR /tmp/tmpqh_9gz5z/end.s: _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs metadata refers to another function end: .amdhsa_inst_pref_size ((instprefsi
+ok   nometa: exit 2 (want 2, text 'no metadata block for kernel')  ERROR /tmp/tmpqh_9gz5z/nometa.s: no metadata block for kernel _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs
+ok   dupmeta: exit 2 (want 2, text 'two metadata blocks')  ERROR /tmp/tmpqh_9gz5z/dupmeta.s: two metadata blocks for _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs
+ok   syn_same: exit 0 (want 0, text 'IDENTICAL')  IDENTICAL  _Z1a [2 lines, body 2107df363be0, meta 9e2a9c840497]  vs  _Z1b [2 lines, body 2107df363be0, meta 9e2a9c840497]
+ok   syn_longer_symbol: exit 2 (want 2, text 'refers to another function end')  ERROR /tmp/tmpqh_9gz5z/syn_longer_symbol.s: _Z1a metadata refers to another function end: .amdhsa_inst_pref_size ((.Lfunc_end7-_Z1aX)+63)/64
+ok   syn_empty_meta: exit 2 (want 2, text 'empty metadata block')  ERROR /tmp/tmpqh_9gz5z/syn_empty_meta.s: empty metadata block (no directives) for _Z1a
+ok   syn_labels_only: exit 2 (want 2, text 'no instructions in _Z1b')  ERROR /tmp/tmpqh_9gz5z/syn_labels_only.s: no instructions in _Z1b
+ok   syn_indented_value: exit 1 (want 1, text 'body differs from line 1')  DIFFERENT  _Z1a [2 lines, body 2107df363be0, meta 9e2a9c840497]  vs  _Z1b [2 lines, body afa1cd1bbefd, meta 9e2a9c840497]  body differs from line 1; metadata sa
+ok   all_disjoint: exit 2 (want 2, text 'no common kernels')  ERROR no common kernels
+ok   all_vanished: exit 1 (want 1, text "only in first: ['_Z9otherv']")  common kernels: 2 IDENTICAL, 0 DIFFERENT; only in first: ['_Z9otherv']; only in second: []
+ok   all_new_not_allowed: exit 1 (want 1, text "not allowed new kernels: ['_Z9otherv']")  not allowed new kernels: ['_Z9otherv']
+ok   all_new_allowed: exit 0 (want 0, text '2 IDENTICAL, 0 DIFFERENT')  common kernels: 2 IDENTICAL, 0 DIFFERENT; only in first: []; only in second: ['_Z9otherv']
+isa_diff selftest: 16 / 16 as expected
+# exit code 0

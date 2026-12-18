@@ -1,0 +1,5 @@
+# W5 (VEC=0) vs W5v2 (VEC=2), default configs (32 lanes, Q=1) and (16 lanes, Q=1); then the Q=2 pairs where W5v2 takes the vector path
+IDENTICAL  _Z13agg_h2_kernelILi32ELi1ELb1ELb0ELi1ELi0EEv7AggArgs [785 lines, body adbff6938009, meta 26b4737f3621]  vs  _Z13agg_h2_kernelILi32ELi1ELb1ELb0ELi1ELi2EEv7AggArgs [785 lines, body adbff6938009, meta 26b4737f3621]
+IDENTICAL  _Z13agg_h2_kernelILi16ELi1ELb1ELb0ELi1ELi0EEv7AggArgs [1604 lines, body 871535d47a3e, meta 385f31060c26]  vs  _Z13agg_h2_kernelILi16ELi1ELb1ELb0ELi1ELi2EEv7AggArgs [1604 lines, body 871535d47a3e, meta 385f31060c26]
+DIFFERENT  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi0EEv7AggArgs [1055 lines, body 540f9204087a, meta f40c6d767bb2]  vs  _Z13agg_h2_kernelILi32ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [1191 lines, body 14c22e5ee6a7, meta a6b6f1b88c71]  body differs from line 39; metadata differs
+DIFFERENT  _Z13agg_h2_kernelILi16ELi2ELb1ELb0ELi1ELi0EEv7AggArgs [1894 lines, body 6dd5d4a0426a, meta 641e70f6da6f]  vs  _Z13agg_h2_kernelILi16ELi2ELb1ELb0ELi1ELi2EEv7AggArgs [2029 lines, body 12558dab6c9b, meta ffacf972928f]  body differs from line 39; metadata differs

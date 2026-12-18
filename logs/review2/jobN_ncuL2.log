@@ -1,0 +1,24 @@
+srun: job 425877 queued and waiting for resources
+srun: job 425877 has been allocated resources
+# jobN ncuL2 2026-12-17T08:29:51Z src 1df29d7c6b4e binary be7db382506c job 425877
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: could not convert string to float: 'No-CC'
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: could not convert string to float: 'No-CC'
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: could not convert string to float: 'No-CC'
+# end 2026-12-17T08:29:59Z

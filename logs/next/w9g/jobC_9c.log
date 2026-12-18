@@ -1,0 +1,95 @@
+srun: job 426441 queued and waiting for resources
+srun: job 426441 has been allocated resources
+# jobC 2026-12-17T16:08:44Z src sgm.cu 7bf5f5795c52 binary 018189b35e21 backend cuda host gpu4 job 426441 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 9c. W9: block sizes, repeated runs with other direction orders, negative tests, memcheck
+RESULT edge/e_17x13_d16_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9q --stress 20 : PASS stress: 20 / 20
+RESULT cones W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_1x1_d4_const W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d132_rand W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d256_rand W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge2/e_265x13_d256_rand W9q --stress 20 : PASS stress: 20 / 20
+RESULT moto128 W9q --stress 20 : PASS stress: 20 / 20
+RESULT tiny W9 --stress 20 : PASS stress: 20 / 20
+RESULT cones W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_1x1_d4_const W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d132_rand W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d256_rand W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge2/e_265x13_d256_rand W9 --stress 20 : PASS stress: 20 / 20
+RESULT moto128 W9 --stress 20 : PASS stress: 20 / 20
+RESULT tiny W9w --stress 20 : PASS stress: 20 / 20
+RESULT cones W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_1x1_d4_const W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d132_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d256_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge2/e_265x13_d256_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT moto128 W9w --stress 20 : PASS stress: 20 / 20
+NEG ok   W9q --neg skip : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 435303bc7cd9 != reference bcecbc12f8fd ok
+NEG ok   W9q --neg dup : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 ec3faaaa66a5 != reference bcecbc12f8fd ok
+NEG ok   W9q --neg nozero : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 e45d9ae2b235 != reference bcecbc12f8fd ok (S = 0x0101 + 14 x reference in every cell)
+NEG ok   W9 --neg skip : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 435303bc7cd9 != reference bcecbc12f8fd ok
+NEG ok   W9 --neg dup : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 ec3faaaa66a5 != reference bcecbc12f8fd ok
+NEG ok   W9 --neg nozero : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 e45d9ae2b235 != reference bcecbc12f8fd ok (S = 0x0101 + 14 x reference in every cell)
+NEG ok   W9w --neg skip : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 435303bc7cd9 != reference bcecbc12f8fd ok
+NEG ok   W9w --neg dup : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 ec3faaaa66a5 != reference bcecbc12f8fd ok
+NEG ok   W9w --neg nozero : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 e45d9ae2b235 != reference bcecbc12f8fd ok (S = 0x0101 + 14 x reference in every cell)
+NEG ok   --dumpS tc/disp_left.i16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc is inside the data directory /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc; refusing
+NEG ok   --dumpS tc/new_S.u16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc is inside the data directory /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc; refusing
+NEG ok   --dumpS tc/sub/new_S.u16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc/sub is inside the data directory /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc; refusing
+NEG ok   --dumpS x/../tc/new2.u16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc is inside the data directory /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc; refusing
+NEG ok   --dumpS x/lnk_dir/new.u16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc is inside the data directory /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc; refusing
+NEG ok   --dumpS x/lnk_file refused (rc=64): --dumpS: cannot open /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/x/lnk_file (Too many levels of symbolic links); refusing
+NEG ok   --dumpS x/dangling refused (rc=64): --dumpS: cannot open /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/x/dangling (Too many levels of symbolic links); refusing
+NEG ok   --dumpS x/hard refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/x/hard exists and is not a FIFO; refusing to overwrite
+NEG ok   --dump x2 refused (rc=64): --dump: disp_left.i16 is not a private regular file (symlink, hard link or special file); refusing
+NEG ok   --dump x3 refused (rc=64): --dump: disp_left.i16 is not a private regular file (symlink, hard link or special file); refusing
+NEG ok   --dump tc/sub refused (rc=64): --dump: /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc/sub is inside the data directory /home/pp26s052/sgm/runs/w9g/out_426441_w31v40/tc; refusing
+NEG ok   data copy unchanged (file list and contents, 91d77d583a04ee12)
+RESULT --dumpS new file outside the data: PASS (S sha256 481b40d21b6a = reference)
+NEG ok   two writers on one new --dumpS file: exit codes 0 64 , file = reference
+NEG ok   --dumpS reader closes after 100 bytes: writer rc=1 'write failed', reader rc=0
+SANITIZER memcheck W9q tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9q edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9q edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9q edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9q edge2/e_265x13_d252_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9 tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9 edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9 edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9 edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9 edge2/e_265x13_d252_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9w tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9w edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9w edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9w edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W9w edge2/e_265x13_d252_rand : ok ERROR SUMMARY: 0 errors
+## summary section 9c: PASS 90  FAIL 0  UNSUPPORTED 0

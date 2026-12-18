@@ -1,0 +1,93 @@
+# jobC 2026-12-17T02:15:23Z src 4e215ace7b39 binary 6f63d3d650e0 host gpu4 job 425391 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 5. block sizes and lane counts
+RESULT edge/e_17x13_d16_rand W0 --block 32 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W0 --block 64 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W0 --block 128 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W3 --block 32 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W3 --block 64 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W3 --block 128 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W5 --block 32 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W5 --block 64 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W5 --block 128 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W6t --block 32 : PASS aggregation: 16 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W6t --block 64 : PASS aggregation: 16 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W6t --block 128 : PASS aggregation: 16 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W5 --lanes 8 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W6 --lanes 8 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W6 --lanes 16 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W5 --lanes 32 : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W6 --lanes 32 : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W0 --block 32 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W0 --block 64 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W0 --block 128 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W3 --block 32 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W3 --block 64 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W3 --block 128 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W5 --block 32 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W5 --block 64 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W5 --block 128 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W6t --block 32 : PASS aggregation: 16 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W6t --block 64 : PASS aggregation: 16 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W6t --block 128 : PASS aggregation: 16 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W5 --lanes 8 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W6 --lanes 8 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W6 --lanes 16 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W5 --lanes 32 : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W6 --lanes 32 : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W0 --block 32 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W0 --block 64 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W0 --block 128 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W3 --block 32 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W3 --block 64 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W3 --block 128 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W5 --block 32 : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W5 --block 64 : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W5 --block 128 : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W6t --block 32 : PASS aggregation: 32 lanes x 8 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W6t --block 64 : PASS aggregation: 32 lanes x 8 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W6t --block 128 : PASS aggregation: 32 lanes x 8 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W5 --lanes 8 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W6 --lanes 8 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W5 --lanes 16 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W6 --lanes 16 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W5 --lanes 32 : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W6 --lanes 32 : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W0 --block 32 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W0 --block 64 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W0 --block 128 : PASS  結果：15 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W3 --block 32 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W3 --block 64 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W3 --block 128 : PASS  結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5 --block 32 : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5 --block 64 : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5 --block 128 : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W6t --block 32 : PASS aggregation: 32 lanes x 8 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W6t --block 64 : PASS aggregation: 32 lanes x 8 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W6t --block 128 : PASS aggregation: 32 lanes x 8 disparities per path 結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5 --lanes 8 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W6 --lanes 8 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W6 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5 --lanes 32 : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W6 --lanes 32 : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT tiny W0 --block 32 : PASS  結果：15 個正確，0 個錯誤
+RESULT tiny W0 --block 64 : PASS  結果：15 個正確，0 個錯誤
+RESULT tiny W0 --block 128 : PASS  結果：15 個正確，0 個錯誤
+RESULT tiny W3 --block 32 : PASS  結果：13 個正確，0 個錯誤
+RESULT tiny W3 --block 64 : PASS  結果：13 個正確，0 個錯誤
+RESULT tiny W3 --block 128 : PASS  結果：13 個正確，0 個錯誤
+RESULT tiny W5 --block 32 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT tiny W5 --block 64 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT tiny W5 --block 128 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT tiny W6t --block 32 : PASS aggregation: 16 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT tiny W6t --block 64 : PASS aggregation: 16 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT tiny W6t --block 128 : PASS aggregation: 16 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT tiny W5 --lanes 8 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT tiny W6 --lanes 8 : UNSUPPORTED  結果：14 個正確，0 個錯誤
+RESULT tiny W5 --lanes 16 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT tiny W6 --lanes 16 : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT tiny W5 --lanes 32 : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT tiny W6 --lanes 32 : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+## summary section 5: PASS 78  FAIL 0  UNSUPPORTED 12
