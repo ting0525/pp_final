@@ -1,0 +1,718 @@
+% !TEX program = xelatex
+\documentclass[10pt,a4paper]{article}
+
+% ===== Page Layout & Encoding =====
+\usepackage[a4paper, left=1.85cm, right=1.85cm, top=1.75cm, bottom=1.75cm, headheight=17pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+
+% 自動偵測 Windows 微軟正黑體或 Overleaf Noto Sans CJK TC
+\IfFontExistsTF{Microsoft JhengHei}{%
+  \setCJKmainfont[BoldFont={Microsoft JhengHei Bold}, AutoFakeSlant=0.15]{Microsoft JhengHei}%
+  \setCJKsansfont[BoldFont={Microsoft JhengHei Bold}]{Microsoft JhengHei}%
+  \setCJKmonofont{Microsoft JhengHei}%
+}{%
+  \setCJKmainfont{Noto Sans CJK TC}%
+  \setCJKsansfont{Noto Sans CJK TC}%
+  \setCJKmonofont{Noto Sans CJK TC}%
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.1pt
+\linespread{1.22}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% ===== 中文標題名稱 =====
+\renewcommand{\contentsname}{目\quad 錄}
+\renewcommand{\figurename}{圖}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{參考文獻}
+
+% ===== Core Packages =====
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc, decorations.pathreplacing}
+\usepackage[colorlinks=true, linkcolor=NavyBlue, urlcolor=NavyBlue, citecolor=NavyBlue]{hyperref}
+
+% ===== Color Palette =====
+\definecolor{Primary}{HTML}{1B365D}     % 深海軍藍
+\definecolor{Accent}{HTML}{2B7A78}      % 青綠色
+\definecolor{Warn}{HTML}{C0392B}        % 強調紅
+\definecolor{Gold}{HTML}{D68910}        % 琥珀黃
+\definecolor{SoftBg}{HTML}{F2F6FA}      % 淺藍灰底
+\definecolor{SoftGreen}{HTML}{EBF7F6}   % 淺綠底
+\definecolor{SoftRed}{HTML}{FDEDEC}     % 淺紅底
+\definecolor{SoftGold}{HTML}{FEF5E7}    % 淺黃底
+\definecolor{BorderGray}{HTML}{CBD5E1}  % 邊框灰
+\definecolor{RowAlt}{HTML}{F8FAFC}      % 表格交錯列
+
+% ===== Section Styling =====
+\titleformat{\section}
+  {\Large\bfseries\color{Primary}}
+  {\thesection}{0.6em}{}[\vspace{-4pt}\color{Primary!30}\titlerule]
+\titlespacing{\section}{0pt}{12pt}{6pt}
+\titleformat{\subsection}
+  {\large\bfseries\color{Accent}}
+  {\thesubsection}{0.5em}{}
+\titlespacing{\subsection}{0pt}{9pt}{3pt}
+
+% ===== Header & Footer =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}NTHU 平行程式設計 Final Project — 讓電腦「看懂 3D 距離」的 GPU 加速實驗}
+\fancyhead[R]{\small\color{gray}SGM 立體視覺}
+\fancyfoot[C]{\small\color{gray}第 \thepage\ 頁}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{BorderGray}\leaders\hrule height \headrulewidth\hfill}}
+
+% ===== Clean Callout Box (Pure TikZ) =====
+\newcommand{\keybox}[4][SoftBg]{%
+  \par\vspace{4pt}\noindent
+  \begin{tikzpicture}
+    \node[
+      fill=#1,
+      draw=#2!35,
+      line width=0.5pt,
+      rounded corners=2.5pt,
+      inner xsep=10pt,
+      inner ysep=6.5pt,
+      text width=\dimexpr\textwidth-22pt\relax,
+      align=left
+    ] (box) {%
+      {\bfseries\color{#2}#3}\par\vspace{2pt}{\small #4}%
+    };
+    \fill[#2] (box.north west) rectangle ([xshift=3.2pt]box.south west);
+  \end{tikzpicture}
+  \par\vspace{4pt}
+}
+
+% ===== Uniform-Height KPI Card =====
+\newcommand{\kpicard}[3]{%
+  \begin{minipage}[c]{0.238\textwidth}
+    \centering
+    \begin{tikzpicture}[baseline=(c.center)]
+      \node[
+        fill=SoftBg, draw=Primary!30, line width=0.6pt,
+        rounded corners=3pt, inner sep=5pt,
+        minimum height=2.45cm,
+        text width=\dimexpr\textwidth-12pt\relax, align=center
+      ] (c) {%
+        {\Large\bfseries\color{Primary}#1}\\[4pt]
+        {\footnotesize\bfseries\color{Accent}#2}\\[2pt]
+        {\scriptsize\color{black!70}#3}%
+      };
+    \end{tikzpicture}
+  \end{minipage}%
+}
+
+\setlist[itemize]{leftmargin=1.4em, itemsep=2.5pt, topsep=2pt, parsep=1pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=2.5pt, topsep=2pt, parsep=1pt}
+
+% ====================================================================
+\begin{document}
+
+% ===== Page 1: Title Banner + KPI + Plain Summary + TOC =====
+\thispagestyle{empty}
+\begin{tikzpicture}
+  \node[
+    fill=Primary, rounded corners=4pt, inner xsep=18pt, inner ysep=16pt,
+    text width=\dimexpr\textwidth-36pt\relax, align=left
+  ] (hdr) {%
+    {\scriptsize\color{white!75}國立清華大學\quad 平行程式設計（Parallel Programming）\quad 期末專題報告}\\[6pt]
+    {\LARGE\bfseries\color{white}讓電腦用「雙眼」看懂 3D 距離：\\SGM 立體視覺之 GPU 加速與優化實驗}\\[8pt]
+    {\small\color{white!90}指導教授：周志遠 教授 \quad|\quad 實測平台：NVIDIA RTX 5090 GPU \& AMD EPYC 9654 CPU}
+  };
+\end{tikzpicture}
+
+\vspace{10pt}
+
+\noindent
+\kpicard{551$\times$}{相對單核 CPU 加速}{3.65 秒 $\to$ 0.0066 秒\\（約 150 FPS）}\hfill
+\kpicard{$-$74\%}{省下 GPU 記憶體}{高解析度從 11.4 GB\\降至 2.96 GB}\hfill
+\kpicard{0 誤差}{100\% 答案一致}{全部 10 種版本與\\CPU 答案逐位元相同}\hfill
+\kpicard{抓出真兇}{為何「更聰明」反而慢？}{用硬體剖析工具揭開\\GPU 同步代價真相}
+
+\vspace{10pt}
+
+\keybox[SoftGreen]{Accent}{一分鐘看懂：這個實驗在做什麼？}{%
+\textbf{背景}：自駕車、機器人與無人機常靠「一左一右兩顆鏡頭」估算前方物體有多遠，這項技術叫做\textbf{雙眼立體視覺}；其中最經典的演算法叫做 \textbf{SGM（Semi-Global Matching）} \cite{hirschmuller2008}。\\[3pt]
+\textbf{問題}：SGM 算得很準，但\textbf{非常慢}。一張中等解析度的照片，用單顆 CPU 核心要算 \textbf{3.65 秒}（自駕車需要每秒 30 張以上，根本來不及煞車）。\\[3pt]
+\textbf{我們做了什麼}：我們不依賴任何現成視覺套件（如 OpenCV），從零寫出 \textbf{10 個版本}的 SGM：先在 CPU 上做出保證正確的基準版，再一步步搬上 GPU，像做科學實驗一樣\textbf{每次只改一個優化點}，測試「哪種方法真的變快？哪種看似聰明的想法在真實 GPU 上反而會變慢？為什麼？」並與業界知名的開源套件 \texttt{libSGM} 比較。\\[3pt]
+\textbf{最大收穫}：透過「\textbf{資料壓縮}」與「\textbf{不存大表格、邊算邊用}」，我們把單張時間縮短到 \textbf{6.6 毫秒（快 551 倍）}、記憶體省下 \textbf{74\%}。同時我們也發現一個有趣的反直覺現象：將原本 CPU 上很有效的「合併掃描路線」搬到 GPU，雖然成功把記憶體傳輸量砍掉 \textbf{62\%}，卻因為\textbf{所有核心都在互相等待同步}，反而比原本更慢。
+}
+
+\vspace{4pt}
+\tableofcontents
+\clearpage
+
+% ====================================================================
+\section{這個實驗在做什麼？（從零開始的前因後果）}
+
+\subsection{電腦怎麼像人類一樣看出「遠近」？}
+
+如果你閉上左眼、再換閉上右眼看眼前的手指，會發現手指的位置明顯跳動；但看遠方的牆壁，位置幾乎沒動。\textbf{「物體越近，在左眼和右眼畫面中的水平位移越大」}——這個位移量就叫做\textbf{視差（disparity, 簡稱 $d$）}。只要算出每個像素的視差 $d$，就能還原出整張畫面的 3D 距離圖（圖~\ref{fig:stereo_idea}）。
+
+% --- TikZ Diagram 1: Intuitive Stereo Vision ---
+\begin{figure}[H]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[
+  cam/.style={rectangle, draw=Primary, fill=Primary!15, rounded corners=2pt, minimum width=1.15cm, minimum height=0.6cm, font=\scriptsize\bfseries, align=center},
+  obj/.style={circle, draw=Warn, fill=SoftRed, line width=1pt, minimum size=0.65cm, font=\scriptsize\bfseries},
+  farobj/.style={rectangle, draw=Accent, fill=SoftGreen, line width=1pt, minimum size=0.6cm, font=\scriptsize\bfseries}
+]
+  % Left: 3D setup
+  \draw[draw=Primary!35, fill=RowAlt, rounded corners=4pt] (0,0) rectangle (7.4,3.4);
+  \node[font=\small\bfseries\color{Primary}] at (3.7,3.05) {(a) 雙眼視差原理：近的偏移大、遠的偏移小};
+
+  \node[cam] (cL) at (2.1,0.7) {左鏡頭};
+  \node[cam] (cR) at (5.3,0.7) {右鏡頭};
+  \draw[dashed, color=gray] (cL) -- (cR);
+
+  \node[obj] (near) at (3.7,1.75) {近物};
+  \node[farobj] (far) at (3.7,2.55) {遠物};
+
+  \draw[-{Stealth[length=4pt]}, color=Warn, line width=0.9pt] (cL.north) -- (near);
+  \draw[-{Stealth[length=4pt]}, color=Warn, line width=0.9pt] (cR.north) -- (near);
+  \draw[-{Stealth[length=4pt]}, color=Accent, dashed, line width=0.8pt] (cL.north) -- (far);
+  \draw[-{Stealth[length=4pt]}, color=Accent, dashed, line width=0.8pt] (cR.north) -- (far);
+
+  \node[font=\tiny\color{Warn}, align=center] at (1.1,1.65) {視角差大\\$\Rightarrow d$ 大};
+  \node[font=\tiny\color{Accent}, align=center] at (6.3,2.35) {視角差小\\$\Rightarrow d$ 小};
+
+  % Arrow
+  \draw[-{Stealth[length=6pt]}, line width=1.2pt, color=Primary] (7.6,1.7) -- (8.2,1.7);
+
+  % Right: Left vs Right photo comparison
+  \draw[draw=Accent!45, fill=RowAlt, rounded corners=4pt] (8.4,0) rectangle (15.4,3.4);
+  \node[font=\small\bfseries\color{Accent}] at (11.9,3.05) {(b) 在左右兩張照片裡「找同一個點」};
+
+  % Left image strip
+  \draw[fill=white, draw=Primary!60] (8.9,1.95) rectangle (14.9,2.55);
+  \node[font=\tiny\bfseries, left] at (8.85,2.25) {左圖};
+  \fill[SoftRed, draw=Warn] (12.8,2.05) rectangle (13.3,2.45);
+  \node[font=\tiny\color{Warn}] at (13.05,2.25) {$x$};
+
+  % Right image strip
+  \draw[fill=white, draw=Primary!60] (8.9,1.05) rectangle (14.9,1.65);
+  \node[font=\tiny\bfseries, left] at (8.85,1.35) {右圖};
+  \fill[SoftRed, draw=Warn] (10.45,1.15) rectangle (11.25,1.55);
+  \node[font=\tiny\color{Warn}] at (10.85,1.35) {$x-d$};
+  % Search range
+  \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, color=Warn, line width=0.8pt]
+    (10.85,0.95) -- (13.05,0.95) node[midway, below=3pt, font=\scriptsize\color{Warn}\bfseries] {往左試 $d = 0, 1, \dots, D-1$};
+
+  \node[font=\tiny\color{black!75}, align=center] at (11.9,0.28) {對每個像素，都要往左比對 $D$ 個候選位置（$D$ 最高達 256）};
+\end{tikzpicture}%
+}
+\caption{雙眼立體視覺的直覺概念。我們的工作就是讓電腦對左圖的每一個像素，在右圖同一列往左找出最像的對應點，算出距離位移 $d$。}
+\label{fig:stereo_idea}
+\end{figure}
+
+\subsection{SGM 演算法怎麼把視差算準？（四個步驟）}
+
+如果只比較「單一像素的亮度一不一樣」，只要遇到陰影、反光或一整面白牆就會認錯。因此 SGM 分成四個步驟來提高準確度（圖~\ref{fig:pipeline}）：
+
+\begin{enumerate}
+  \item \textbf{Census 紋理編碼} \cite{zabih1994}：看每個像素周圍 $9\times 7$ 的鄰居（共 62 個點），記錄「比中心亮記 1、暗記 0」，變成一串 62 位元的指紋（存在一個 \texttt{uint64\_t} 整數裡）。這樣就算整張照片變亮或變暗，指紋依然不變。
+  \item \textbf{計算相似度（匹配成本 $C$）}：把左圖像素的指紋，跟右圖往左 $d$ 格的指紋比對，看\textbf{有幾個位元不一樣}（0 代表完全一樣，62 代表完全不同）。這會產生一張巨大的 3D 評分表 $C(x, y, d)$，大小為 $W \times H \times D$。
+  \item \textbf{8 方向路徑聚合（SGM 最核心、最慢的步驟）}：單看一個像素還是可能雜訊太多。SGM 沿著\textbf{上、下、左、右與四個斜角（共 8 條線）}掃描整張圖，像「讓鄰居一起投票」一樣，把 8 個方向的評分加總成 $S(x, y, d)$，讓物體表面變得平滑。
+  \item \textbf{挑出最佳答案 + 左右交叉檢查（WTA + L-R Check）}：挑出總分最低（最像）的 $d$ 當作答案；最後再「用右眼反推左眼」，如果兩邊答案差超過 1 格（代表被擋住看不到），就標記為無效（$-1$）。
+\end{enumerate}
+
+% --- TikZ Diagram 2: SGM Pipeline ---
+\begin{figure}[H]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.48cm,
+  stage/.style={rectangle, rounded corners=4pt, draw=Primary, line width=0.9pt, fill=SoftBg, minimum height=1.45cm, minimum width=2.45cm, align=center, font=\small},
+  hot/.style={rectangle, rounded corners=4pt, draw=Warn, line width=1.4pt, fill=SoftRed, minimum height=1.45cm, minimum width=2.95cm, align=center, font=\small},
+  io/.style={rectangle, rounded corners=3pt, draw=Accent, line width=0.8pt, fill=SoftGreen, minimum height=1.1cm, minimum width=1.55cm, align=center, font=\small},
+  arr/.style={-{Stealth[length=5.5pt]}, line width=1pt, color=Primary!80}
+]
+  \node[io] (in) {\textbf{左/右照片}\\{\scriptsize $W\times H$ 灰階}};
+  \node[stage, right=of in] (s1) {\textbf{1. Census 指紋}\\{\scriptsize $9\times 7$ 周圍比大小}\\{\scriptsize 變成 62-bit 指紋}};
+  \node[stage, right=of s1] (s2) {\textbf{2. 建立評分表 $C$}\\{\scriptsize 數幾個 bit 不同}\\{\scriptsize 分數 $0 \sim 62$}};
+  \node[hot, right=of s2] (s3) {\textbf{\color{Warn}3. 8 方向投票聚合}\\{\scriptsize 讓鄰居平滑視差}\\{\scriptsize \color{Warn}\textbf{GPU 佔 87.7\% 時間！}}};
+  \node[stage, right=of s3] (s4) {\textbf{4. 選最低分}\\{\scriptsize 加上左右交叉檢查}\\{\scriptsize 濾除被遮擋區域}};
+  \node[io, right=of s4] (out) {\textbf{3D 視差圖}\\{\scriptsize 遮擋標 $-1$}};
+
+  \draw[arr] (in) -- (s1);
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2) -- (s3);
+  \draw[arr] (s3) -- (s4);
+  \draw[arr] (s4) -- (out);
+
+  \draw[-{Stealth[length=5pt]}, dashed, line width=0.9pt, color=Accent]
+    (s1.north) -- ++(0,0.4) -| node[pos=0.25, above, font=\scriptsize\color{Accent}\bfseries]
+    {後面的 V1c 優化：直接跳過存大表 $C$，第 3 步需要時再現場重算！} (s3.north);
+\end{tikzpicture}%
+}
+\caption{SGM 四階段流程圖。實測發現，第 3 步「8 方向路徑聚合」吃掉了 CPU 66.6\%、GPU 87.7\% 的時間，是我們整個專題的頭號優化目標。}
+\label{fig:pipeline}
+\end{figure}
+
+第 3 步沿單一方向 $r$ 的遞迴公式如下（$P_1 = 10, P_2 = 120$）：
+\begin{equation}
+  L_r(p, d) = C(p, d) + \min\!\Big( L_r(p-r, d),\; L_r(p-r, d\pm 1) + P_1,\; \min_{k} L_r(p-r, k) + P_2 \Big) - \min_{k} L_r(p-r, k)
+  \label{eq:sgm}
+\end{equation}
+\textbf{白話翻譯}：這一格的總代價 $=$ 「自己像不像」$+$「接續前一格最划算的走法」——如果深度沒變不罰錢；微調 1 格（斜坡）罰小錢 $P_1=10$；突然跳很大（物體邊緣）罰大錢 $P_2=120$。最後扣掉 $\min_k L_r$ 是為了防止數字越加越大而溢位。
+
+\subsection{為什麼這件事需要「平行程式設計」？（三大挑戰）}
+
+\begin{itemize}
+  \item \textbf{計算量龐大，單核太慢}：以高解析度照片（$2964\times 2000$，搜 256 格）為例，整張圖共有 \textbf{15.2 億個格子}，每個格子還要走 8 個方向，等於要算超過 \textbf{120 億次}！單核 CPU 連中等照片都要 \textbf{3.65 秒}。
+  \item \textbf{不是算得慢，是「搬資料」太慢（Memory-bound）}：式~\eqref{eq:sgm} 只是簡單的加減跟取最小值，GPU 一瞬間就能算完；真正的瓶頸是\textbf{每算一格都要從記憶體（VRAM）讀寫評分表 $C$ 與總分表 $S$}。如果直接用普通的 4-byte 整數（\texttt{int32}），高解析度光這兩張表就要吃掉 \textbf{11.44 GB} 記憶體！
+  \item \textbf{前後有相依性，不能無腦全部同時算}：算這一個像素 $p$ 時，必須先等「上一個像素 $p-r$」算完。這考驗我們如何巧妙切分工作，讓 GPU 的數千個執行緒同時忙起來。
+\end{itemize}
+
+\keybox[SoftBg]{Primary}{本專題的實驗設計原則：像科學家一樣控制變因}{%
+我們選用標準的 \textbf{Middlebury 立體視覺資料集}（表~\ref{tab:datasets}），在清華大學 \texttt{gpu4} 伺服器（NVIDIA RTX 5090 GPU，擁有 170 顆計算核心 SM、96 MB L2 快取；與 AMD EPYC 9654 CPU）上進行測試。\\[2pt]
+\textbf{兩大鐵律}：(1) \textbf{100\% 答案驗證（0 誤差）}——每寫完一個加速版，都必須和最慢的 CPU 基準版 \texttt{V0} 比對每一個像素與評分，\textbf{連 1 bit 都不能差}，確保我們不是靠「偷工減料」變快；(2) \textbf{每次只改一件事}——採 20 次執行的中位數時間，精準量測每項優化的真實貢獻。
+}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{實驗使用的 4 組 Middlebury 測試照片（由小到大，用於觀察快取與記憶體瓶頸變化）}
+\label{tab:datasets}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{規模} & \textbf{資料集名稱} & \textbf{解析度 ($W\times H$)} & \textbf{搜尋範圍 $D$} & \textbf{總格數（$W\times H\times D$）} & \textbf{L-R 檢查後錯誤率} \\
+\midrule
+小圖 & \texttt{cones} / \texttt{teddy} & $450 \times 375$ & 64 & 約 \textbf{1,080 萬} 格 & 6.99\% / 8.51\% \\
+\rowcolor{RowAlt}
+中圖（主力測試） & \texttt{Motorcycle Half} & $1482 \times 1000$ & 128 & 約 \textbf{1.9 億} 格 & 7.68\% \\
+大圖（壓力測試） & \texttt{Motorcycle Full} & $2964 \times 2000$ & 256 & 約 \textbf{15.2 億} 格 & 9.59\% \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+
+{\footnotesize 註：錯誤率為 \texttt{bad-2px}（預測視差與真實答案相差超過 2 像素的比例）。經 L-R 檢查濾除遮擋區後（保留約 82--89\% 像素），錯誤率比未濾除前降低了一半以上（例如 \texttt{Motorcycle Half} 從 15.88\% 降至 7.68\%）。}
+\end{table}
+
+\clearpage
+% ====================================================================
+\section{我們怎麼一步步優化？（實驗路線圖與動機）}
+
+下圖~\ref{fig:roadmap} 總結了我們整個實驗的思考脈絡與「前因後果」。我們先在 CPU 做出基準版 \texttt{V0}，接著在 GPU 上走出了\textbf{兩條主要路線}：一條成功大加速，另一條則帶來了最關鍵的硬體發現。
+
+% --- TikZ Diagram 3: Experimental Story Roadmap ---
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.95cm and 0.98cm,
+  cpu/.style={rectangle, rounded corners=3pt, draw=gray!80, fill=RowAlt, line width=0.8pt, minimum height=1.25cm, minimum width=2.25cm, align=center, font=\scriptsize},
+  ok/.style={rectangle, rounded corners=3pt, draw=Accent, fill=SoftGreen, line width=1pt, minimum height=1.25cm, minimum width=2.45cm, align=center, font=\scriptsize},
+  fail/.style={rectangle, rounded corners=3pt, draw=Warn, fill=SoftRed, line width=0.9pt, minimum height=1.2cm, minimum width=2.55cm, align=center, font=\scriptsize},
+  ref/.style={rectangle, rounded corners=3pt, draw=Primary, fill=SoftBg, line width=0.9pt, minimum height=1.15cm, minimum width=2.35cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, line width=0.95pt, color=Primary!80}
+]
+  % Main successful line
+  \node[cpu] (v0) {\textbf{V0 (CPU 1核)}\\黃金標準答案\\{\color{gray}3,648 ms}};
+  \node[ok, right=of v0] (v1a) {\textbf{V1a (GPU 基本版)}\\8 個方向分開跑\\{\color{Primary}\textbf{14.0 ms} (260$\times$)}};
+  \node[ok, right=of v1a] (v1b) {\textbf{V1b (資料瘦身)}\\4B $\to$ 1B/2B 壓縮\\{\color{Accent}\textbf{7.55 ms} (省61\%記憶體)}};
+  \node[ok, right=of v1b, line width=1.6pt] (v1c) {\textbf{V1c (最佳自寫版)}\\不存大表 $C$、現場重算\\{\color{Accent}\textbf{6.62 ms} (551$\times$)}};
+
+  % Bottom experimental branch
+  \node[fail, below=0.85cm of v1b] (v2) {\textbf{V2 / V3 (合併路線)}\\假設：8 趟改 4 趟會更快？\\{\color{Warn}\textbf{11.2 $\sim$ 21.5 ms（變慢！）}}};
+  \node[ref, right=of v2] (ncu) {\textbf{硬體顯微鏡 (ncu)}\\抓出變慢真兇：\\SM 閒置與全局等待同步};
+  \node[ref, left=of v2] (v4) {\textbf{V4 (CPU 對照)}\\8 核 + AVX-512\\552 ms (仍慢 GPU 83$\times$)};
+  \node[ref, right=of ncu, fill=SoftGold, draw=Gold] (lib) {\textbf{業界標竿 libSGM}\\8 條並行 Stream 唯寫\\{\color{Gold}\textbf{2.61 ms}}};
+
+  \draw[arr] (v0) -- node[above=2pt, font=\tiny, align=center] {搬上\\GPU} (v1a);
+  \draw[arr] (v1a) -- node[above=2pt, font=\tiny, align=center] {太佔\\頻寬} (v1b);
+  \draw[arr] (v1b) -- node[above=2pt, font=\tiny, align=center] {再省\\$C$ 表} (v1c);
+  \draw[arr, color=Warn, dashed] (v1b.south) -- node[right=2pt, font=\tiny\color{Warn}] {嘗試進一步省頻寬} (v2.north);
+  \draw[arr, color=Warn] (v2) -- node[above=2pt, font=\tiny, align=center] {為何\\變慢？} (ncu);
+  \draw[arr, color=gray, dashed] (v0.south) |- (v4.west);
+  \draw[arr, color=Gold, dashed] (ncu) -- node[above=2pt, font=\tiny, align=center] {找更好\\做法} (lib);
+\end{tikzpicture}%
+}
+\caption{整個專題的實驗演化路線圖（數據以 \texttt{Motorcycle Half} 為例）。每一步都是針對前一步的瓶頸所做的嘗試。}
+\label{fig:roadmap}
+\end{figure}
+
+\subsection{路線 A：V1a \texorpdfstring{$\to$}{->} V1b \texorpdfstring{$\to$}{->} V1c（成功的核心優化）}
+
+\begin{enumerate}
+  \item \textbf{V1a：先讓 GPU 同時算完很多條線（3,648 ms $\to$ 14.0 ms）}
+    \\雖然同一條掃描線上的像素要一個接一個算，但\textbf{不同列（或不同斜線）之間完全互不干擾}！例如「由左往右」掃描有 1,000 列，我們就派出 1,000 個 GPU 區塊（block）同時開工；每個區塊裡面再用 $D$ 個執行緒（如 128 個）同時處理 128 個視差，並用 GPU 內建的高速指令（\texttt{warp-shuffle}）瞬間找出最小值。這一步就比單核 CPU 快了 \textbf{260 倍}。
+  \item \textbf{V1b：無損資料壓縮——幫資料「瘦身」（14.0 ms $\to$ 7.55 ms）}
+    \\我們發現 V1a 有 \textbf{84\%} 的時間都在塞車等記憶體傳資料，於是透過數學檢查數值上限：單一方向分數 $L_r$ 最高只到 $62 + 120 = 182$（不到 255），8 方向加總 $S$ 最高只到 $8 \times 182 = 1,456$（不到 65,535）。因此我們不需要用 4-byte 整數，直接改成 \textbf{1-byte（\texttt{uint8\_t}）存 $C$}、\textbf{2-byte（\texttt{uint16\_t}）存 $S$}！\textbf{答案完全不變}，但搬運量砍半，速度立刻翻倍，記憶體省下 \textbf{61\%}。
+  \item \textbf{V1c：不存大評分表 $C$，需要時「現場重算」（7.55 ms $\to$ 6.62 ms）}
+    \\既然 GPU 算力多到用不完、記憶體才是瓶頸，那幹嘛把 1.45 GB 的評分表 $C$ 存進記憶體呢？我們直接\textbf{刪掉整個 $C$ 陣列}！在第 3 步聚合時，直接讀進體積小很多的 Census 指紋，用 GPU 單一指令（\texttt{\_\_popcll}）當場算出兩個指紋差幾個 bit。這招叫做「\textbf{以算力換頻寬}」，不僅又快了 15\%（大圖），還讓總記憶體省到 \textbf{74\%}！
+\end{enumerate}
+
+\subsection{路線 B：V2a \texorpdfstring{$\to$}{->} V2b \texorpdfstring{$\to$}{->} V2c（大膽假設：把 8 趟合併成 4 趟！）}
+
+在 V1 中，8 個方向分開跑 8 趟，等於每個像素的總分表 $S$ 要被翻出來讀寫 \textbf{8 次}。過去在 CPU 上有個經典做法 \cite{spangenberg2014}：把「往下、右下、左下」三個方向合併成同一趟一起掃，「往上、右上、左上」也合併成同一趟，這樣總共只要掃 \textbf{4 趟}（圖~\ref{fig:pass_compare}），就能少讀寫一半的記憶體！
+
+% --- TikZ Diagram 4: 8-pass vs 4-pass ---
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+  % Left: 8-pass
+  \draw[draw=Primary!40, fill=RowAlt, rounded corners=4pt] (0,0) rectangle (6.6,3.15);
+  \node[font=\small\bfseries\color{Primary}] at (3.3,2.82) {V1：8 趟分開跑（各走各的）};
+  \foreach \i/\lbl/\col in {0/$\to$/Primary, 1/$\leftarrow$/Primary, 2/$\downarrow$/Accent, 3/$\searrow$/Accent, 4/$\swarrow$/Accent, 5/$\uparrow$/Gold, 6/$\nearrow$/Gold, 7/$\nwarrow$/Gold}{
+    \pgfmathsetmacro{\x}{0.45 + mod(\i,4)*1.5}
+    \pgfmathsetmacro{\y}{1.75 - floor(\i/4)*0.92}
+    \draw[draw=\col, fill=white, rounded corners=2pt, line width=0.8pt] (\x,\y) rectangle (\x+1.25,\y+0.70);
+    \node[font=\small\color{\col}] at (\x+0.625,\y+0.46) {\lbl};
+    \node[font=\tiny\color{black!70}] at (\x+0.625,\y+0.15) {第 \the\numexpr\i+1\ 趟};
+  }
+  \node[font=\scriptsize\color{black!80}] at (3.3,0.35) {\textbf{優點}：彼此完全不用互等\quad \textbf{缺點}：$S$ 要讀寫 8 次};
+
+  \draw[-{Stealth[length=6pt]}, line width=1.2pt, color=Accent] (6.8,1.58) -- (7.5,1.58);
+  \node[font=\scriptsize\bfseries\color{Accent}, above] at (7.15,1.62) {合併};
+
+  % Right: 4-pass
+  \draw[draw=Accent!50, fill=SoftGreen!50, rounded corners=4pt] (7.7,0) rectangle (14.4,3.15);
+  \node[font=\small\bfseries\color{Accent}] at (11.05,2.82) {V2 / V3：4 趟合併跑（減少讀寫次數）};
+
+  \draw[draw=Primary, fill=white, rounded corners=2pt] (8.1,1.68) rectangle (10.0,2.45);
+  \node[font=\scriptsize\color{Primary}] at (9.05,2.06) {第 1 趟：$\to$};
+  \draw[draw=Primary, fill=white, rounded corners=2pt] (10.2,1.68) rectangle (12.1,2.45);
+  \node[font=\scriptsize\color{Primary}] at (11.15,2.06) {第 2 趟：$\leftarrow$};
+  \node[font=\tiny\color{black!75}, align=left] at (13.3,2.06) {讀寫次數\\$8 \to 4$ 次！};
+
+  \draw[draw=Warn, fill=SoftRed, rounded corners=2pt, line width=0.9pt] (8.1,0.82) rectangle (11.05,1.45);
+  \node[font=\tiny\bfseries\color{Warn}] at (9.575,1.13) {第 3 趟：$\downarrow+\searrow+\swarrow$ 合一};
+  \draw[draw=Gold, fill=SoftGold, rounded corners=2pt, line width=0.9pt] (11.2,0.82) rectangle (14.15,1.45);
+  \node[font=\tiny\bfseries\color{Gold}] at (12.675,1.13) {第 4 趟：$\uparrow+\nearrow+\nwarrow$ 合一};
+
+  \node[font=\scriptsize\color{black!80}] at (11.05,0.35) {\textbf{新難題}：斜角方向需要看左右鄰居，必須互相等待！};
+\end{tikzpicture}%
+}
+\caption{為什麼我們想把 8 趟合併成 4 趟？因為原本 $S$ 要被翻出來讀寫 8 次；但合併後，斜角方向（$\searrow, \swarrow$）會需要左上角與右上角鄰居的結果，造成「跨區塊同步」的難題。}
+\label{fig:pass_compare}
+\end{figure}
+
+\clearpage
+為了解決 GPU 上「斜角方向要等左右鄰居」的問題，我們依序設計了三種同步策略（圖~\ref{fig:v2b_v2c}），並也加上「不存 $C$」的版本（\texttt{V3 / V3c}）：
+\begin{itemize}
+  \item \textbf{V2a（每次只算 1 列）}：最直覺的做法——叫 GPU 算完一整列就停下來，等大家都算完再啟動下一列。缺點是對 1,000 列的圖要來回啟動 2,000 次，且每列都要把中間結果存回記憶體。
+  \item \textbf{V2b（多算一點「梯形邊界」來換取不用等）}：每個區塊一次連續往下算 $K$ 列（寬度 $W_b$），但在左右兩側\textbf{多算一塊三角形的重複區域（稱為 Halo）}，這樣在這 $K$ 列裡就不用跟隔壁區塊溝通，啟動次數立刻降為 $1/K$。
+  \item \textbf{V2c（Cooperative Launch 全局同步）}：只啟動 2 次，讓所有核心一直待在 GPU 上不要離開，每算完一列就吹一次哨子（\texttt{grid.sync()}），等全 GPU 的 170 顆核心都到齊後再一起往下算下一列，並直接透過超快的 L2 快取交換邊界資料（\textbf{完全不用重複計算}）。
+\end{itemize}
+
+% --- TikZ Diagram 5: V2b & V2c ---
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+  % Left: V2b
+  \draw[draw=Primary!40, fill=RowAlt, rounded corners=4pt] (0,0) rectangle (7.4,4.2);
+  \node[font=\small\bfseries\color{Primary}] at (3.7,3.88) {V2b：多算橘色「梯形邊界」，少啟動幾次};
+
+  \def\cw{0.44}\def\ch{0.40}\def\ox{1.50}\def\oy{1.15}
+  \foreach \r in {0,1,2,3}{
+    \pgfmathtruncatemacro{\xmin}{-(3-\r)}
+    \pgfmathtruncatemacro{\xmax}{3+(3-\r)}
+    \foreach \c in {\xmin,...,\xmax}{
+      \pgfmathsetmacro{\px}{\ox + (\c+3)*\cw}
+      \pgfmathsetmacro{\py}{\oy + (3-\r)*\ch}
+      \ifnum\c<0 \fill[SoftGold, draw=Gold!80] (\px,\py) rectangle (\px+\cw,\py+\ch);
+      \else\ifnum\c>3 \fill[SoftGold, draw=Gold!80] (\px,\py) rectangle (\px+\cw,\py+\ch);
+      \else \fill[Primary!22, draw=Primary!80] (\px,\py) rectangle (\px+\cw,\py+\ch);
+      \fi\fi
+    }
+  }
+  \draw[decorate, decoration={brace, amplitude=3.5pt}, color=Gold, line width=0.8pt]
+    (\ox, \oy+4*\ch+0.1) -- (\ox+3*\cw, \oy+4*\ch+0.1) node[midway, above=3pt, font=\tiny\color{Gold}\bfseries] {多算 (Halo)};
+  \draw[decorate, decoration={brace, amplitude=3.5pt}, color=Primary, line width=0.8pt]
+    (\ox+3*\cw, \oy+4*\ch+0.1) -- (\ox+7*\cw, \oy+4*\ch+0.1) node[midway, above=3pt, font=\tiny\color{Primary}\bfseries] {負責區 $W_b$};
+  \draw[decorate, decoration={brace, amplitude=3.5pt}, color=Gold, line width=0.8pt]
+    (\ox+7*\cw, \oy+4*\ch+0.1) -- (\ox+10*\cw, \oy+4*\ch+0.1) node[midway, above=3pt, font=\tiny\color{Gold}\bfseries] {多算 (Halo)};
+  \draw[decorate, decoration={brace, amplitude=3.5pt}, color=Primary, line width=0.8pt]
+    (\ox-0.1, \oy) -- (\ox-0.1, \oy+4*\ch) node[midway, left=3pt, font=\tiny\color{Primary}\bfseries] {$K$ 列};
+
+  \node[font=\scriptsize\color{black!80}, align=center] at (3.7,0.48)
+    {用「重複計算」換取 $K$ 列內不用同步\\
+     \color{Warn}但若 $W_b$ 切太寬，區塊數太少，170 顆核心會有人沒事做！};
+
+  % Right: V2c
+  \draw[draw=Accent!50, fill=RowAlt, rounded corners=4pt] (7.75,0) rectangle (15.45,4.2);
+  \node[font=\small\bfseries\color{Accent}] at (11.6,3.88) {V2c / V3c：吹哨子等大家到齊（\texttt{grid.sync()}）};
+
+  \foreach \b/\lbl in {0/核心 0, 1/核心 1, 2/$\cdots$, 3/核心 169}{
+    \pgfmathsetmacro{\bx}{8.28 + \b*1.74}
+    \draw[draw=Primary, fill=Primary!15, rounded corners=2pt, line width=0.8pt] (\bx,2.62) rectangle (\bx+1.42,3.30);
+    \node[font=\tiny\bfseries\color{Primary}] at (\bx+0.71,2.96) {\lbl};
+    \draw[-{Stealth[length=4pt]}, color=Primary!80] (\bx+0.71,2.62) -- (\bx+0.71,2.20);
+    \draw[-{Stealth[length=4pt]}, color=Primary!80] (\bx+0.71,1.78) -- (\bx+0.71,1.38);
+  }
+  \draw[draw=Warn, fill=SoftRed, line width=1pt, rounded corners=2pt] (8.05,1.78) rectangle (15.15,2.20);
+  \node[font=\scriptsize\bfseries\color{Warn}] at (11.6,1.99) {全局等待柵欄 \texttt{grid.sync()}（每列吹一次哨子）};
+
+  \draw[draw=Accent, fill=SoftGreen, line width=0.9pt, rounded corners=2pt] (8.05,0.96) rectangle (15.15,1.38);
+  \node[font=\scriptsize\bfseries\color{Accent}] at (11.6,1.17) {透過 96 MB L2 高速快取交換邊界資料};
+
+  \node[font=\scriptsize\color{black!80}, align=center] at (11.6,0.46)
+    {\textbf{好處}：不用重算、L2 命中率超高（89.2\%）\\
+     \color{Warn}\textbf{結果}：170 顆核心互等太久，反而拖垮速度！};
+\end{tikzpicture}%
+}
+\caption{解決 4-pass 合併走訪同步問題的兩種進階做法：V2b（以重算換同步）與 V2c/V3c（以全局等待換零重算）。}
+\label{fig:v2b_v2c}
+\end{figure}
+
+此外，我們也實作了 \textbf{V4（CPU 多核心 + AVX-512 向量指令）}，讓單顆 CPU 核心能一次同時算 64 個 1-byte 數字，用來跟 GPU 公平對比；並引入業界知名的開源 GPU 函式庫 \textbf{\texttt{libSGM}} \cite{libsgm} 作為最高標竿。
+
+\clearpage
+% ====================================================================
+\section{實驗結果與圖表（精簡重點數據）}
+
+\subsection{各版本速度與記憶體總對決}
+
+表~\ref{tab:ablation_simple} 整理了最關鍵的「單張完整執行時間」與「GPU 記憶體用量」（取 20 次中位數），詳細的各階段時間拆解請見圖~\ref{fig:ablation_12}。
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{各版本完整執行時間與 GPU 記憶體用量對比（8 方向，時間包含資料傳入與傳出）}
+\label{tab:ablation_simple}
+\begin{tabular}{@{}ll|rrr|rr@{}}
+\toprule
+& & \multicolumn{3}{c|}{\textbf{中圖：Motorcycle Half}} & \multicolumn{2}{c}{\textbf{大圖：Motorcycle Full}} \\
+\textbf{類別 / 版本} & \textbf{一句話說明} & \textbf{耗時 (ms)} & \textbf{記憶體} & \textbf{vs. V1a} & \textbf{耗時 (ms)} & \textbf{記憶體} \\
+\midrule
+\texttt{V0} (CPU 1核) & 基準參考版（保證正確） & 3,647.7 & — & 慢 260$\times$ & — & — \\
+\rowcolor{RowAlt}
+\texttt{V4} (CPU 8核) & OpenMP + AVX-512 加速 & 552.2 & — & 慢 39$\times$ & — & — \\
+\midrule
+\texttt{V1a} (GPU 基準) & 8 趟分開跑（4B 整數） & 14.04 & 1,481 MB & $1.00\times$ & 122.46 & 11.44 GB \\
+\rowcolor{RowAlt}
+\texttt{V1b} (資料瘦身) & 壓縮為 1B / 2B（$-61\%$） & 7.55 & 577 MB & $1.86\times$ & 54.63 & 4.37 GB \\
+\rowcolor{SoftGreen}
+\textbf{\texttt{V1c} (最佳自寫)} & \textbf{不存 $C$ 表、現場重算（$-74\%$）} & \textbf{6.62} & \textbf{396 MB} & \textbf{2.12$\times$} & \textbf{46.44} & \textbf{2.96 GB} \\
+\midrule
+\texttt{V2a} (4-pass 逐列) & 合併路線，每列啟動 1 次 & 11.15 & 578 MB & $1.26\times$ & 64.09 & 4.38 GB \\
+\rowcolor{RowAlt}
+\texttt{V2b} (4-pass 分塊) & 梯形 Halo 重算（$K{=}8, W_b{=}32$） & 21.45 & 578 MB & $0.65\times$ & 99.15 & 4.38 GB \\
+\texttt{V2c} (4-pass 全局) & \texttt{grid.sync()} 吹哨子同步 & 15.05 & 578 MB & $0.93\times$ & 72.80 & 4.38 GB \\
+\rowcolor{RowAlt}
+\texttt{V3 / V3c} & V2b / V2c 加上不存 $C$ 表 & 21.0 / 14.8 & 397 MB & $0.67 / 0.95\times$ & 85.1 / 69.8 & 2.96 GB \\
+\midrule
+\rowcolor{SoftGold}
+\textbf{\texttt{libSGM} (標竿)} & 開源套件（8 條並行 Stream） & \textbf{2.61} & 48 MB* & \textbf{5.38$\times$} & \textbf{18.83} & 152 MB* \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+
+{\footnotesize 註：所有自寫版本（V0$\sim$V4）與 CPU V0 皆為 \textbf{0 誤差}。V2b 在最佳調參（$K{=}2, W_b{=}4$）下可改善許多，但仍慢於 V1c。$^*$\texttt{libSGM} 為函式庫回報的記憶體用量。}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.55\textwidth}
+  \includegraphics[width=\textwidth]{figures/fig1_ablation_time.png}
+  \caption{各版本分階段執行時間（越矮越快）}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.43\textwidth}
+  \includegraphics[width=\textwidth]{figures/fig2_ablation_memory.png}
+  \caption{GPU 記憶體用量（越矮越省）}
+\end{subfigure}
+\caption{一眼看出勝負：左邊前三個柱子（V1a $\to$ V1b $\to$ V1c）一路變矮、越跑越快；中間的 4-pass 合併版本（V2/V3）反而突然長高，全數輸給 V1b/V1c。}
+\label{fig:ablation_12}
+\end{figure}
+
+\subsection{兩個有趣的延伸實驗：分塊大小怎麼選？小圖 vs. 大圖差在哪？}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig3_v2b_sweep.png}
+\caption{V2b 30 組參數掃描（只看垂直與對角聚合時間）。我們測試了不同的高度 $K$（一次算幾列）與寬度 $W_b$（每塊切多寬）。}
+\label{fig:v2b_sweep}
+\end{figure}
+
+從圖~\ref{fig:v2b_sweep} 的 30 組測試中，可以讀出兩個非常經典的平行程式現象：
+\begin{itemize}
+  \item \textbf{高度 $K$ 呈現「U 型曲線」}：$K$ 太小（如 $K=1$）啟動太多次；$K$ 太大（如 $K=16$）左右多算的橘色 Halo 區域太肥。折衷點落在 $K=2 \sim 4$。
+  \item \textbf{寬度 $W_b$ 不能切太大，而且「剛好塞滿一波」最重要}：RTX 5090 有 \textbf{170 顆核心（SM）}。如果切 $W_b=32$，整張圖只切出 \textbf{47 塊}，等於有 \textbf{72\% 的核心在發呆}！更神奇的是，$W_b=8$ 會切出 186 塊（超過 170，得跑\textbf{兩波}，第二波只剩 16 塊在跑）；改切稍寬的 $W_b=9$ 只剩 165 塊（剛好\textbf{一波跑完}），所以在 $K=16$ 時，\textbf{$W_b=9$（9.40 ms）反而比 $W_b=8$（11.85 ms）快了 20.7\%}！這在 GPU 領域稱為 \textbf{Wave Quantization（波次量化效應）}。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+  \includegraphics[width=\textwidth]{figures/fig4_resolution_scaling.png}
+  \caption{小圖 vs. 大圖的吞吐量（越高越快）}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.50\textwidth}
+  \includegraphics[width=\textwidth]{figures/fig6_tradeoff_and_cpu.png}
+  \caption{4 vs. 8 方向權衡 \& CPU vs. GPU 加速比}
+\end{subfigure}
+\caption{(a) 在小圖 \texttt{cones} 上，V1a（0.86 ms）和 V1b（0.85 ms）幾乎一樣快；但到中/大圖差距立刻拉開。(b) 左：如果只跑 4 個方向（不含斜角），\texttt{V1c} 可再快 \textbf{1.74$\times$}（6.62 $\to$ 3.81 ms），且錯誤率僅微增 \textbf{0.44\%}（L-R 7.68\% $\to$ 8.12\%）；右：CPU 就算開 8 核 + AVX-512（552 ms），仍比 GPU V1c（6.62 ms）慢了 \textbf{83 倍}。}
+\label{fig:scaling_cpu}
+\end{figure}
+
+\subsection{實際跑出來的 3D 視差圖成果}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}
+  \includegraphics[width=\textwidth]{figures/disp_cones_color.png}
+  \caption{\texttt{cones}（錯誤率 6.99\%）}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+  \includegraphics[width=\textwidth]{figures/disp_teddy_color.png}
+  \caption{\texttt{teddy}（錯誤率 8.51\%）}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.35\textwidth}
+  \includegraphics[width=\textwidth]{figures/disp_motorcycle_half_color.png}
+  \caption{\texttt{Motorcycle Half}（錯誤率 7.68\%）}
+\end{subfigure}
+\caption{實際輸出的彩色視差圖（\textbf{越亮黃代表越近、越深紫代表越遠}，黑色為被遮擋、無法比對而自動濾除的區域）。可以看到摩托車車身與背景牆壁的遠近層次非常清楚。}
+\label{fig:disp}
+\end{figure}
+
+\clearpage
+% ====================================================================
+\section{數據分析結論：為什麼會出現這些現象？}
+
+為了不要靠猜測解釋「為何 4-pass 合併版反而變慢」，我們用 NVIDIA 官方的硬體顯微鏡工具 \textbf{Nsight Compute（\texttt{ncu}）}，偷看 GPU 內部到底在忙什麼（表~\ref{tab:ncu_simple} 與圖~\ref{fig:ncu}）。
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{5 個代表版本的 GPU 內部「健康檢查表」（\texttt{Motorcycle Half}，聚合階段）}
+\label{tab:ncu_simple}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\textbf{版本} & \textbf{搬運流量*} & \textbf{L2 快取命中率} & \textbf{核心忙碌度} & \textbf{等同步比例} & \textbf{一句話診斷} \\
+\midrule
+\texttt{V1a} (未壓縮) & 18.54 GB & 33.3\% & 27.1\% & 18.3\% & 記憶體塞車嚴重（84\% 頻寬），核心都在等資料 \\
+\rowcolor{RowAlt}
+\texttt{V1b} (1B/2B) & 7.30 GB & 40.0\% & 55.4\% & 2.1\% & 流量大砍 61\%，核心忙碌度翻倍！ \\
+\rowcolor{SoftGreen}
+\textbf{\texttt{V1c} (無 $C$ 表)} & \textbf{5.74 GB} & \textbf{73.7\%} & \textbf{61.6\%} & \textbf{4.5\%} & \textbf{快取命中大增、算力與頻寬最平衡（最優）} \\
+\texttt{V2b} ($W_b{=}32$) & 8.57 GB & 43.3\% & 25.1\% & 3.4\% & 區塊切太少（47 塊），72\% 核心都在發呆 \\
+\rowcolor{SoftRed}
+\textbf{\texttt{V3c} (全局同步)} & \textbf{2.77 GB} & \textbf{89.2\%} & \textbf{21.8\%} & \textbf{43.8\%} & \textbf{省下最多流量（$-$62\%），但都在等吹哨子！} \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+
+{\footnotesize $^*$「搬運流量」為 GPU 主記憶體（DRAM）的推估總讀寫量（由 \texttt{DRAM\% $\times$ 1,792 GB/s $\times$ 時間} 換算）。}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig5_ncu_bottleneck.png}
+\caption{所有版本的 Nsight Compute 完整體檢圖。右圖中最右側兩根突出的綠/紅柱（V2c / V3c），清楚顯示「L2 命中率衝破 83--89\%（好事），但 Barrier Stall 等同步比例同時飆破 43\%（壞事）」。}
+\label{fig:ncu}
+\end{figure}
+
+透過這張「健康檢查表」，我們得到四個最重要的結論：
+
+\keybox[SoftGreen]{Accent}{結論 1：在 GPU 上，「瘦身 + 現場重算（V1c）」是最划算的優化}{%
+原本 V1a 的記憶體流量高達 18.54 GB，GPU 就像「廚師手腳很快，但端菜的人太慢」。經過 \texttt{V1b} 壓縮後，流量直接掉到 7.30 GB；\texttt{V1c} 進一步刪掉評分表 $C$ 後，只剩小小的 Census 指紋，讓 \textbf{L2 快取命中率從 40\% 跳到 73.7\%}，核心忙碌度衝上 61.6\%，成功把速度推到極致（中圖 6.62 ms / 大圖 46.44 ms）。
+}
+
+\keybox[SoftRed]{Warn}{結論 2：為什麼「合併路線（V2/V3）」在 CPU 很棒，在 GPU 卻變慢？}{%
+我們的假設其實\textbf{對了一半}：在 \texttt{V3c} 中，DRAM 搬運流量確實比 \texttt{V1b} 狂降了 \textbf{62\%}（7.30 $\to$ 2.77 GB），L2 命中率高達 \textbf{89.2\%}！但問題出在\textbf{硬體架構不同}：
+\begin{itemize}
+  \item CPU 只有少數幾顆核心，互相溝通很快；但 RTX 5090 有 \textbf{170 顆核心}，每算完一列就吹哨子（\texttt{grid.sync()}）等所有人到齊，\textbf{有 43.8\% 的時間全部浪費在「互相等待」}，把省下來的記憶體時間全數吐了回去！
+  \item 至於 \texttt{V2b} 則面臨兩難：為了減少重複計算必須把 $W_b$ 切寬，卻導致區塊太少（47 塊），讓 72\% 的核心沒事做。
+\end{itemize}
+\textbf{教訓}：在 GPU 上，\textbf{「少一點記憶體流量」不代表「比較快」；「不要讓核心互相等待」往往更重要！}
+}
+
+\keybox[SoftGold]{Gold}{結論 3：為什麼小圖 \texttt{cones} 壓縮後沒變快？因為它裝得進 L2 快取！}{%
+RTX 5090 內建高達 \textbf{96 MB} 的超高速 L2 快取。小圖 \texttt{cones} 就算不壓縮，整個工作集也才 \textbf{86.3 MB}，\textbf{整包塞進 L2 裡面}，根本不用去慢速主記憶體搬資料，所以 V1a（0.86 ms）跟 V1b（0.85 ms）差不多快。直到照片變大（超過 96 MB），資料被迫溢出到主記憶體，壓縮的 2 倍威力才真正顯現。
+}
+
+\keybox[SoftBg]{Primary}{結論 4：開源標竿 \texttt{libSGM} 為什麼能跑到 2.61 ms？（比我們快 2.5 倍）}{%
+我們也用 \texttt{ncu} 解剖了 \texttt{libSGM}，發現\textbf{它也完全不做 4-pass 合併}，而是用了兩招更聰明的做法（圖~\ref{fig:libsgm_vs_v1c}）：
+\begin{enumerate}
+  \item \textbf{8 條車道同時開（8 CUDA Streams）}：我們的 V1c 是 8 個方向排隊輪流跑；\texttt{libSGM} 開了 8 條獨立的排程佇列（stream），讓 8 個方向\textbf{同時在 GPU 上重疊執行}，把每個空隙都塞滿。
+  \item \textbf{「只寫不讀」的 1-byte 暫存表（流量再砍半）}：我們的 V1c 每跑一趟，都要把 2-byte 的總分表 $S$「讀出來 $\to$ 加上去 $\to$ 寫回去」（8 趟共搬 \textbf{32 B/格}）。\texttt{libSGM} 改成每個方向\textbf{只管往外寫}自己的 1-byte 結果（8 趟寫 8B），最後 WTA 階段再一次全部讀回來加總（讀 8B），總計只要 \textbf{16 B/格（直接砍半）}！
+\end{enumerate}
+}
+
+% --- TikZ Diagram 6: V1c vs libSGM ---
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+  k/.style={rectangle, rounded corners=2pt, draw=Primary, fill=Primary!20, font=\tiny\bfseries, minimum height=0.40cm, align=center}
+]
+  % Left: V1c
+  \draw[draw=Primary!40, fill=RowAlt, rounded corners=4pt] (0,0) rectangle (7.4,3.05);
+  \node[font=\small\bfseries\color{Primary}] at (3.7,2.70) {我們的 V1c：排隊跑 8 趟（每次讀+寫 2B $S$）};
+
+  \foreach \i in {0,...,7}{
+    \pgfmathsetmacro{\x}{0.28 + \i*0.72}
+    \node[k, minimum width=0.66cm, anchor=west] at (\x,1.82) {方向\the\numexpr\i+1};
+  }
+  \node[k, draw=Accent, fill=SoftGreen, minimum width=0.90cm, anchor=west] at (6.08,1.82) {選答案};
+
+  \draw[-{Stealth[length=4pt]}, color=Warn, line width=0.8pt] (0.28,1.22) -- (6.98,1.22)
+    node[midway, below, font=\scriptsize\color{Warn}] {每趟讀 2B + 寫 2B $\times$ 8 趟 = \textbf{32 B / 格}};
+  \node[font=\scriptsize\color{black!75}] at (3.7,0.36) {好處：省記憶體空間；缺點：無法同時跑、流量是 2 倍};
+
+  % Right: libSGM
+  \draw[draw=Accent!50, fill=SoftGreen!45, rounded corners=4pt] (7.75,0) rectangle (15.45,3.05);
+  \node[font=\small\bfseries\color{Accent}] at (11.6,2.70) {\texttt{libSGM}：8 條車道同時跑（只寫 1B $L_r$）};
+
+  \foreach \i in {0,...,3}{
+    \pgfmathsetmacro{\y}{2.20 - \i*0.32}
+    \node[k, draw=Accent, fill=white, minimum width=2.08cm, minimum height=0.26cm, anchor=west, font=\tiny] at (8.02,\y) {車道 \the\numexpr\i+1：只寫 1B};
+    \node[k, draw=Accent, fill=white, minimum width=2.08cm, minimum height=0.26cm, anchor=west, font=\tiny] at (10.28,\y) {車道 \the\numexpr\i+5：只寫 1B};
+  }
+  \draw[-{Stealth[length=5pt]}, color=Accent, line width=0.9pt] (12.48,1.72) -- (13.05,1.72);
+  \node[k, draw=Warn, fill=SoftRed, minimum width=1.95cm, minimum height=1.18cm, anchor=west, align=center] at (13.12,1.72) {選答案\\{\tiny 一次讀回 8B}\\{\tiny 加總選最低分}};
+
+  \draw[-{Stealth[length=4pt]}, color=Accent, line width=0.8pt] (8.02,0.88) -- (15.05,0.88)
+    node[midway, below, font=\scriptsize\color{Accent}] {寫 8 $\times$ 1B + 讀 8 $\times$ 1B = \textbf{16 B / 格（砍半！）}};
+  \node[font=\scriptsize\color{black!75}] at (11.6,0.32) {重疊執行塞滿 GPU，且避開總分表 $S$ 的重複讀寫};
+\end{tikzpicture}%
+}
+\caption{為什麼 \texttt{libSGM} 比 V1c 快 2.5 倍的關鍵差異示意圖。}
+\label{fig:libsgm_vs_v1c}
+\end{figure}
+
+% ====================================================================
+\section{總結與未來可以怎麼做得更好？}
+
+透過這次專題，我們完整經歷了平行程式設計最真實的開發循環：\textbf{「寫出正確基準 $\to$ 搬上 GPU $\to$ 針對瓶頸優化 $\to$ 提出假設卻意外變慢 $\to$ 用硬體剖析工具找出真相」}。
+\begin{itemize}
+  \item \textbf{成果}：在保證 \textbf{0 誤差}的前提下，最佳自寫版本 \texttt{V1c} 較單核 CPU 快 \textbf{551 倍}（6.62 ms，約 150 FPS），較 8 核 AVX-512 CPU 快 \textbf{83 倍}，並省下高達 \textbf{74\%} 的 GPU 記憶體（大圖從 11.4 GB 降至 2.96 GB）。
+  \item \textbf{啟示}：直接把 CPU 的優化技巧（合併掃描路線）搬到 GPU 未必有效；唯有理解底層硬體（L2 快取大小、170 顆核心的波次量化、全局同步代價），才能寫出真正快的平行程式。
+\end{itemize}
+
+\textbf{未來改進方向}：
+\begin{enumerate}
+  \item \textbf{實作「8 車道 + 只寫 1B」的 V1d}：借鏡 \texttt{libSGM} 的發現，將 V1c 改為 8 條獨立 CUDA stream 並行，並把每個方向的結果只寫 1-byte、最後一次加總，預期能把速度再推進到接近 \textbf{2.6 ms}。
+  \item \textbf{進一步減少區塊內同步}：目前每個區塊內仍使用 shared memory 與 \texttt{\_\_syncthreads()}；未來可改用單一 warp（32 個執行緒）全程在暫存器內交換數據，省下更多等待時間。
+  \item \textbf{改善 CPU 多核與多 GPU 擴展}：在 CPU 版加入 NUMA 記憶體初始化優化（目前超過 8 核會受限於跨節點頻寬）；或利用 \texttt{gpu4} 的 4 張 RTX 5090 同時處理不同影格，應付超高解析度影片串流。
+\end{enumerate}
+
+% ====================================================================
+\begin{thebibliography}{9}
+\footnotesize
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem{hirschmuller2008} H. Hirschmüller, ``Stereo Processing by Semiglobal Matching and Mutual Information,'' \textit{IEEE Trans. PAMI}, vol. 30, no. 2, pp. 328--341, 2008.
+\bibitem{hernandez2016} D. Hernandez-Juarez et al., ``Embedded Real-Time Stereo Estimation via Semi-Global Matching on the GPU,'' \textit{Procedia Computer Science} (arXiv:1610.04121), 2016.
+\bibitem{spangenberg2014} R. Spangenberg, T. Langner, S. Adfeldt, and R. Rojas, ``Large Scale Semi-Global Matching on the CPU,'' \textit{IEEE Intelligent Vehicles Symposium}, 2014.
+\bibitem{zabih1994} R. Zabih and J. Woodfill, ``Non-parametric Local Transforms for Computing Visual Correspondence,'' \textit{ECCV}, 1994.
+\bibitem{libsgm} Fixstars Corporation, ``libSGM: Semi-Global Matching on CUDA,'' \url{https://github.com/fixstars/libSGM}.
+\end{thebibliography}
+
+\end{document}
