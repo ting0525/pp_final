@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NTHU PP Final Demo — SGM 立體視覺 GPU 平行化（V + W 統合展示）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card2: #263348;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft JhengHei", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #1e3a5f, #0f2942);
+      border: 1px solid #2e4f78;
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    header .tag { font-size: 12px; color: var(--accent); letter-spacing: 0.6px; font-weight: 700; }
+    header h1 { font-size: 26px; margin: 4px 0 6px; }
+    header p { color: #cbd5e1; font-size: 14px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .kpi .val { font-size: 26px; font-weight: 800; color: var(--accent); }
+    .kpi .lbl { font-size: 13px; font-weight: 700; color: var(--green); margin-top: 2px; }
+    .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 18px; margin-bottom: 10px; color: var(--accent); }
+    .card h3 { font-size: 15px; margin: 12px 0 6px; color: var(--green); }
+    .scene-btns { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
+    .scene-btn {
+      background: var(--card2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .scene-btn.active { background: var(--green); color: #0f172a; border-color: var(--green); }
+    .compare-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      user-select: none;
+      background: #000;
+    }
+    .compare-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+    .compare-overlay {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      width: 50%;
+      border-right: 3px solid var(--accent);
+    }
+    .compare-overlay img {
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      object-fit: cover;
+    }
+    .badge-l, .badge-r {
+      position: absolute;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(15,23,42,0.82);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .badge-l { left: 12px; color: #fff; }
+    .badge-r { right: 12px; color: var(--amber); }
+    .slider-row {
+      max-width: 920px;
+      margin: 12px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .legend-bar {
+      max-width: 920px;
+      margin: 10px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .viridis {
+      height: 10px; width: 180px; border-radius: 5px; display: inline-block; vertical-align: middle;
+      background: linear-gradient(90deg, #440154, #3b528b, #21918c, #5ec962, #fde725);
+      margin: 0 6px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 235px 1fr 110px;
+      align-items: center;
+      gap: 12px;
+      margin: 7px 0;
+      font-size: 13px;
+    }
+    .bar-track {
+      background: #0f172a;
+      border-radius: 6px;
+      height: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .two-col img { width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      margin: 8px 0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--accent); background: #0f172a; }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .pill-v { background: rgba(56,189,248,0.2); color: var(--accent); }
+    .pill-w { background: rgba(52,211,153,0.2); color: var(--green); }
+    .pill-amd { background: rgba(248,113,113,0.2); color: var(--red); }
+    @media (max-width: 820px) {
+      .kpi-grid, .two-col { grid-template-columns: 1fr 1fr; }
+      .bar-row { grid-template-columns: 150px 1fr 80px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="tag">NTHU PARALLEL PROGRAMMING FINAL PROJECT — UNIFIED TEAM DEMO</div>
+    <h1>SGM 雙眼立體視覺 GPU 平行化：V 分支 + W 分支統合展示</h1>
+    <p>從 CPU 單核 <b>3,648 ms</b> 一路加速至 RTX 5090 <b>2.52 ms（1,447× 加速、追平開源 libSGM）</b>，全程 100% 逐位元 0 誤差，並跨平台移植至 AMD R9700 (HIP)。</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="val">1,447×</div>
+      <div class="lbl">端對端最高加速</div>
+      <div class="sub">CPU V0 (3,648ms) → W5v2 (2.52ms)</div>
+    </div>
+    <div class="kpi">
+      <div class="val">0.99×</div>
+      <div class="lbl">追平開源 libSGM</div>
+      <div class="sub">W5v2: 2.52ms (半) / 18.65ms (原)</div>
+    </div>
+    <div class="kpi">
+      <div class="val">0 誤差</div>
+      <div class="lbl">100% 逐位元一致</div>
+      <div class="sub">V 系列 + W 系列 + AMD HIP 全通過</div>
+    </div>
+    <div class="kpi">
+      <div class="val">2.96 vs 12.3 GB</div>
+      <div class="lbl">空間 vs. 速度權衡</div>
+      <div class="sub">V1c 省 74% VRAM｜W5v2 換極致速度</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('visual', this)">1. 互動 3D 視差對比（有畫面！）</button>
+    <button class="tab-btn" onclick="showTab('perf', this)">2. 兩分支完整演進與對比（V + W + AMD）</button>
+    <button class="tab-btn" onclick="showTab('ncu', this)">3. 硬體瓶頸揭密（ncu + Wave Quantization）</button>
+    <button class="tab-btn" onclick="showTab('live', this)">4. 一鍵 Live Demo 指令與 Q&amp;A</button>
+  </div>
+
+  <!-- TAB 1: Interactive Slider -->
+  <div id="tab-visual" class="panel active">
+    <div class="card">
+      <h2>滑動拉桿：即時對比「原始左眼照片 ↔ 我們算出的 3D 深度視差圖」</h2>
+      <div class="scene-btns">
+        <button class="scene-btn active" onclick="setScene('moto', this)">Motorcycle Half (1482×1000, D=128)</button>
+        <button class="scene-btn" onclick="setScene('cones', this)">Cones (450×375, D=64)</button>
+        <button class="scene-btn" onclick="setScene('teddy', this)">Teddy (450×375, D=64)</button>
+        <span id="scene-info" style="font-size:13px;color:var(--muted);margin-left:auto;">L-R bad-2px 誤差：7.68%｜保留率：87.6%</span>
+      </div>
+
+      <div class="compare-wrap" id="compare-box">
+        <img id="img-disp" src="assets/moto_disp_clean.png" alt="Disparity" />
+        <div class="compare-overlay" id="overlay">
+          <img id="img-left" src="assets/moto_left.jpg" alt="Original Left" />
+        </div>
+        <div class="badge-l">輸入：左眼原圖</div>
+        <div class="badge-r">輸出：SGM 3D 視差圖</div>
+      </div>
+
+      <div class="slider-row">
+        <span>← 顯示原圖</span>
+        <input type="range" id="slider" min="0" max="100" value="50" oninput="updateSlider(this.value)" />
+        <span>顯示 3D 深度圖 →</span>
+      </div>
+
+      <div class="legend-bar">
+        <div>色票說明：遠 <span class="viridis"></span> 近（亮黃＝離鏡頭越近、深紫＝越遠）</div>
+        <div><span style="display:inline-block;width:12px;height:12px;background:#000;border:1px solid #666;vertical-align:middle;margin-right:4px;"></span>黑色＝左右交叉檢查（L-R Check）自動濾除的遮擋區域</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: Unified V + W Story -->
+  <div id="tab-perf" class="panel">
+    <div class="card">
+      <h2>兩條分支如何完美互補？（Motorcycle Half: 1482×1000, D=128）</h2>
+      <p style="font-size:13.5px;color:#cbd5e1;margin-bottom:14px;">
+        <span class="pill pill-v">V 分支（Tim）</span> 從 S 累加出發，透過壓縮（V1b）與現場重算（V1c）省下 74% VRAM 並達 6.62 ms；測試 4-pass 合併走訪（V2/V3）後用 <code>ncu</code> 證明跨 170 SM 全局同步（Barrier Stall 43.8%）得不償失，並診斷出 <code>libSGM</code> 快在「8 方向並行 + 每方向唯寫 1B L」。<br/>
+        <span class="pill pill-w">W 分支（Chiu）</span> 接續驗證這條路線！改採 <b>1-warp 純暫存器（不用 shared memory）</b> + <b>8 方向各寫 1B L</b> + <b>單次啟動 8 方向並行（W3）</b> + <b>half2 與 16B 向量讀取（W5v2）</b>，成功把時間壓到 <b>2.52 ms</b>（原尺寸 <b>18.65 ms</b>），正式追平 <code>libSGM</code>，小圖 <code>cones</code> 甚至快 <b>2.44×</b>！
+      </p>
+
+      <div class="bar-row">
+        <div><span class="pill pill-v">V0</span> CPU 1 核基準</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:#64748b;color:#fff;">3,647.7 ms (1×)</div></div>
+        <div style="text-align:right;color:var(--muted);">3,647.7 ms</div>
+      </div>
+      <div class="bar-row">
+        <div><span class="pill pill-v">V4</span> CPU 8 核 + AVX-512</div>
+        <div class="bar-track"><div class="bar-fill" style="width:68%;background:#94a3b8;">552.2 ms (6.6×)</div></div>
+        <div style="text-align:right;color:var(--muted);">552.2 ms</div>
+      </div>
+      <div class="bar-row">
+        <div><span class="pill pill-v">V3c</span> GPU 4-pass 全局同步</div>
+        <div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--red);">14.82 ms (Barrier Stall 43.8%!)</div></div>
+        <div style="text-align:right;color:var(--red);">14.82 ms</div>
+      </div>
+      <div class="bar-row">
+        <div><span class="pill pill-v">V1a</span> GPU 8-pass (4B/4B)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:42%;background:#60a5fa;">14.04 ms (1.48 GB)</div></div>
+        <div style="text-align:right;">14.04 ms</div>
+      </div>
+      <div class="bar-row">
+        <div><span class="pill pill-v">V1b</span> GPU 8-pass (1B/2B)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:27%;background:#38bdf8;">7.55 ms (577 MB)</div></div>
+        <div style="text-align:right;">7.55 ms</div>
+      </div>
+      <div class="bar-row">
+        <div><span class="pill pill-v">V1c</span> GPU 無 C 表 (最省記憶體)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:24%;background:#0ea5e9;color:#fff;">6.62 ms (396 MB, -73%)</div></div>
+        <div style="text-align:right;color:var(--accent);font-weight:700;">6.62 ms</div>
+      </div>
+      <div class="bar-row">
+        <div><span class="pill pill-w">W2</span> 1-warp 暫存器 + 寫 8 張 L</div>
+        <div class="bar-track"><div class="bar-fill" style="width:18%;background:#6ee7b7;">4.83 ms</div></div>
+        <div style="text-align:right;">4.83 ms</div>
+      </div>
+      <div class="bar-row">
+        <div><span class="pill pill-w">W3</span> 8 方向單次啟動並行</div>
+        <div class="bar-track"><div class="bar-fill" style="width:12%;background:#34d399;">2.73 ms</div></div>
+        <div style="text-align:right;">2.73 ms</div>
+      </div>
+      <div class="bar-row">
+        <div><span class="pill pill-w">W5v2</span> half2 + 16B 向量讀取 (冠軍)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:10.5%;background:#10b981;color:#fff;">2.52 ms</div></div>
+        <div style="text-align:right;color:var(--green);font-weight:800;">2.52 ms</div>
+      </div>
+      <div class="bar-row">
+        <div><span class="pill" style="background:rgba(251,191,36,0.2);color:var(--amber);">標竿</span> Fixstars libSGM</div>
+        <div class="bar-track"><div class="bar-fill" style="width:10.8%;background:var(--amber);">2.57 ~ 2.61 ms</div></div>
+        <div style="text-align:right;color:var(--amber);font-weight:700;">2.57 ms</div>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-top:8px;">註：條狀圖採非線性視覺比例以同時呈現 ms 級與秒級差異；V 系列為含 H2D/D2H 端對端時間，W 系列為核心時間（端對端差距 &lt; 0.5 ms）。</p>
+    </div>
+
+    <div class="card">
+      <h2>三大額外研究亮點：空間權衡（W9w）&amp; 跨廠牌 AMD HIP 移植</h2>
+      <table>
+        <thead>
+          <tr><th>研究主題</th><th>關鍵設計</th><th>實測結果</th><th>核心結論</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill pill-v">V1c vs. W5v2</span><br/>空間與速度取捨</td>
+            <td>只存 2B 總分表 S vs. 存 8 張 1B L</td>
+            <td>原尺寸：V1c 用 <b>2.96 GB</b> (46.4 ms)<br/>W5v2 用 <b>12.28 GB</b> (<b>18.65 ms</b>)</td>
+            <td>省記憶體選 2B/格（V1c）；拚極致速度選 8B/格（W5v2）</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-w">W9w</span><br/>64-bit 原子加總 S</td>
+            <td>只存 2B/格，但 8 方向用 64-bit atomicAdd 並行</td>
+            <td>1482×1000 D=64：<b>1.68 ms</b>（追平 W3、省 72% 記憶體）<br/>原尺寸 D=256：42.96 ms（慢過 W1）</td>
+            <td>中等規模可兼得低記憶體與並行；大圖單方向已塞滿 GPU，原子開銷不划算</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-amd">AMD HIP</span><br/>Radeon AI PRO R9700</td>
+            <td>用 <code>amd/port.py</code> 自動轉譯 30 種 API / 136 處</td>
+            <td>16 個版本全數 0 誤差通過！原尺寸快 <b>2.61×</b>（47.21 ms）；向量讀取效益高達 <b>-38%</b></td>
+            <td>同一套優化換硬體後，個別步驟的勝負甚至會反轉，必須實測驗證</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 3: Hardware Profiling -->
+  <div id="tab-ncu" class="panel">
+    <div class="two-col">
+      <div class="card">
+        <h2>Nsight Compute (ncu) 瓶頸診斷</h2>
+        <img src="assets/fig5_ncu.png" alt="NCU Bottleneck" />
+        <p style="font-size:13px;color:#cbd5e1;margin-top:8px;">
+          • <b>V3c</b> 把 DRAM 流量砍掉 <b>62%</b>、L2 命中衝到 <b>89.2%</b>，但 170 SM 全局等待讓 <b>Barrier Stall 飆至 43.8%</b>。<br/>
+          • <b>W8</b> 強制把 Occupancy 從 62% 拉到 77% 反而慢 3~6%；<b>W5v2</b> 降低 Occupancy 到 48% 卻靠減少讀取請求加速 <b>18%</b>！
+        </p>
+      </div>
+      <div class="card">
+        <h2>170-SM Wave Quantization 實測</h2>
+        <img src="assets/fig3_sweep.png" alt="V2b Sweep" />
+        <p style="font-size:13px;color:#cbd5e1;margin-top:8px;">
+          • <b>U 型曲線</b>：K 太小啟動過多、K 太大 Halo 重算過肥。<br/>
+          • <b>波次量化</b>：Wb=8 切 186 塊（超過 170 SM 得跑 <b>2 波</b>）；改切 Wb=9 只剩 165 塊（<b>1 波跑完</b>），K=16 時反超快 <b>20.7%</b>！
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: Live Demo Commands -->
+  <div id="tab-live" class="panel">
+    <div class="card">
+      <h2>在 gpu4 上「一行指令」跑完兩條分支（V 系列 + W 系列 + libSGM）</h2>
+      <pre># 1. 連上 gpu4 並先搶好互動式 RTX 5090 節點
+cd ~/sgm-pp &amp;&amp; git pull origin main
+srun -p nvidia --gres=gpu:nvidia:1 --mem=16G -t 00:05:00 --pty bash
+cd ~/sgm-pp
+
+# 2. 執行統合一鍵 Demo（自動編譯 + 0-diff 驗證 + V0/V4 + V1a~V3c + W0~W5v2/W9w + libSGM）
+bash scripts/demo_all.sh</pre>
+
+      <h3>老師最常問的 3 題速查</h3>
+      <table>
+        <thead><tr><th style="width:28%;">問題</th><th>精準答法</th></tr></thead>
+        <tbody>
+          <tr><td><b>兩條分支的關係是什麼？</b></td><td>V 分支先從 S 累加與 4-pass 合併探索，用 ncu 發現全局同步代價太大、並定位 libSGM 的優勢；W 分支接手實作 1-warp 純暫存器 + 唯寫 1B L + half2 向量讀取，正式追平 libSGM（2.52 ms）並拓展到原子加總與 AMD HIP。</td></tr>
+          <tr><td><b>怎麼保證速度不是靠算錯換來的？</b></td><td>兩邊共有超過 750 項驗證測試（含 compute-sanitizer memcheck/racecheck/synccheck），每一個版本都和 CPU 黃金基準逐位元比對（diff = 0）。</td></tr>
+          <tr><td><b>最有價值的硬體發現？</b></td><td>打破三個直覺迷思：(1) 省 62% DRAM 不一定快（V3c 卡在 43.8% Barrier Stall）；(2) 拉高 Occupancy 不一定快（W8 反慢 3~6%，W5v2 降 Occupancy 卻靠減少記憶體請求快 18%）；(3) 同一優化在 NVIDIA 與 AMD 上甚至會反轉。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const scenes = {
+    moto:  { left: 'assets/moto_left.jpg',  disp: 'assets/moto_disp_clean.png',  info: 'L-R bad-2px 誤差：7.68%｜保留率：87.6%｜V1c: 6.62ms｜W5v2: 2.52ms' },
+    cones: { left: 'assets/cones_left.png', disp: 'assets/cones_disp_clean.png', info: 'L-R bad-2px 誤差：6.99%｜保留率：88.3%｜V1c: 0.81ms｜W5v2: 0.18ms (快 libSGM 2.44×)' },
+    teddy: { left: 'assets/teddy_left.png', disp: 'assets/teddy_disp_clean.png', info: 'L-R bad-2px 誤差：8.51%｜保留率：88.6%｜V1c: 0.81ms' }
+  };
+
+  function syncOverlayWidth() {
+    const box = document.getElementById('compare-box');
+    const leftImg = document.getElementById('img-left');
+    if (box && leftImg) leftImg.style.width = box.clientWidth + 'px';
+  }
+  window.addEventListener('resize', syncOverlayWidth);
+  document.getElementById('img-disp').addEventListener('load', syncOverlayWidth);
+
+  function updateSlider(val) {
+    document.getElementById('overlay').style.width = val + '%';
+    syncOverlayWidth();
+  }
+
+  function setScene(key, btn) {
+    document.querySelectorAll('.scene-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const s = scenes[key];
+    document.getElementById('img-left').src = s.left;
+    document.getElementById('img-disp').src = s.disp;
+    document.getElementById('scene-info').textContent = s.info;
+    setTimeout(syncOverlayWidth, 60);
+  }
+
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+    if (name === 'visual') setTimeout(syncOverlayWidth, 30);
+  }
+  syncOverlayWidth();
+</script>
+</body>
+</html>
