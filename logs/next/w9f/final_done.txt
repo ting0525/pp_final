@@ -1,0 +1,4 @@
+jobC 9 rc=0 ## summary section 9: PASS 82  FAIL 0  UNSUPPORTED 0
+jobC 9b rc=0 ## summary section 9b: PASS 9  FAIL 0  UNSUPPORTED 0
+jobC 9c rc=0 ## summary section 9c: PASS 80  FAIL 0  UNSUPPORTED 0
+ALLDONE

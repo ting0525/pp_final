@@ -1,0 +1,125 @@
+srun: job 426499 queued and waiting for resources
+srun: job 426499 has been allocated resources
+# jobC 2026-12-17T16:46:25Z src sgm_hip.cpp 3f15b95a6e83 binary 45b38bf019df (build.sha256 verified) backend hip host gpu4 job 426499 gpu No devices were found
+## 3. every GPU version, every small set: 8 L planes, census, (C), three disparities
+RESULT edge/e_40x9_d128_ramp W5v  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W5v  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x24_d144_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_8x9_d16_ramp W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_7x11_d16_rand W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_9x8_d16_rand W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_33x20_d192_ramp W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_64x48_d256_const W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d256_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_1x1_d4_const W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_9x1_d4_ramp W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_1x9_d4_rand W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_9x7_d4_rand W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d64_rand W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d68_rand W5v  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_3x2_d8_rand W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT tiny W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT cones W5v  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W5v2  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W5v2  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x24_d144_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_8x9_d16_ramp W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_7x11_d16_rand W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_9x8_d16_rand W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_33x20_d192_ramp W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_64x48_d256_const W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d256_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_1x1_d4_const W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_9x1_d4_ramp W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_1x9_d4_rand W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_9x7_d4_rand W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d64_rand W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_17x13_d68_rand W5v2  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_3x2_d8_rand W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT tiny W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT cones W5v2  : PASS aggregation: 16 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_40x24_d144_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_8x9_d16_ramp W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_7x11_d16_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_9x8_d16_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_33x20_d192_ramp W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_64x48_d256_const W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d256_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_1x1_d4_const W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_9x1_d4_ramp W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_1x9_d4_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_9x7_d4_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d64_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d68_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_3x2_d8_rand W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT cones W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_40x24_d144_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_8x9_d16_ramp W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_7x11_d16_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_9x8_d16_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_33x20_d192_ramp W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_64x48_d256_const W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d256_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_1x1_d4_const W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_9x1_d4_ramp W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_1x9_d4_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_9x7_d4_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d64_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d68_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_3x2_d8_rand W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT cones W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_40x24_d144_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_8x9_d16_ramp W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_7x11_d16_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_9x8_d16_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_33x20_d192_ramp W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_64x48_d256_const W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d256_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_1x1_d4_const W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_9x1_d4_ramp W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_1x9_d4_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_9x7_d4_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d64_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d68_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_3x2_d8_rand W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT cones W9w  : PASS  結果：14 個正確，0 個錯誤
+## summary section 3: PASS 120  FAIL 0  UNSUPPORTED 0

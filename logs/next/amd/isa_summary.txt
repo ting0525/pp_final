@@ -1,0 +1,7 @@
+W5v2 (32,2): 1126 instructions | packed {'v_pk_max_num_f16': 17, 'v_pk_min_num_f16': 18, 'v_pk_add_f16': 13} | loads {'global_load_b64': 18, 'global_load_b128': 16} | atomics {} | cross-lane 12 | v_perm 5 | scratch 7
+W5 (32,1): 741 instructions | packed {'v_pk_max_num_f16': 9, 'v_pk_min_num_f16': 8, 'v_pk_add_f16': 7} | loads {'global_load_b64': 10} | atomics {} | cross-lane 12 | v_perm 3 | scratch 7
+W5 (32,2): 999 instructions | packed {'v_pk_max_num_f16': 17, 'v_pk_min_num_f16': 18, 'v_pk_add_f16': 13} | loads {'global_load_b64': 18} | atomics {} | cross-lane 12 | v_perm 5 | scratch 7
+W3 (32,1): 710 instructions | packed {} | loads {'global_load_b64': 10} | atomics {} | cross-lane 12 | v_perm 0 | scratch 7
+W9 (32,2): 1064 instructions | packed {} | loads {'global_load_b64': 18} | atomics {'global_atomic_add_u32': 8} | cross-lane 12 | v_perm 8 | scratch 7
+W9w (32,2): 1053 instructions | packed {} | loads {'global_load_b64': 18} | atomics {'global_atomic_add_u64': 4} | cross-lane 12 | v_perm 8 | scratch 7
+W3 (32,2): 1018 instructions | packed {} | loads {'global_load_b64': 18} | atomics {} | cross-lane 12 | v_perm 0 | scratch 7

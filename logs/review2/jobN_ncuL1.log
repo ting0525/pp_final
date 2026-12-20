@@ -1,0 +1,30 @@
+srun: job 425875 queued and waiting for resources
+srun: job 425875 has been allocated resources
+# jobN ncuL1 2026-12-17T08:29:38Z src 1df29d7c6b4e binary be7db382506c job 425875
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+ncuL.sh: line 9: echo: write error: Broken pipe
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: could not convert string to float: 'No-CC'
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: could not convert string to float: 'No-CC'
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: could not convert string to float: 'No-CC'
+SASS Q=1 VEC=0: LDG.128 0  LDG.64 10  LDG(all) 10  lines 772
+SASS Q=2 VEC=0: LDG.128 0  LDG.64 18  LDG(all) 18  lines 1012
+SASS Q=1 VEC=1: LDG.128 6  LDG.64 14  LDG(all) 20  lines 868
+SASS Q=2 VEC=1: LDG.128 14  LDG.64 22  LDG(all) 36  lines 1140
+SASS Q=1 VEC=2: LDG.128 0  LDG.64 10  LDG(all) 10  lines 772
+SASS Q=2 VEC=2: LDG.128 14  LDG.64 22  LDG(all) 36  lines 1140
+# end 2026-12-17T08:29:50Z

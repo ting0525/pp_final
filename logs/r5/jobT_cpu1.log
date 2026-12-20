@@ -1,0 +1,42 @@
+# jobT cpu1 seed 1 2026-12-17T02:25:06Z src 8ae8a4216030 binary 898cf63d42c4 lib 148ae16cad18 host gpu4 job 425408
+NVIDIA GeForce RTX 5090, 595.112.07, 2910 MHz, 3105 MHz, 60, 104.91 W
+### cones cpu threads 1
+cpu threads 1  census 8.7  cost 32.4  agg 164.0  wta+lr 10.7  total 216.8 ms  (cold, first run)
+cpu threads 1  census 8.7  cost 28.3  agg 154.1  wta+lr 10.3  total 201.4 ms (min 200.8 max 204.2, n=3, warm)
+  samples total ms: 204.2 200.8 201.4
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones cpu threads 2
+cpu threads 2  census 6.8  cost 28.3  agg 123.6  wta+lr 9.0  total 168.9 ms  (cold, first run)
+cpu threads 2  census 6.7  cost 22.7  agg 112.8  wta+lr 8.4  total 150.9 ms (min 150.7 max 151.0, n=3, warm)
+  samples total ms: 151.0 150.7 150.9
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_372x251_d128 cpu threads 1
+cpu threads 1  census 4.7  cost 33.1  agg 162.1  wta+lr 15.1  total 215.7 ms  (cold, first run)
+cpu threads 1  census 4.8  cost 28.6  agg 150.4  wta+lr 14.7  total 198.5 ms (min 198.1 max 198.8, n=3, warm)
+  samples total ms: 198.5 198.1 198.8
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_372x251_d128 cpu threads 2
+cpu threads 2  census 3.8  cost 28.0  agg 134.5  wta+lr 11.0  total 177.9 ms  (cold, first run)
+cpu threads 2  census 3.7  cost 22.9  agg 123.6  wta+lr 10.6  total 160.9 ms (min 160.9 max 161.0, n=3, warm)
+  samples total ms: 161.0 160.9 160.9
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_740x499_d128 cpu threads 1
+cpu threads 1  census 19.4  cost 142.6  agg 695.5  wta+lr 92.2  total 952.4 ms  (cold, first run)
+cpu threads 1  census 19.2  cost 124.1  agg 664.8  wta+lr 92.3  total 900.2 ms (min 899.8 max 908.9, n=3, warm)
+  samples total ms: 899.8 908.9 900.2
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_740x499_d128 cpu threads 2
+cpu threads 2  census 15.1  cost 117.1  agg 561.0  wta+lr 60.0  total 755.7 ms  (cold, first run)
+cpu threads 2  census 14.9  cost 99.9  agg 525.9  wta+lr 60.0  total 703.2 ms (min 700.5 max 729.2, n=3, warm)
+  samples total ms: 729.2 703.2 700.5
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+195 MHz, 55
+# end 2026-12-17T02:25:15Z

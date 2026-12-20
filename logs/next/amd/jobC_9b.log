@@ -1,0 +1,14 @@
+srun: job 426087 queued and waiting for resources
+srun: job 426087 has been allocated resources
+# jobC 2026-12-17T09:57:43Z src sgm_hip.cpp 8b8364494c81 binary 121a47f40ecd host gpu4 job 426087 gpu No devices were found
+## 9b. W9q / W9 on moto128, moto144 (S and 8 L by sha256), motofull (three disparities + S sha256 streamed through a fifo)
+RESULT moto128 W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W9q  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto128 W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W9  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto128 W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto144 W9w  : PASS  結果：14 個正確，0 個錯誤
+RESULT motofull W9q disp+S-sha256 : PASS
+RESULT motofull W9 disp+S-sha256 : PASS
+RESULT motofull W9w disp+S-sha256 : PASS
+## summary section 9b: PASS 9  FAIL 0  UNSUPPORTED 0

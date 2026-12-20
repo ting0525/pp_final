@@ -1,0 +1,106 @@
+srun: job 426542 queued and waiting for resources
+srun: job 426542 has been allocated resources
+# jobC 2026-12-17T17:01:49Z src sgm_hip.cpp 3f15b95a6e83 binary 45b38bf019df (build.sha256 verified) backend hip host gpu4 job 426542 gpu No devices were found
+## 9c. W9: block sizes, repeated runs with other direction orders, negative tests, memcheck
+RESULT edge/e_17x13_d16_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9q --stress 20 : PASS stress: 20 / 20
+RESULT cones W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_1x1_d4_const W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d132_rand W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d256_rand W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge2/e_265x13_d256_rand W9q --stress 20 : PASS stress: 20 / 20
+RESULT moto128 W9q --stress 20 : PASS stress: 20 / 20
+RESULT tiny W9 --stress 20 : PASS stress: 20 / 20
+RESULT cones W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_1x1_d4_const W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d132_rand W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d256_rand W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge2/e_265x13_d256_rand W9 --stress 20 : PASS stress: 20 / 20
+RESULT moto128 W9 --stress 20 : PASS stress: 20 / 20
+RESULT tiny W9w --stress 20 : PASS stress: 20 / 20
+RESULT cones W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_1x1_d4_const W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d132_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d256_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge2/e_265x13_d256_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT moto128 W9w --stress 20 : PASS stress: 20 / 20
+NEG ok   W9q --neg skip : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 435303bc7cd9 != reference bcecbc12f8fd ok
+NEG ok   W9q --neg dup : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 ec3faaaa66a5 != reference bcecbc12f8fd ok
+  checker selftest as given: pass -> as expected
+  checker selftest truncated reference: fail (reference has 21599998 bytes, want 21600000) -> as expected
+  checker selftest wrong digest: fail (reference sha256 bcecbc12f8fd != listed 0cecbc12f8fd) -> as expected
+  checker selftest k = 13: fail (cell 0: 397 != 0x0101 + 13 x 10) -> as expected
+  checker selftest one changed cell: fail (cell 5400000: 14816 != 0x0101 + 14 x 1040) -> as expected
+checker selftest: 5 / 5 as expected
+NEG ok   nozero checker rejects all four broken inputs
+NEG ok   W9q --neg nozero : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 e45d9ae2b235 != reference bcecbc12f8fd ok (S = 0x0101 + 14 x reference in all 10800000 cells, reference sha256 bcecbc12f8fd)
+NEG ok   W9 --neg skip : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 435303bc7cd9 != reference bcecbc12f8fd ok
+NEG ok   W9 --neg dup : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 ec3faaaa66a5 != reference bcecbc12f8fd ok
+NEG ok   W9 --neg nozero : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 e45d9ae2b235 != reference bcecbc12f8fd ok (S = 0x0101 + 14 x reference in all 10800000 cells, reference sha256 bcecbc12f8fd)
+NEG ok   W9w --neg skip : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 435303bc7cd9 != reference bcecbc12f8fd ok
+NEG ok   W9w --neg dup : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 ec3faaaa66a5 != reference bcecbc12f8fd ok
+NEG ok   W9w --neg nozero : rc=3, MISMATCH S, S.u16 complete (21600000 bytes) with sha256 e45d9ae2b235 != reference bcecbc12f8fd ok (S = 0x0101 + 14 x reference in all 10800000 cells, reference sha256 bcecbc12f8fd)
+NEG ok   --dumpS data/tiny/disp_left.i16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dumpS data/tiny/new_S.u16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dumpS data/tiny/sub/new_S.u16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny/sub is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dumpS x/../data/tiny/new2.u16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dumpS x/lnk_dir/new.u16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dumpS data/cones/new_S.u16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/cones is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dumpS data/new_S.u16 refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dumpS other/ds/new.u16 (a dataset outside the collection) refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/other/ds is inside the dataset /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/other/ds; refusing
+NEG ok   --dumpS x/lnk_file (symlink to a data file) refused (rc=64): --dumpS: cannot open /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/x/lnk_file (Too many levels of symbolic links); refusing
+NEG ok   --dumpS x/dangling (dangling symlink) refused (rc=64): --dumpS: cannot open /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/x/dangling (Too many levels of symbolic links); refusing
+NEG ok   --dumpS x/hard (hard link to a data file) refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/x/hard exists and is not a FIFO; refusing to overwrite
+NEG ok   --dumpS y/disp_left.i16 (existing regular file outside) refused (rc=64): --dumpS: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/y/disp_left.i16 exists and is not a FIFO; refusing to overwrite
+NEG ok   --dumpS x/nofifo (FIFO without a reader, wait 2 s) refused (rc=64): --dumpS: FIFO /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/x/nofifo has no reader after 2 s; refusing
+NEG ok   --dump data/cones refused (rc=64): --dump: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dump data/tiny/sub refused (rc=64): --dump: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dump data/tiny refused (rc=64): --dump: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dump data/newdir refused (rc=64): --dump: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dump data refused (rc=64): --dump: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data is inside the dataset collection /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data (input /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/data/tiny); refusing
+NEG ok   --dump other/ds/out (new directory inside a dataset outside the collection) refused (rc=64): --dump: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/other/ds is inside the dataset /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/other/ds; refusing
+NEG ok   --dump y (outside, holds an existing disp_left.i16) refused (rc=64): --dump: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/y is not empty (1 entries); the output directory must be missing or empty
+NEG ok   --dump x2 (holds a symlink to a data file) refused (rc=64): --dump: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/x2 is not empty (1 entries); the output directory must be missing or empty
+NEG ok   --dump x3 (holds a hard link to a data file) refused (rc=64): --dump: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/x3 is not empty (1 entries); the output directory must be missing or empty
+NEG ok   --dump x/lnk_out (symlink as the output directory) refused (rc=64): --dump: /home/pp26s052/sgm/runs/amd4/out_426542_LgBIxg/x/lnk_out is not a directory (or is a symlink): Not a directory
+NEG ok   --dump with --dumpS refused (rc=64): --dump and --dumpS are mutually exclusive
+NEG ok   cpu --dumpS refused (rc=64): --stress / --neg / --dumpS only apply to the GPU S versions
+NEG ok   unknown version with --dump refused (rc=64): unknown version W99
+NEG ok   W5 --dumpS (not an S version) refused (rc=64): --stress / --neg / --dumpS only apply to the S versions
+NEG ok   none of the refused runs created its output (7 names checked)
+NEG ok   collection, outside dataset and y unchanged (full digests 239a4d722e71b293 77f4b9535fd84efa 644b1d2678680c5d; disp_left of tiny, cones, y = originals)
+RESULT --dump into a missing directory outside: PASS 結果：14 個正確，0 個錯誤
+RESULT --dumpS new file outside the data: PASS (S sha256 481b40d21b6a = reference)
+NEG ok   two writers on one new --dumpS file: exit codes 0 64 , file = reference
+NEG ok   --dumpS reader closes after reading 100 bytes: writer rc=1 'write failed', reader rc=0
+SANITIZER skipped: compute-sanitizer not available on this platform
+## summary section 9c: PASS 94  FAIL 0  UNSUPPORTED 0

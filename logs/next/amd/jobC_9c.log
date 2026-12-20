@@ -1,0 +1,231 @@
+srun: job 426089 queued and waiting for resources
+srun: job 426089 has been allocated resources
+# jobC 2026-12-17T09:58:35Z src sgm_hip.cpp 8b8364494c81 binary 121a47f40ecd host gpu4 job 426089 gpu No devices were found
+## 9c. W9: block sizes, repeated runs with other direction orders, negative tests, memcheck
+RESULT edge/e_17x13_d16_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9 --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9 --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9 --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 32 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 64 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9w --block 128 : PASS  結果：14 個正確，0 個錯誤
+RESULT tiny W9q --stress 20 : PASS stress: 20 / 20
+RESULT cones W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_1x1_d4_const W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d132_rand W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d256_rand W9q --stress 20 : PASS stress: 20 / 20
+RESULT edge2/e_265x13_d256_rand W9q --stress 20 : PASS stress: 20 / 20
+RESULT moto128 W9q --stress 20 : PASS stress: 20 / 20
+RESULT tiny W9 --stress 20 : PASS stress: 20 / 20
+RESULT cones W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_1x1_d4_const W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d132_rand W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d256_rand W9 --stress 20 : PASS stress: 20 / 20
+RESULT edge2/e_265x13_d256_rand W9 --stress 20 : PASS stress: 20 / 20
+RESULT moto128 W9 --stress 20 : PASS stress: 20 / 20
+RESULT tiny W9w --stress 20 : PASS stress: 20 / 20
+RESULT cones W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_1x1_d4_const W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d132_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge/e_257x9_d256_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT edge2/e_265x13_d256_rand W9w --stress 20 : PASS stress: 20 / 20
+RESULT moto128 W9w --stress 20 : PASS stress: 20 / 20
+NEG ok   W9q --neg skip : run rc=3 compare rc=1 (MISMATCH S)
+NEG ok   W9q --neg dup : run rc=3 compare rc=1 (MISMATCH S)
+NEG ok   W9q --neg nozero : run rc=3 compare rc=1 (MISMATCH S)
+NEG ok   W9 --neg skip : run rc=3 compare rc=1 (MISMATCH S)
+NEG ok   W9 --neg dup : run rc=3 compare rc=1 (MISMATCH S)
+NEG ok   W9 --neg nozero : run rc=3 compare rc=1 (MISMATCH S)
+NEG ok   W9w --neg skip : run rc=3 compare rc=1 (MISMATCH S)
+NEG ok   W9w --neg dup : run rc=3 compare rc=1 (MISMATCH S)
+NEG ok   W9w --neg nozero : run rc=3 compare rc=1 (MISMATCH S)
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/tiny  40x24x16  cells 0.0M  version W9q
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9q  census 0.014  cost/memset 0.013  agg 0.445  wta+lr 0.013  total 0.484 ms (min 0.484 max 0.484, n=1)  agg 0.3 Gcell-upd/s  device 0.000 GB
+  samples total ms: 0.484
+  memory: requested 0.0001 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9q  pinned host images -> final disparity on host: 0.524 ms (min 0.524 max 0.524, n=1)
+  samples e2e ms: 0.524
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9q tiny : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_257x9_d144_rand  257x9x144  cells 0.3M  version W9q
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9q  census 0.014  cost/memset 0.014  agg 0.550  wta+lr 0.023  total 0.601 ms (min 0.601 max 0.601, n=1)  agg 4.8 Gcell-upd/s  device 0.001 GB
+  samples total ms: 0.601
+  memory: requested 0.0007 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9q  pinned host images -> final disparity on host: 0.646 ms (min 0.646 max 0.646, n=1)
+  samples e2e ms: 0.646
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9q edge/e_257x9_d144_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_17x13_d256_rand  17x13x256  cells 0.1M  version W9q
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9q  census 0.014  cost/memset 0.013  agg 0.128  wta+lr 0.010  total 0.165 ms (min 0.165 max 0.165, n=1)  agg 3.5 Gcell-upd/s  device 0.000 GB
+  samples total ms: 0.165
+  memory: requested 0.0001 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9q  pinned host images -> final disparity on host: 0.210 ms (min 0.210 max 0.210, n=1)
+  samples e2e ms: 0.210
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9q edge/e_17x13_d256_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_1x1_d4_const  1x1x4  cells 0.0M  version W9q
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9q  census 0.013  cost/memset 0.013  agg 0.040  wta+lr 0.010  total 0.076 ms (min 0.076 max 0.076, n=1)  agg 0.0 Gcell-upd/s  device 0.000 GB
+  samples total ms: 0.076
+  memory: requested 0.0000 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9q  pinned host images -> final disparity on host: 0.118 ms (min 0.118 max 0.118, n=1)
+  samples e2e ms: 0.118
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9q edge/e_1x1_d4_const : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge2/e_265x13_d252_rand  265x13x252  cells 0.9M  version W9q
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9q  census 0.014  cost/memset 0.014  agg 0.604  wta+lr 0.024  total 0.657 ms (min 0.657 max 0.657, n=1)  agg 11.5 Gcell-upd/s  device 0.002 GB
+  samples total ms: 0.657
+  memory: requested 0.0018 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9q  pinned host images -> final disparity on host: 0.692 ms (min 0.692 max 0.692, n=1)
+  samples e2e ms: 0.692
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9q edge2/e_265x13_d252_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/tiny  40x24x16  cells 0.0M  version W9
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9  census 0.013  cost/memset 0.014  agg 0.082  wta+lr 0.012  total 0.121 ms (min 0.121 max 0.121, n=1)  agg 1.5 Gcell-upd/s  device 0.000 GB
+  samples total ms: 0.121
+  memory: requested 0.0001 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9  pinned host images -> final disparity on host: 0.163 ms (min 0.163 max 0.163, n=1)
+  samples e2e ms: 0.163
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9 tiny : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_257x9_d144_rand  257x9x144  cells 0.3M  version W9
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9  census 0.013  cost/memset 0.014  agg 0.244  wta+lr 0.024  total 0.294 ms (min 0.294 max 0.294, n=1)  agg 10.9 Gcell-upd/s  device 0.001 GB
+  samples total ms: 0.294
+  memory: requested 0.0007 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9  pinned host images -> final disparity on host: 0.341 ms (min 0.341 max 0.341, n=1)
+  samples e2e ms: 0.341
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9 edge/e_257x9_d144_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_17x13_d256_rand  17x13x256  cells 0.1M  version W9
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9  census 0.014  cost/memset 0.014  agg 0.022  wta+lr 0.010  total 0.061 ms (min 0.061 max 0.061, n=1)  agg 20.1 Gcell-upd/s  device 0.000 GB
+  samples total ms: 0.061
+  memory: requested 0.0001 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9  pinned host images -> final disparity on host: 0.109 ms (min 0.109 max 0.109, n=1)
+  samples e2e ms: 0.109
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9 edge/e_17x13_d256_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_1x1_d4_const  1x1x4  cells 0.0M  version W9
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9  census 0.013  cost/memset 0.014  agg 0.010  wta+lr 0.010  total 0.047 ms (min 0.047 max 0.047, n=1)  agg 0.0 Gcell-upd/s  device 0.000 GB
+  samples total ms: 0.047
+  memory: requested 0.0000 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9  pinned host images -> final disparity on host: 0.090 ms (min 0.090 max 0.090, n=1)
+  samples e2e ms: 0.090
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9 edge/e_1x1_d4_const : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge2/e_265x13_d252_rand  265x13x252  cells 0.9M  version W9
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9  census 0.014  cost/memset 0.014  agg 0.261  wta+lr 0.024  total 0.313 ms (min 0.313 max 0.313, n=1)  agg 26.6 Gcell-upd/s  device 0.002 GB
+  samples total ms: 0.313
+  memory: requested 0.0018 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9  pinned host images -> final disparity on host: 0.355 ms (min 0.355 max 0.355, n=1)
+  samples e2e ms: 0.355
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9 edge2/e_265x13_d252_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/tiny  40x24x16  cells 0.0M  version W9w
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9w  census 0.014  cost/memset 0.013  agg 0.082  wta+lr 0.012  total 0.121 ms (min 0.121 max 0.121, n=1)  agg 1.5 Gcell-upd/s  device 0.000 GB
+  samples total ms: 0.121
+  memory: requested 0.0001 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9w  pinned host images -> final disparity on host: 0.165 ms (min 0.165 max 0.165, n=1)
+  samples e2e ms: 0.165
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9w tiny : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_257x9_d144_rand  257x9x144  cells 0.3M  version W9w
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9w  census 0.013  cost/memset 0.014  agg 0.240  wta+lr 0.024  total 0.290 ms (min 0.290 max 0.290, n=1)  agg 11.1 Gcell-upd/s  device 0.001 GB
+  samples total ms: 0.290
+  memory: requested 0.0007 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9w  pinned host images -> final disparity on host: 0.335 ms (min 0.335 max 0.335, n=1)
+  samples e2e ms: 0.335
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9w edge/e_257x9_d144_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_17x13_d256_rand  17x13x256  cells 0.1M  version W9w
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9w  census 0.014  cost/memset 0.013  agg 0.022  wta+lr 0.010  total 0.059 ms (min 0.059 max 0.059, n=1)  agg 20.4 Gcell-upd/s  device 0.000 GB
+  samples total ms: 0.059
+  memory: requested 0.0001 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9w  pinned host images -> final disparity on host: 0.105 ms (min 0.105 max 0.105, n=1)
+  samples e2e ms: 0.105
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9w edge/e_17x13_d256_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_1x1_d4_const  1x1x4  cells 0.0M  version W9w
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9w  census 0.013  cost/memset 0.014  agg 0.010  wta+lr 0.010  total 0.047 ms (min 0.047 max 0.047, n=1)  agg 0.0 Gcell-upd/s  device 0.000 GB
+  samples total ms: 0.047
+  memory: requested 0.0000 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9w  pinned host images -> final disparity on host: 0.091 ms (min 0.091 max 0.091, n=1)
+  samples e2e ms: 0.091
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9w edge/e_1x1_d4_const : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge2/e_265x13_d252_rand  265x13x252  cells 0.9M  version W9w
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W9w  census 0.014  cost/memset 0.015  agg 0.252  wta+lr 0.024  total 0.305 ms (min 0.305 max 0.305, n=1)  agg 27.5 Gcell-upd/s  device 0.002 GB
+  samples total ms: 0.305
+  memory: requested 0.0018 GB (2.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W9w  pinned host images -> final disparity on host: 0.350 ms (min 0.350 max 0.350, n=1)
+  samples e2e ms: 0.350
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W9w edge2/e_265x13_d252_rand : FAIL rc=255 
+## summary section 9c: PASS 60  FAIL 15  UNSUPPORTED 0
+srun: error: gpu4: task 0: Exited with exit code 1

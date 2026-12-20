@@ -1,0 +1,35 @@
+srun: job 426141 queued and waiting for resources
+srun: job 426141 has been allocated resources
+# jobC 2026-12-17T10:43:35Z src sgm_hip.cpp 3e7588575ee3 binary 81b794e08cdb host gpu4 job 426141 gpu No devices were found
+## 6. negative tests (each must be rejected)
+NEG ok   rc=1 : ./sgm out_426141/t1 W5 2
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '$O/t2/disp_final.i16'
+NEG FAIL rc=0 (want 3) : ./sgm out_426141/t2 W5 2
+  device AMD Radeon AI PRO R9700 (gfx1201), multiProcessorCount 32, warpSize 32, sharedMemPerBlock 65536, totalGlobalMem 34.2 GB
+data out_426141/t2  40x24x16  cells 0.0M  version W5
+  aggregation: 16 lanes x 4 disparities per path
+gpu W5  census 0.015  cost/memset 0.011  agg 0.082  wta+lr 0.014  total 0.121 ms (min 0.121 max 0.121, n=2)  agg 1.5 Gcell-upd/s  device 0.000 GB
+  samples total ms: 0.121 0.121
+  memory: requested 0.0001 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1657 GB
+  e2e W5  pinned host images -> final disparity on host: 0.160 ms (min 0.160 max 0.160, n=2)
+  samples e2e ms: 0.160 0.160
+  check: ALL MATCH reference disparities (3/3 files)
+NEG ok   rc=1 : ./sgm out_426141/t1 W5 2
+NEG ok   rc=64 : ./sgm out_426141/t3 W5 2 --dump out_426141/t3/
+NEG ok   copy untouched
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 2 --block 16
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 2 --block 48
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 0
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W5 2 --bogus
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/tiny W3 2 --lanes 16
+NEG ok   rc=64 : ./sgm /home/pp26s052/sgm/data/moto144 W7 2
+NEG ok   rc=64 UNSUPPORTED : W4 on HIP
+NEG ok   rc=64 UNSUPPORTED : W4t on HIP
+NEG ok   rc=64 UNSUPPORTED : W8 on HIP
+NEG ok   rc=64 UNSUPPORTED : W8b on HIP
+NEG ok   rc=1 : python3 /home/pp26s052/sgm/compare.py /home/pp26s052/sgm/data/tiny out_426141/e --need L_right.u8,L_left.u8,L_down.u8,L_up.u8,L_downright.u8,L_downleft.u8,L_upright.u8,L_upleft.u8,census_left.u64,census_right.u64,disp_left.i16,disp_right.i16,disp_final.i16
+NEG ok   rc=1 : python3 /home/pp26s052/sgm/compare.py /home/pp26s052/sgm/data/tiny /home/pp26s052/sgm/data/tiny
+## summary section 6: PASS 15  FAIL 1  UNSUPPORTED 0
+srun: error: gpu4: task 0: Exited with exit code 1

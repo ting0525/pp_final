@@ -1,0 +1,45 @@
+srun: job 425862 queued and waiting for resources
+srun: job 425862 has been allocated resources
+# jobT cpu1 seed 0 2026-12-17T08:26:18Z src 1df29d7c6b4e binary be7db382506c lib 148ae16cad18 host gpu4 job 425862
+NVIDIA GeForce RTX 5090, 595.112.07, 2932 MHz, 3105 MHz, 42, 107.35 W
+# other jobs on the node: yez:gres/gpu:amd:1:16 pp26group29:gres/gpu:amd:1:32 chwang:gres/gpu:nvidia:1:64 pp26s016:gres/gpu:nvidia:1:2 pp26s016:gres/gpu:nvidia:1:2 
+### cones cpu threads 1
+cpu threads 1  census 8.7  cost 32.9  agg 234.8  wta+lr 10.7  total 288.3 ms  (cold, first run)
+cpu threads 1  census 8.7  cost 28.6  agg 328.6  wta+lr 10.6  total 376.5 ms (min 320.5 max 404.1, n=3, warm)
+  samples total ms: 376.5 404.1 320.5
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones cpu threads 2
+cpu threads 2  census 6.8  cost 28.0  agg 136.5  wta+lr 9.1  total 181.6 ms  (cold, first run)
+cpu threads 2  census 6.8  cost 23.0  agg 122.7  wta+lr 8.5  total 161.3 ms (min 160.3 max 166.7, n=3, warm)
+  samples total ms: 161.3 160.3 166.7
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_372x251_d128 cpu threads 1
+cpu threads 1  census 4.8  cost 33.7  agg 174.3  wta+lr 21.2  total 234.5 ms  (cold, first run)
+cpu threads 1  census 4.7  cost 29.0  agg 171.0  wta+lr 23.3  total 227.5 ms (min 227.2 max 236.8, n=3, warm)
+  samples total ms: 227.5 227.2 236.8
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_372x251_d128 cpu threads 2
+cpu threads 2  census 3.8  cost 28.8  agg 141.8  wta+lr 13.7  total 188.9 ms  (cold, first run)
+cpu threads 2  census 3.7  cost 23.4  agg 130.1  wta+lr 12.8  total 169.8 ms (min 169.4 max 172.1, n=3, warm)
+  samples total ms: 172.1 169.4 169.8
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_740x499_d128 cpu threads 1
+cpu threads 1  census 19.2  cost 140.8  agg 1017.6  wta+lr 127.0  total 1307.3 ms  (cold, first run)
+cpu threads 1  census 19.1  cost 124.4  agg 711.0  wta+lr 109.1  total 964.1 ms (min 913.1 max 1010.8, n=3, warm)
+  samples total ms: 964.1 1010.8 913.1
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_740x499_d128 cpu threads 2
+cpu threads 2  census 15.0  cost 116.2  agg 570.5  wta+lr 66.1  total 770.5 ms  (cold, first run)
+cpu threads 2  census 15.0  cost 100.9  agg 588.5  wta+lr 63.5  total 768.1 ms (min 725.1 max 788.6, n=3, warm)
+  samples total ms: 788.6 725.1 768.1
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+195 MHz, 39
+# end 2026-12-17T08:26:29Z

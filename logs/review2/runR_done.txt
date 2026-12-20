@@ -1,0 +1,9 @@
+jobC 8 rc=1 srun: error: gpu4: task 0: Exited with exit code 1
+jobT cpu1 rc=0 6 ok, 0 bad
+jobT cpu2 rc=0 2 ok, 0 bad
+jobT cpu3 rc=0 2 ok, 0 bad
+jobN ncuL1 rc=0
+jobN ncuL2 rc=0
+ALLDONE
+jobC 8b rc=0 ## summary section 8: PASS 39  FAIL 0  UNSUPPORTED 0
+ALLDONE2

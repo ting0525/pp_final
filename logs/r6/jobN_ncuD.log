@@ -1,0 +1,8 @@
+srun: job 425433 queued and waiting for resources
+srun: job 425433 has been allocated resources
+# jobN ncuD 2026-12-17T02:41:12Z src bd5553355195 binary 8db1a262afaa job 425433
+NCU W5 agg_ motofull launches 1  time 17366880.000 ms  warp-inst 7.641e+09  dram R 1.149e+09 W 1.221e+10 byte  dram% 43.6  L2 bytes 4.472e+10  L2 hit 70.5%  L1 hit 90.2%  active warps 61.9%  eligible/cycle 0.54  issue active 29.4%  regs 64  local ld/st 26955776/103016448  SM% 26.9  top stalls long_scoreboard_pipe_l1tex 10.61, long_scoreboard 10.61, lg_throttle 6.46, mio_throttle_pipe_mio 4.39
+NCU W8 agg_ motofull launches 1  time 17655744.000 ms  warp-inst 8.541e+09  dram R 1.223e+09 W 1.221e+10 byte  dram% 43.1  L2 bytes 5.577e+10  L2 hit 76.8%  L1 hit 87.2%  active warps 76.9%  eligible/cycle 0.62  issue active 32.3%  regs 48  local ld/st 26955776/103016448  SM% 29.6  top stalls long_scoreboard_pipe_l1tex 12.27, long_scoreboard 12.27, lg_throttle 5.76, mio_throttle_pipe_mio 5.54
+NCU W8b agg_ motofull launches 1  time 22709184.000 ms  warp-inst 9.584e+09  dram R 1.355e+09 W 1.252e+10 byte  dram% 34.6  L2 bytes 1.451e+11  L2 hit 91.7%  L1 hit 69.5%  active warps 89.8%  eligible/cycle 0.45  issue active 28.2%  regs 40  local ld/st 48566260736/6199967232  SM% 26.0  top stalls long_scoreboard_pipe_l1tex 27.17, long_scoreboard 27.17, mio_throttle_pipe_mio 3.43, mio_throttle 3.43
+NCU W8 agg_ moto128 launches 1  time 1666944.000 ms  warp-inst 1.117e+09  dram R 1.156e+08 W 1.53e+09 byte  dram% 56.0  L2 bytes 2.913e+09  L2 hit 42.3%  L1 hit 94.0%  active warps 73.2%  eligible/cycle 0.98  issue active 48.0%  regs 48  local ld/st 13500416/51591168  SM% 43.2  top stalls long_scoreboard_pipe_l1tex 12.45, long_scoreboard 12.45, wait 1.07, not_selected 1.06
+# end 2026-12-17T02:41:24Z

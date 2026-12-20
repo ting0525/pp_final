@@ -1,0 +1,20 @@
+# jobC 2026-12-17T02:21:19Z src 8ae8a4216030 binary 898cf63d42c4 host gpu4 job 425398 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 1. selftest (path coverage, crafted WTA)
+  path cover 1x1: 8/8 directions visit every cell exactly once
+  path cover 1x9: 8/8 directions visit every cell exactly once
+  path cover 9x1: 8/8 directions visit every cell exactly once
+  path cover 3x2: 8/8 directions visit every cell exactly once
+  path cover 7x11: 8/8 directions visit every cell exactly once
+  path cover 8x9: 8/8 directions visit every cell exactly once
+  path cover 9x7: 8/8 directions visit every cell exactly once
+  path cover 9x8: 8/8 directions visit every cell exactly once
+  path cover 17x13: 8/8 directions visit every cell exactly once
+  path cover 257x9: 8/8 directions visit every cell exactly once
+  path cover 40x7: 8/8 directions visit every cell exactly once
+  path cover 40x24: 8/8 directions visit every cell exactly once
+  path cover 1482x1000: 8/8 directions visit every cell exactly once
+  path cover 2964x2000: 8/8 directions visit every cell exactly once
+  wta: 240/240 crafted cases match cpu_wta (cells with |r-l|=1: 870, =2: 601, invalidated: 9767)
+  selftest: PASS
+RESULT selftest rc=0
+## summary section 1: PASS 1  FAIL 0  UNSUPPORTED 0

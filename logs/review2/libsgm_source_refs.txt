@@ -1,0 +1,74 @@
+e4c669bb9e039b60f04178b080ac7d6077a4d4bd Mon Jul 8 18:45:58 2024 +0900
+src/check_consistency.cu:44:	if (mask == 0 || org == sgm::INVALID_DISP || (k >= 0 && k < width && LR_max_diff >= 0 && abs(dispR[y * dst_pitch + k] - d) > LR_max_diff)) {
+src/check_consistency.cu:46:		dispL[y * dst_pitch + x] = static_cast<DST_T>(sgm::INVALID_DISP);
+src/correct_disparity_range.cu:37:	if (d == sgm::INVALID_DISP) {
+src/correct_disparity_range.cu:54:	if (!subpixel && min_disp == 0) {
+src/cost_aggregation.cu:134:	if (width == 0 || height == 0) {
+src/cost_aggregation.cu:274:	if (width == 0 || height == 0) {
+src/cost_aggregation.cu:329:					if (lane_id == 0) {
+src/cost_aggregation.cu:432:	if (width == 0 || height == 0) {
+src/cost_aggregation.cu:610:		cudaStreamCreate(&streams[i]);
+src/median_filter.cu:258:void median_filter(const DeviceImage& src, DeviceImage& dst)
+src/median_filter.cu:270:		if (pitch % 4 == 0) {
+src/median_filter.cu:281:		if (pitch % 2 == 0) {
+src/winner_takes_all.cu:84:	float uniqueness)
+src/winner_takes_all.cu:117:			if(x1 % ACCUMULATION_INTERVAL == 0){
+src/winner_takes_all.cu:195:					const bool uniq1 = unpack_cost(x) * uniqueness >= bestCost;
+src/winner_takes_all.cu:200:				if(lane_id == 0){
+src/winner_takes_all.cu:201:					left_dest[x] = uniq ? compute_disparity(bestDisp, bestCost, smem_cost_sum[warp_id][smem_x]) : INVALID_DISP;
+src/winner_takes_all.cu:222:	float uniqueness, bool subpixel, PathType path_type)
+src/winner_takes_all.cu:237:			dispL, dispR, cost, width, height, pitch, uniqueness);
+src/winner_takes_all.cu:241:			dispL, dispR, cost, width, height, pitch, uniqueness);
+src/winner_takes_all.cu:245:			dispL, dispR, cost, width, height, pitch, uniqueness);
+src/winner_takes_all.cu:249:			dispL, dispR, cost, width, height, pitch, uniqueness);
+src/winner_takes_all.cu:256:	int disp_size, float uniqueness, bool subpixel, PathType path_type)
+src/winner_takes_all.cu:259:		winner_takes_all_<64>(src, dstL, dstR, uniqueness, subpixel, path_type);
+src/winner_takes_all.cu:262:		winner_takes_all_<128>(src, dstL, dstR, uniqueness, subpixel, path_type);
+src/winner_takes_all.cu:265:		winner_takes_all_<256>(src, dstL, dstR, uniqueness, subpixel, path_type);
+src/device_allocator.cpp:66:	if (ref_count_ && --(*ref_count_) == 0)
+src/libsgm.cpp:125:			param_.uniqueness, param_.subpixel, param_.path_type);
+src/libsgm.cpp:128:		details::median_filter(d_tmpL_, d_dispL_);
+src/libsgm.cpp:129:		details::median_filter(d_tmpR_, d_dispR_);
+	const int height = srcL.rows;
+	const int num_paths = path_type == PathType::SCAN_4PATH ? 4 : 8;
+
+	dst.create(num_paths, height * width * MAX_DISPARITY, SGM_8U);
+
+	const CENSUS_TYPE* left = srcL.ptr<CENSUS_TYPE>();
+	const CENSUS_TYPE* right = srcR.ptr<CENSUS_TYPE>();
+
+	cudaStream_t streams[8];
+	for (int i = 0; i < num_paths; i++)
+		cudaStreamCreate(&streams[i]);
+
+	cost_aggregation::vertical::aggregate_up2down<CENSUS_TYPE, MAX_DISPARITY>(
+		dst.ptr<COST_TYPE>(0), left, right, width, height, P1, P2, min_disp, streams[0]);
+	cost_aggregation::vertical::aggregate_down2up<CENSUS_TYPE, MAX_DISPARITY>(
+		dst.ptr<COST_TYPE>(1), left, right, width, height, P1, P2, min_disp, streams[1]);
+	cost_aggregation::horizontal::aggregate_left2right<CENSUS_TYPE, MAX_DISPARITY>(
+		dst.ptr<COST_TYPE>(2), left, right, width, height, P1, P2, min_disp, streams[2]);
+	cost_aggregation::horizontal::aggregate_right2left<CENSUS_TYPE, MAX_DISPARITY>(
+		dst.ptr<COST_TYPE>(3), left, right, width, height, P1, P2, min_disp, streams[3]);
+
+
+	SRC_T mask = srcL[y * src_pitch + x];
+	DST_T org = dispL[y * dst_pitch + x];
+	int d = org;
+	if (subpixel) {
+		d >>= sgm::StereoSGM::SUBPIXEL_SHIFT;
+	}
+	const int k = x - d;
+	if (mask == 0 || org == sgm::INVALID_DISP || (k >= 0 && k < width && LR_max_diff >= 0 && abs(dispR[y * dst_pitch + k] - d) > LR_max_diff)) {
+		// masked or left-right inconsistent pixel -> invalid
+		dispL[y * dst_pitch + x] = static_cast<DST_T>(sgm::INVALID_DISP);
+	}
+}
+				const uint32_t bestCost = unpack_cost(best);
+				const int bestDisp = unpack_index(best);
+				bool uniq = true;
+				for(unsigned int i = 0; i < REDUCTION_PER_THREAD; ++i){
+					const uint32_t x = local_packed_cost[i];
+					const bool uniq1 = unpack_cost(x) * uniqueness >= bestCost;
+					const bool uniq2 = abs(unpack_index(x) - bestDisp) <= 1;
+					uniq &= uniq1 || uniq2;
+				}

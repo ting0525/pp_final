@@ -1,0 +1,10 @@
+srun: job 426135 queued and waiting for resources
+srun: job 426135 has been allocated resources
+# jobC 2026-12-17T10:42:06Z src sgm_hip.cpp 3e7588575ee3 binary 81b794e08cdb host gpu4 job 426135 gpu No devices were found
+## 4c. motofull: three disparities
+RESULT motofull W5 disp-only : PASS
+RESULT motofull W6 disp-only : PASS
+RESULT motofull W5t disp-only : PASS
+RESULT motofull W6t disp-only : PASS
+RESULT motofull W7 disp-only : PASS
+## summary section 4c: PASS 5  FAIL 0  UNSUPPORTED 0

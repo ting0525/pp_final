@@ -1,0 +1,31 @@
+# jobC 2026-12-17T02:15:42Z src 4e215ace7b39 binary 6f63d3d650e0 host gpu4 job 425393 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 7a. compute-sanitizer memcheck
+SANITIZER memcheck W0 tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W0 edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W0 edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W0 edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W1 tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W1 edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W1 edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W1 edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W2 tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W2 edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W2 edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W2 edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W3 tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W3 edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W3 edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W3 edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W3s tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W3s edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W3s edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W3s edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W4 tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W4 edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W4 edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W4 edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W0t tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W0t edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W0t edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W0t edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+## summary section 7a: PASS 28  FAIL 0  UNSUPPORTED 0

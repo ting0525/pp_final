@@ -1,0 +1,18 @@
+srun: job 425388 queued and waiting for resources
+srun: job 425388 has been allocated resources
+# jobC 2026-12-17T02:13:48Z src 4e215ace7b39 binary 6f63d3d650e0 host gpu4 job 425388 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 4a. moto128: L planes by sha256 (32 lanes x 4)
+RESULT moto128 W0  : PASS  結果：15 個正確，0 個錯誤
+RESULT moto128 W1  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto128 W2  : PASS  結果：13 個正確，0 個錯誤
+RESULT moto128 W3  : PASS  結果：13 個正確，0 個錯誤
+RESULT moto128 W3s  : PASS  結果：13 個正確，0 個錯誤
+RESULT moto128 W4  : PASS  結果：13 個正確，0 個錯誤
+RESULT moto128 W0t  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto128 W4t  : PASS  結果：14 個正確，0 個錯誤
+RESULT moto128 W5  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT moto128 W6  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT moto128 W5t  : PASS aggregation: 32 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT moto128 W6t  : PASS aggregation: 32 lanes x 4 disparities per path 結果：14 個正確，0 個錯誤
+RESULT moto128 W7  : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+## summary section 4a: PASS 13  FAIL 0  UNSUPPORTED 0

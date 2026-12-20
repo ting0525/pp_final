@@ -1,0 +1,308 @@
+srun: job 425430 queued and waiting for resources
+srun: job 425430 has been allocated resources
+# jobT w8 seed 11 2026-12-17T02:40:03Z src bd5553355195 binary 8db1a262afaa lib 148ae16cad18 host gpu4 job 425430
+NVIDIA GeForce RTX 5090, 595.112.07, 2415 MHz, 3105 MHz, 42, 74.38 W
+## w8 order: sw_1482x1000_d192:W6 sw_2964x2000_d128:W8b moto128:lib motofull:W5 motofull:lib sw_1482x1000_d256:W8 cones:W8b sw_2964x2000_d128:W6 sw_1482x1000_d192:W8 moto144:W6 motofull:W6 sw_1482x1000_d256:W6 sw_2964x2000_d128:W5 moto144:W8 sw_1482x1000_d256:W8b cones:W8 moto144:W8b sw_2964x2000_d128:W8 moto128:W6 motofull:W8 moto144:W5 sw_1482x1000_d192:W8b moto128:W5 sw_2964x2000_d128:lib cones:lib sw_1482x1000_d256:lib cones:W6 moto128:W8 sw_1482x1000_d256:W5 motofull:W8b sw_1482x1000_d192:W5 moto128:W8b cones:W5 
+### sw_1482x1000_d192 W6
+  aggregation: 32 lanes x 8 disparities per path
+gpu W6  census 0.042  cost/memset 0.002  agg 3.519  wta+lr 1.461  total 5.022 ms (min 5.004 max 5.040, n=20)  agg 646.9 Gcell-upd/s  device 2.312 GB
+  samples total ms: 5.027 5.011 5.010 5.026 5.040 5.032 5.012 5.023 5.033 5.030 5.027 5.014 5.015 5.040 5.021 5.021 5.016 5.004 5.022 5.020
+  memory: requested 2.3119 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 2.3257 GB
+  e2e W6  pinned host images -> final disparity on host: 5.267 ms (min 5.247 max 5.287, n=20)
+  samples e2e ms: 5.272 5.264 5.265 5.287 5.267 5.252 5.267 5.278 5.268 5.266 5.285 5.265 5.261 5.278 5.247 5.267 5.278 5.267 5.253 5.260
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_2964x2000_d128 W8b
+  aggregation: 32 lanes x 4 disparities per path
+gpu W8b  census 0.153  cost/memset 0.002  agg 6.564  wta+lr 3.869  total 10.584 ms (min 10.476 max 10.708, n=20)  agg 924.8 Gcell-upd/s  device 6.213 GB
+  samples total ms: 10.511 10.494 10.506 10.518 10.583 10.665 10.614 10.589 10.597 10.578 10.596 10.476 10.628 10.590 10.573 10.572 10.584 10.592 10.553 10.708
+  memory: requested 6.2125 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 6.2243 GB
+  e2e W8b  pinned host images -> final disparity on host: 11.471 ms (min 11.370 max 11.660, n=20)
+  samples e2e ms: 11.460 11.370 11.393 11.453 11.510 11.394 11.471 11.503 11.423 11.509 11.660 11.407 11.459 11.456 11.398 11.480 11.509 11.509 11.539 11.497
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 lib
+libSGM plain census  total 2.749 ms (min 2.690 max 2.854, n=20)  e2e 2.904 ms (min 2.888 max 2.933)
+  memory from baseline (GB): external in/out 0.0084, +construction 0.0461, after first execute 1.5687, lowest free seen 1.5687; libSGM own = 1.5603
+  quality: kept 90.2%, bad among kept 7.92% (|d - truth| > 2, after its median filter)
+  samples total ms: 2.749 2.854 2.750 2.753 2.744 2.726 2.757 2.759 2.707 2.738 2.746 2.690 2.742 2.751 2.710 2.746 2.756 2.763 2.756 2.743
+  samples e2e ms: 2.933 2.913 2.907 2.903 2.897 2.904 2.922 2.895 2.906 2.892 2.905 2.906 2.896 2.888 2.903 2.898 2.906 2.909 2.902 2.897
+rc=0
+### motofull W5
+  aggregation: 32 lanes x 8 disparities per path
+gpu W5  census 0.153  cost/memset 0.002  agg 17.327  wta+lr 7.597  total 25.078 ms (min 24.822 max 25.211, n=20)  agg 700.7 Gcell-upd/s  device 12.283 GB
+  samples total ms: 25.176 24.969 25.193 25.087 25.161 25.073 25.078 25.105 24.822 25.059 25.003 25.029 25.176 25.086 25.070 25.036 25.097 24.939 25.065 25.211
+  memory: requested 12.2828 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 12.2956 GB
+  e2e W5  pinned host images -> final disparity on host: 25.952 ms (min 25.690 max 26.080, n=20)
+  samples e2e ms: 26.003 25.815 25.916 25.921 25.690 25.731 26.051 25.866 26.025 25.993 25.853 26.000 25.952 26.060 25.973 25.897 25.878 26.080 25.876 25.999
+  quality: bad-2px 19.82% (left WTA, |d - truth| > 2, 5761176 px with truth > 0); after L-R check kept 83.1%, bad among kept 9.15%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### motofull lib
+libSGM plain census  total 19.507 ms (min 19.280 max 19.983, n=20)  e2e 20.510 ms (min 20.176 max 20.804)
+  memory from baseline (GB): external in/out 0.0252, +construction 0.1594, after first execute 12.3061, lowest free seen 12.3061; libSGM own = 12.2809
+  quality: kept 86.9%, bad among kept 8.62% (|d - truth| > 2, after its median filter)
+  samples total ms: 19.600 19.586 19.318 19.709 19.310 19.562 19.983 19.464 19.470 19.582 19.663 19.468 19.720 19.507 19.502 19.642 19.458 19.365 19.280 19.380
+  samples e2e ms: 20.575 20.394 20.507 20.616 20.510 20.405 20.293 20.583 20.374 20.672 20.776 20.454 20.604 20.264 20.261 20.544 20.364 20.647 20.804 20.176
+rc=0
+### sw_1482x1000_d256 W8
+  aggregation: 32 lanes x 8 disparities per path
+gpu W8  census 0.042  cost/memset 0.002  agg 4.728  wta+lr 1.932  total 6.708 ms (min 6.550 max 6.866, n=20)  agg 641.9 Gcell-upd/s  device 3.071 GB
+  samples total ms: 6.726 6.708 6.625 6.667 6.724 6.647 6.807 6.722 6.634 6.715 6.798 6.800 6.647 6.662 6.683 6.650 6.550 6.605 6.817 6.866
+  memory: requested 3.0707 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 3.0849 GB
+  e2e W8  pinned host images -> final disparity on host: 6.938 ms (min 6.840 max 7.047, n=20)
+  samples e2e ms: 6.868 6.901 6.840 7.020 6.986 6.938 6.910 6.987 6.883 7.047 6.999 7.036 6.968 6.884 6.871 6.994 6.853 7.047 6.882 6.933
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W8b
+  aggregation: 16 lanes x 4 disparities per path
+gpu W8b  census 0.010  cost/memset 0.002  agg 0.203  wta+lr 0.023  total 0.238 ms (min 0.236 max 0.241, n=20)  agg 424.9 Gcell-upd/s  device 0.090 GB
+  samples total ms: 0.241 0.239 0.240 0.236 0.237 0.238 0.237 0.237 0.236 0.236 0.237 0.237 0.238 0.238 0.239 0.241 0.239 0.238 0.238 0.237
+  memory: requested 0.0905 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 0.0986 GB
+  e2e W8b  pinned host images -> final disparity on host: 0.272 ms (min 0.271 max 0.273, n=20)
+  samples e2e ms: 0.273 0.272 0.273 0.271 0.273 0.272 0.271 0.272 0.273 0.273 0.272 0.273 0.272 0.273 0.271 0.271 0.272 0.272 0.272 0.271
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_2964x2000_d128 W6
+  aggregation: 32 lanes x 4 disparities per path
+gpu W6  census 0.154  cost/memset 0.002  agg 6.554  wta+lr 3.871  total 10.588 ms (min 10.565 max 10.650, n=20)  agg 926.2 Gcell-upd/s  device 6.213 GB
+  samples total ms: 10.650 10.611 10.565 10.618 10.589 10.603 10.573 10.570 10.613 10.574 10.628 10.588 10.580 10.590 10.569 10.582 10.579 10.578 10.611 10.567
+  memory: requested 6.2125 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 6.2243 GB
+  e2e W6  pinned host images -> final disparity on host: 11.446 ms (min 11.418 max 11.488, n=20)
+  samples e2e ms: 11.466 11.432 11.466 11.431 11.420 11.429 11.425 11.457 11.427 11.460 11.434 11.446 11.447 11.423 11.469 11.450 11.488 11.430 11.418 11.453
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_1482x1000_d192 W8
+  aggregation: 32 lanes x 8 disparities per path
+gpu W8  census 0.042  cost/memset 0.002  agg 3.709  wta+lr 1.463  total 5.212 ms (min 5.114 max 5.349, n=20)  agg 613.7 Gcell-upd/s  device 2.312 GB
+  samples total ms: 5.206 5.175 5.186 5.194 5.349 5.245 5.243 5.145 5.219 5.168 5.253 5.211 5.218 5.191 5.182 5.220 5.327 5.220 5.114 5.212
+  memory: requested 2.3119 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 2.3257 GB
+  e2e W8  pinned host images -> final disparity on host: 5.450 ms (min 5.344 max 5.628, n=20)
+  samples e2e ms: 5.597 5.488 5.478 5.410 5.433 5.377 5.530 5.628 5.356 5.597 5.551 5.344 5.357 5.430 5.468 5.450 5.438 5.455 5.439 5.364
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto144 W6
+  aggregation: 32 lanes x 8 disparities per path
+gpu W6  census 0.041  cost/memset 0.002  agg 2.946  wta+lr 1.128  total 4.117 ms (min 4.104 max 4.140, n=20)  agg 579.6 Gcell-upd/s  device 1.743 GB
+  samples total ms: 4.131 4.111 4.122 4.104 4.111 4.111 4.131 4.140 4.109 4.131 4.115 4.113 4.108 4.122 4.119 4.112 4.120 4.126 4.117 4.109
+  memory: requested 1.7428 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 1.7574 GB
+  e2e W6  pinned host images -> final disparity on host: 4.367 ms (min 4.347 max 4.379, n=20)
+  samples e2e ms: 4.370 4.368 4.367 4.354 4.356 4.347 4.366 4.368 4.363 4.371 4.366 4.379 4.350 4.370 4.369 4.369 4.370 4.356 4.356 4.356
+  quality: bad-2px 15.34% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### motofull W6
+  aggregation: 32 lanes x 8 disparities per path
+gpu W6  census 0.152  cost/memset 0.002  agg 16.448  wta+lr 7.596  total 24.207 ms (min 24.173 max 24.365, n=20)  agg 738.1 Gcell-upd/s  device 12.283 GB
+  samples total ms: 24.223 24.223 24.175 24.187 24.282 24.194 24.209 24.241 24.185 24.200 24.365 24.173 24.190 24.188 24.301 24.207 24.256 24.188 24.180 24.270
+  memory: requested 12.2828 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 12.2956 GB
+  e2e W6  pinned host images -> final disparity on host: 25.080 ms (min 25.046 max 25.204, n=20)
+  samples e2e ms: 25.050 25.090 25.046 25.202 25.116 25.052 25.056 25.154 25.053 25.082 25.053 25.079 25.160 25.067 25.065 25.172 25.060 25.204 25.080 25.080
+  quality: bad-2px 19.82% (left WTA, |d - truth| > 2, 5761176 px with truth > 0); after L-R check kept 83.1%, bad among kept 9.15%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_1482x1000_d256 W6
+  aggregation: 32 lanes x 8 disparities per path
+gpu W6  census 0.042  cost/memset 0.002  agg 4.334  wta+lr 1.928  total 6.307 ms (min 6.281 max 6.338, n=20)  agg 700.3 Gcell-upd/s  device 3.071 GB
+  samples total ms: 6.313 6.338 6.327 6.298 6.309 6.296 6.290 6.297 6.293 6.309 6.334 6.307 6.281 6.293 6.306 6.319 6.305 6.309 6.303 6.309
+  memory: requested 3.0707 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 3.0849 GB
+  e2e W6  pinned host images -> final disparity on host: 6.546 ms (min 6.523 max 6.571, n=20)
+  samples e2e ms: 6.548 6.540 6.558 6.557 6.546 6.536 6.533 6.548 6.534 6.533 6.571 6.535 6.557 6.523 6.535 6.536 6.542 6.546 6.550 6.559
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_2964x2000_d128 W5
+  aggregation: 32 lanes x 4 disparities per path
+gpu W5  census 0.154  cost/memset 0.002  agg 6.536  wta+lr 3.867  total 10.562 ms (min 10.512 max 10.658, n=20)  agg 928.8 Gcell-upd/s  device 6.213 GB
+  samples total ms: 10.658 10.568 10.536 10.535 10.573 10.562 10.542 10.546 10.512 10.624 10.512 10.520 10.596 10.543 10.607 10.544 10.604 10.543 10.603 10.601
+  memory: requested 6.2125 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 6.2243 GB
+  e2e W5  pinned host images -> final disparity on host: 11.440 ms (min 11.357 max 11.589, n=20)
+  samples e2e ms: 11.370 11.443 11.444 11.546 11.473 11.412 11.357 11.400 11.358 11.365 11.452 11.511 11.499 11.440 11.382 11.589 11.509 11.391 11.398 11.391
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto144 W8
+  aggregation: 32 lanes x 8 disparities per path
+gpu W8  census 0.041  cost/memset 0.002  agg 3.005  wta+lr 1.129  total 4.182 ms (min 4.056 max 4.281, n=20)  agg 568.2 Gcell-upd/s  device 1.743 GB
+  samples total ms: 4.123 4.056 4.247 4.214 4.116 4.076 4.178 4.238 4.218 4.281 4.233 4.130 4.222 4.128 4.111 4.246 4.234 4.182 4.082 4.138
+  memory: requested 1.7428 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 1.7574 GB
+  e2e W8  pinned host images -> final disparity on host: 4.456 ms (min 4.318 max 4.542, n=20)
+  samples e2e ms: 4.444 4.466 4.478 4.493 4.494 4.453 4.456 4.428 4.318 4.360 4.530 4.494 4.542 4.514 4.444 4.468 4.329 4.324 4.417 4.352
+  quality: bad-2px 15.34% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_1482x1000_d256 W8b
+  aggregation: 32 lanes x 8 disparities per path
+gpu W8b  census 0.042  cost/memset 0.002  agg 5.515  wta+lr 1.932  total 7.492 ms (min 7.382 max 7.776, n=20)  agg 550.4 Gcell-upd/s  device 3.071 GB
+  samples total ms: 7.639 7.393 7.464 7.776 7.492 7.387 7.612 7.467 7.382 7.600 7.388 7.402 7.700 7.462 7.644 7.502 7.433 7.556 7.521 7.422
+  memory: requested 3.0707 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 3.0849 GB
+  e2e W8b  pinned host images -> final disparity on host: 7.692 ms (min 7.515 max 7.967, n=20)
+  samples e2e ms: 7.692 7.704 7.801 7.578 7.697 7.639 7.650 7.642 7.673 7.690 7.685 7.885 7.715 7.967 7.774 7.742 7.764 7.515 7.673 7.677
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W8
+  aggregation: 16 lanes x 4 disparities per path
+gpu W8  census 0.010  cost/memset 0.002  agg 0.182  wta+lr 0.023  total 0.217 ms (min 0.214 max 0.221, n=20)  agg 474.3 Gcell-upd/s  device 0.090 GB
+  samples total ms: 0.217 0.217 0.216 0.217 0.215 0.215 0.214 0.214 0.215 0.214 0.214 0.214 0.217 0.217 0.217 0.217 0.217 0.221 0.218 0.217
+  memory: requested 0.0905 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 0.0986 GB
+  e2e W8  pinned host images -> final disparity on host: 0.250 ms (min 0.247 max 0.259, n=20)
+  samples e2e ms: 0.252 0.249 0.250 0.250 0.259 0.251 0.249 0.249 0.248 0.248 0.249 0.249 0.251 0.250 0.247 0.247 0.250 0.251 0.251 0.252
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto144 W8b
+  aggregation: 32 lanes x 8 disparities per path
+gpu W8b  census 0.041  cost/memset 0.002  agg 3.717  wta+lr 1.136  total 4.898 ms (min 4.739 max 5.141, n=20)  agg 459.4 Gcell-upd/s  device 1.743 GB
+  samples total ms: 4.894 4.887 4.739 4.818 4.926 4.898 4.898 4.899 4.956 4.919 5.141 4.961 4.905 4.843 4.831 4.857 4.887 4.902 4.875 4.919
+  memory: requested 1.7428 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 1.7574 GB
+  e2e W8b  pinned host images -> final disparity on host: 5.109 ms (min 5.011 max 5.212, n=20)
+  samples e2e ms: 5.145 5.104 5.092 5.130 5.118 5.081 5.212 5.142 5.118 5.011 5.099 5.109 5.092 5.092 5.044 5.157 5.159 5.045 5.179 5.107
+  quality: bad-2px 15.34% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_2964x2000_d128 W8
+  aggregation: 32 lanes x 4 disparities per path
+gpu W8  census 0.155  cost/memset 0.002  agg 6.527  wta+lr 3.867  total 10.552 ms (min 10.501 max 10.649, n=20)  agg 930.0 Gcell-upd/s  device 6.213 GB
+  samples total ms: 10.591 10.551 10.568 10.581 10.607 10.602 10.530 10.542 10.514 10.649 10.595 10.529 10.501 10.542 10.567 10.552 10.512 10.563 10.528 10.531
+  memory: requested 6.2125 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 6.2243 GB
+  e2e W8  pinned host images -> final disparity on host: 11.423 ms (min 11.362 max 11.567, n=20)
+  samples e2e ms: 11.415 11.400 11.470 11.373 11.388 11.449 11.395 11.381 11.372 11.447 11.410 11.362 11.476 11.531 11.418 11.423 11.424 11.567 11.447 11.467
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W6
+  aggregation: 32 lanes x 4 disparities per path
+gpu W6  census 0.041  cost/memset 0.002  agg 1.633  wta+lr 0.973  total 2.650 ms (min 2.628 max 2.694, n=20)  agg 929.4 Gcell-upd/s  device 1.553 GB
+  samples total ms: 2.666 2.644 2.634 2.632 2.638 2.670 2.694 2.665 2.659 2.628 2.650 2.646 2.655 2.641 2.638 2.650 2.643 2.663 2.653 2.656
+  memory: requested 1.5531 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 1.5666 GB
+  e2e W6  pinned host images -> final disparity on host: 2.897 ms (min 2.876 max 2.928, n=20)
+  samples e2e ms: 2.897 2.904 2.882 2.883 2.876 2.928 2.882 2.893 2.904 2.909 2.892 2.908 2.897 2.905 2.891 2.888 2.891 2.904 2.904 2.905
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### motofull W8
+  aggregation: 32 lanes x 8 disparities per path
+gpu W8  census 0.153  cost/memset 0.002  agg 18.007  wta+lr 7.602  total 25.754 ms (min 25.345 max 26.178, n=20)  agg 674.2 Gcell-upd/s  device 12.283 GB
+  samples total ms: 25.982 26.073 25.563 26.178 25.793 26.001 25.345 25.731 25.764 25.754 25.715 26.052 25.512 25.749 25.631 26.007 25.583 25.998 25.679 25.634
+  memory: requested 12.2828 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 12.2956 GB
+  e2e W8  pinned host images -> final disparity on host: 26.611 ms (min 26.315 max 26.982, n=20)
+  samples e2e ms: 26.618 26.692 26.804 26.531 26.492 26.547 26.565 26.727 26.399 26.494 26.643 26.863 26.982 26.775 26.961 26.605 26.347 26.611 26.315 26.414
+  quality: bad-2px 19.82% (left WTA, |d - truth| > 2, 5761176 px with truth > 0); after L-R check kept 83.1%, bad among kept 9.15%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto144 W5
+  aggregation: 32 lanes x 8 disparities per path
+gpu W5  census 0.042  cost/memset 0.002  agg 2.752  wta+lr 1.128  total 3.929 ms (min 3.869 max 4.043, n=20)  agg 620.4 Gcell-upd/s  device 1.743 GB
+  samples total ms: 3.985 3.934 4.005 3.893 3.955 3.891 3.907 3.921 3.929 3.919 3.949 3.869 3.953 3.962 3.913 3.981 3.899 3.879 4.043 3.891
+  memory: requested 1.7428 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 1.7574 GB
+  e2e W5  pinned host images -> final disparity on host: 4.160 ms (min 4.109 max 4.262, n=20)
+  samples e2e ms: 4.159 4.209 4.160 4.231 4.260 4.209 4.262 4.235 4.112 4.149 4.159 4.109 4.165 4.136 4.232 4.138 4.140 4.173 4.127 4.134
+  quality: bad-2px 15.34% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_1482x1000_d192 W8b
+  aggregation: 32 lanes x 8 disparities per path
+gpu W8b  census 0.042  cost/memset 0.002  agg 4.568  wta+lr 1.466  total 6.082 ms (min 5.918 max 6.220, n=20)  agg 498.4 Gcell-upd/s  device 2.312 GB
+  samples total ms: 6.089 6.027 6.220 5.918 6.113 6.107 6.025 6.137 6.090 6.100 6.155 6.070 5.983 6.035 5.939 6.048 6.082 5.920 6.175 6.048
+  memory: requested 2.3119 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 2.3257 GB
+  e2e W8b  pinned host images -> final disparity on host: 6.324 ms (min 6.140 max 6.465, n=20)
+  samples e2e ms: 6.316 6.224 6.324 6.361 6.354 6.358 6.308 6.324 6.263 6.247 6.167 6.140 6.283 6.353 6.225 6.326 6.465 6.254 6.426 6.337
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W5
+  aggregation: 32 lanes x 4 disparities per path
+gpu W5  census 0.041  cost/memset 0.002  agg 1.604  wta+lr 0.975  total 2.619 ms (min 2.581 max 2.675, n=20)  agg 946.0 Gcell-upd/s  device 1.553 GB
+  samples total ms: 2.615 2.581 2.613 2.657 2.637 2.632 2.619 2.605 2.598 2.611 2.621 2.614 2.631 2.608 2.597 2.653 2.605 2.641 2.675 2.627
+  memory: requested 1.5531 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 1.5666 GB
+  e2e W5  pinned host images -> final disparity on host: 2.880 ms (min 2.847 max 2.908, n=20)
+  samples e2e ms: 2.881 2.868 2.880 2.867 2.908 2.858 2.857 2.883 2.882 2.894 2.856 2.882 2.869 2.870 2.847 2.905 2.883 2.857 2.897 2.847
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_2964x2000_d128 lib
+libSGM plain census  total 11.054 ms (min 10.849 max 11.089, n=20)  e2e 11.942 ms (min 11.745 max 12.217)
+  memory from baseline (GB): external in/out 0.0252, +construction 0.1594, after first execute 6.2348, lowest free seen 6.2348; libSGM own = 6.2097
+  samples total ms: 11.062 11.057 11.007 11.081 11.089 11.054 10.964 11.041 11.056 11.074 11.056 11.018 11.061 10.849 10.947 11.054 11.010 11.075 11.017 11.008
+  samples e2e ms: 12.017 11.864 11.942 12.000 12.217 11.874 11.921 12.004 11.878 12.046 12.056 11.901 12.025 11.799 11.745 12.137 11.831 11.866 11.941 12.001
+rc=0
+### cones lib
+libSGM plain census  total 0.517 ms (min 0.514 max 0.533, n=20)  e2e 0.576 ms (min 0.545 max 0.593)
+  memory from baseline (GB): external in/out 0.0021, +construction 0.0063, after first execute 0.0986, lowest free seen 0.0986; libSGM own = 0.0965
+  quality: kept 89.8%, bad among kept 7.98% (|d - truth| > 2, after its median filter)
+  samples total ms: 0.523 0.533 0.516 0.519 0.516 0.518 0.516 0.517 0.531 0.520 0.515 0.517 0.514 0.518 0.515 0.528 0.515 0.516 0.514 0.515
+  samples e2e ms: 0.587 0.564 0.569 0.578 0.575 0.566 0.578 0.593 0.567 0.576 0.566 0.545 0.578 0.580 0.575 0.581 0.575 0.579 0.577 0.572
+rc=0
+### sw_1482x1000_d256 lib
+libSGM plain census  total 4.972 ms (min 4.842 max 5.153, n=20)  e2e 5.199 ms (min 4.984 max 5.374)
+  memory from baseline (GB): external in/out 0.0084, +construction 0.0461, after first execute 3.0870, lowest free seen 3.0870; libSGM own = 3.0786
+  samples total ms: 5.153 5.130 4.959 4.842 4.970 4.884 5.004 4.977 4.916 4.847 4.981 4.902 4.962 5.016 5.041 4.977 4.972 5.140 4.875 4.945
+  samples e2e ms: 4.984 5.217 5.374 5.249 5.222 5.291 5.169 5.163 5.124 5.183 5.283 5.227 5.232 5.189 5.120 5.242 5.179 5.199 5.156 5.154
+rc=0
+### cones W6
+  aggregation: 16 lanes x 4 disparities per path
+gpu W6  census 0.010  cost/memset 0.002  agg 0.162  wta+lr 0.023  total 0.196 ms (min 0.192 max 0.200, n=20)  agg 532.6 Gcell-upd/s  device 0.090 GB
+  samples total ms: 0.200 0.197 0.195 0.197 0.197 0.194 0.194 0.195 0.194 0.194 0.194 0.192 0.195 0.196 0.196 0.196 0.197 0.197 0.196 0.194
+  memory: requested 0.0905 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 0.0986 GB
+  e2e W6  pinned host images -> final disparity on host: 0.235 ms (min 0.227 max 0.240, n=20)
+  samples e2e ms: 0.235 0.235 0.236 0.235 0.234 0.234 0.240 0.234 0.235 0.234 0.227 0.236 0.237 0.238 0.236 0.235 0.235 0.234 0.235 0.235
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W8
+  aggregation: 32 lanes x 4 disparities per path
+gpu W8  census 0.041  cost/memset 0.002  agg 1.610  wta+lr 0.977  total 2.631 ms (min 2.590 max 2.665, n=20)  agg 942.5 Gcell-upd/s  device 1.553 GB
+  samples total ms: 2.632 2.610 2.632 2.632 2.623 2.596 2.631 2.639 2.596 2.648 2.625 2.631 2.652 2.612 2.614 2.665 2.600 2.590 2.638 2.611
+  memory: requested 1.5531 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 1.5666 GB
+  e2e W8  pinned host images -> final disparity on host: 2.881 ms (min 2.848 max 2.931, n=20)
+  samples e2e ms: 2.868 2.931 2.879 2.858 2.857 2.873 2.867 2.905 2.857 2.887 2.855 2.882 2.894 2.897 2.885 2.894 2.882 2.855 2.848 2.881
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_1482x1000_d256 W5
+  aggregation: 32 lanes x 8 disparities per path
+gpu W5  census 0.042  cost/memset 0.002  agg 4.460  wta+lr 1.932  total 6.434 ms (min 6.370 max 6.585, n=20)  agg 680.5 Gcell-upd/s  device 3.071 GB
+  samples total ms: 6.402 6.371 6.414 6.429 6.467 6.371 6.372 6.406 6.549 6.491 6.442 6.585 6.503 6.380 6.375 6.567 6.370 6.498 6.479 6.434
+  memory: requested 3.0707 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 3.0849 GB
+  e2e W5  pinned host images -> final disparity on host: 6.682 ms (min 6.631 max 6.899, n=20)
+  samples e2e ms: 6.694 6.743 6.648 6.648 6.899 6.728 6.674 6.683 6.680 6.651 6.791 6.664 6.679 6.682 6.683 6.697 6.645 6.631 6.747 6.670
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### motofull W8b
+  aggregation: 32 lanes x 8 disparities per path
+gpu W8b  census 0.154  cost/memset 0.002  agg 23.006  wta+lr 7.596  total 30.757 ms (min 30.145 max 31.366, n=20)  agg 527.7 Gcell-upd/s  device 12.283 GB
+  samples total ms: 31.258 31.070 31.166 30.905 30.318 30.725 30.504 30.744 30.699 30.401 31.246 31.366 30.605 30.783 30.810 30.537 30.757 30.711 30.145 31.111
+  memory: requested 12.2828 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 12.2956 GB
+  e2e W8b  pinned host images -> final disparity on host: 31.599 ms (min 30.981 max 32.430, n=20)
+  samples e2e ms: 31.516 31.083 31.325 31.277 32.016 31.416 32.347 31.599 31.584 32.184 31.596 31.757 31.999 31.507 32.108 31.321 32.430 31.853 30.981 31.683
+  quality: bad-2px 19.82% (left WTA, |d - truth| > 2, 5761176 px with truth > 0); after L-R check kept 83.1%, bad among kept 9.15%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### sw_1482x1000_d192 W5
+  aggregation: 32 lanes x 8 disparities per path
+gpu W5  census 0.042  cost/memset 0.002  agg 3.502  wta+lr 1.463  total 5.015 ms (min 4.946 max 5.111, n=20)  agg 649.9 Gcell-upd/s  device 2.312 GB
+  samples total ms: 5.046 5.111 4.956 5.016 4.946 4.995 5.058 5.017 5.061 5.015 4.966 5.092 5.082 4.989 4.971 4.968 4.981 4.951 4.992 5.061
+  memory: requested 2.3119 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 2.3257 GB
+  e2e W5  pinned host images -> final disparity on host: 5.297 ms (min 5.184 max 5.403, n=20)
+  samples e2e ms: 5.378 5.193 5.278 5.297 5.254 5.379 5.323 5.245 5.306 5.324 5.290 5.292 5.315 5.278 5.282 5.253 5.403 5.320 5.184 5.303
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### moto128 W8b
+  aggregation: 32 lanes x 4 disparities per path
+gpu W8b  census 0.041  cost/memset 0.002  agg 1.651  wta+lr 0.974  total 2.670 ms (min 2.637 max 2.714, n=20)  agg 919.1 Gcell-upd/s  device 1.553 GB
+  samples total ms: 2.683 2.655 2.699 2.672 2.672 2.659 2.659 2.637 2.674 2.670 2.670 2.683 2.649 2.675 2.714 2.659 2.667 2.665 2.667 2.656
+  memory: requested 1.5531 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 1.5666 GB
+  e2e W8b  pinned host images -> final disparity on host: 2.912 ms (min 2.886 max 2.930, n=20)
+  samples e2e ms: 2.918 2.905 2.896 2.905 2.914 2.910 2.917 2.929 2.930 2.905 2.907 2.910 2.908 2.886 2.918 2.930 2.930 2.912 2.900 2.930
+  quality: bad-2px 15.33% (left WTA, |d - truth| > 2, 1440244 px with truth > 0); after L-R check kept 88.1%, bad among kept 7.19%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+### cones W5
+  aggregation: 16 lanes x 4 disparities per path
+gpu W5  census 0.010  cost/memset 0.002  agg 0.181  wta+lr 0.023  total 0.215 ms (min 0.212 max 0.218, n=20)  agg 477.6 Gcell-upd/s  device 0.090 GB
+  samples total ms: 0.218 0.215 0.215 0.214 0.216 0.216 0.215 0.214 0.214 0.212 0.215 0.212 0.215 0.213 0.216 0.218 0.215 0.213 0.213 0.217
+  memory: requested 0.0905 GB (8.00 bytes/cell + 24.0 bytes/pixel); cudaMemGetInfo from baseline after warm-up 0.0986 GB
+  e2e W5  pinned host images -> final disparity on host: 0.248 ms (min 0.247 max 0.252, n=20)
+  samples e2e ms: 0.248 0.248 0.248 0.248 0.247 0.248 0.249 0.248 0.248 0.248 0.248 0.248 0.247 0.248 0.247 0.248 0.250 0.248 0.248 0.252
+  quality: bad-2px 15.02% (left WTA, |d - truth| > 2, 163321 px with truth > 0); after L-R check kept 88.6%, bad among kept 7.03%
+  check: ALL MATCH reference disparities (3/3 files)
+rc=0
+2385 MHz, 48
+# end 2026-12-17T02:40:24Z

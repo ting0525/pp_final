@@ -1,0 +1,10 @@
+srun: job 426506 queued and waiting for resources
+srun: job 426506 has been allocated resources
+# jobC 2026-12-17T16:47:27Z src sgm.cu 2044ab554998 binary 6b5967f48732 (build.sha256 verified) backend cuda host gpu4 job 426506 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 4c. motofull: three disparities
+RESULT motofull W5v disp-only : PASS
+RESULT motofull W5v2 disp-only : PASS
+RESULT motofull W9q disp-only : PASS
+RESULT motofull W9 disp-only : PASS
+RESULT motofull W9w disp-only : PASS
+## summary section 4c: PASS 5  FAIL 0  UNSUPPORTED 0

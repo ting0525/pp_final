@@ -1,0 +1,6 @@
+SASS W3: 384 instructions; largest backward-branch loop 0x0d10-0x1730: 163 instructions
+  top opcodes in loop: LOP3.LUT 35, VIMNMX.U32 24, SHF.R.U32.HI 18, IADD 11, MOV 10, LEA 8, POPC 8, ISETP.GE.AND 7, IMAD 5, LDG.E.64.CONSTANT 5, IMAD.SHL.U32 5, ISETP.GT.AND 3, SEL 3, LDC 2
+SASS W4: 384 instructions; largest backward-branch loop 0x0d90-0x16e0: 150 instructions
+  top opcodes in loop: LOP3.LUT 51, IADD 17, MOV 10, POPC 8, SHF.R.U32.HI 8, ISETP.GE.AND 7, PRMT 7, IMAD 5, LDG.E.64.CONSTANT 5, IMAD.SHL.U32 4, ISETP.GT.AND 3, SEL 3, IMAD.WIDE.U32 2, LEA 2
+SASS W5: 384 instructions; largest backward-branch loop 0x10e0-0x16f0: 98 instructions
+  top opcodes in loop: LOP3.LUT 11, MOV 9, POPC 8, SEL 8, HMNMX2 7, IADD 6, LDG.E.64.CONSTANT 5, HADD2 5, IADD.64 4, ISETP.GT.AND 4, PRMT 4, UMOV 3, ISETP.NE.U32.AND 3, ISETP.GE.AND 3

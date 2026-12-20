@@ -1,0 +1,5 @@
+srun: job 426476 queued and waiting for resources
+srun: job 426476 has been allocated resources
+srun: error: gpu4: task 0: Exited with exit code 1
+Command exited with non-zero status 1
+40.39 s

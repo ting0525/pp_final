@@ -1,0 +1,31 @@
+# jobC 2026-12-17T02:15:55Z src 4e215ace7b39 binary 6f63d3d650e0 host gpu4 job 425394 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 7b. compute-sanitizer memcheck
+SANITIZER memcheck W4t tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W4t edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W4t edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W4t edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5 tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5 edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5 edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5 edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W6 tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W6 edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W6 edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W6 edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5t tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5t edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5t edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5t edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W6t tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W6t edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W6t edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W6t edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W7 tiny : ok ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_257x9_d144_rand  257x9x144  cells 0.3M  version W7
+  UNSUPPORTED: no aggregation kernel for 16 lanes x Q=3 (D=144)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W7 edge/e_257x9_d144_rand : FAIL rc=255 
+SANITIZER memcheck W7 edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W7 edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+## summary section 7b: PASS 23  FAIL 1  UNSUPPORTED 0

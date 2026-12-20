@@ -1,0 +1,7 @@
+srun: job 425441 queued and waiting for resources
+srun: job 425441 has been allocated resources
+# jobC 2026-12-17T02:49:03Z src c51919b571ab binary 1e2d91570d84 host gpu4 job 425441 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 4a. moto128: L planes by sha256 (32 lanes x 4)
+RESULT moto128 W5  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+RESULT moto128 W5v  : PASS aggregation: 32 lanes x 4 disparities per path 結果：13 個正確，0 個錯誤
+## summary section 4a: PASS 2  FAIL 0  UNSUPPORTED 0

@@ -1,0 +1,177 @@
+srun: job 426085 queued and waiting for resources
+srun: job 426085 has been allocated resources
+# jobC 2026-12-17T09:57:02Z src sgm_hip.cpp 8b8364494c81 binary 121a47f40ecd host gpu4 job 426085 gpu No devices were found
+## 8. vector census loads at the boundary: W5 (control), W5v, W5v2
+RESULT edge2/e_265x13_d192_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W5 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d192_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W5v --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W5v --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5v --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d192_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W5v2 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W5v2 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5v2 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v2 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_257x9_d132_rand  257x9x132  cells 0.3M  version W5v
+  aggregation: 32 lanes x 8 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v  census 0.014  cost/memset 0.010  agg 0.140  wta+lr 0.031  total 0.195 ms (min 0.195 max 0.195, n=1)  agg 17.5 Gcell-upd/s  device 0.002 GB
+  samples total ms: 0.195
+  memory: requested 0.0025 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1699 GB
+  e2e W5v  pinned host images -> final disparity on host: 0.242 ms (min 0.242 max 0.242, n=1)
+  samples e2e ms: 0.242
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v edge/e_257x9_d132_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_257x9_d196_rand  257x9x196  cells 0.5M  version W5v
+  aggregation: 32 lanes x 8 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v  census 0.014  cost/memset 0.010  agg 0.140  wta+lr 0.032  total 0.196 ms (min 0.196 max 0.196, n=1)  agg 25.9 Gcell-upd/s  device 0.004 GB
+  samples total ms: 0.196
+  memory: requested 0.0037 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1699 GB
+  e2e W5v  pinned host images -> final disparity on host: 0.241 ms (min 0.241 max 0.241, n=1)
+  samples e2e ms: 0.241
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v edge/e_257x9_d196_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge2/e_265x13_d192_rand  265x13x192  cells 0.7M  version W5v
+  aggregation: 32 lanes x 8 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v  census 0.014  cost/memset 0.010  agg 0.145  wta+lr 0.033  total 0.202 ms (min 0.202 max 0.202, n=1)  agg 36.4 Gcell-upd/s  device 0.005 GB
+  samples total ms: 0.202
+  memory: requested 0.0054 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1720 GB
+  e2e W5v  pinned host images -> final disparity on host: 0.246 ms (min 0.246 max 0.246, n=1)
+  samples e2e ms: 0.246
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v edge2/e_265x13_d192_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge2/e_265x13_d252_rand  265x13x252  cells 0.9M  version W5v
+  aggregation: 32 lanes x 8 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v  census 0.014  cost/memset 0.010  agg 0.146  wta+lr 0.033  total 0.202 ms (min 0.202 max 0.202, n=1)  agg 47.6 Gcell-upd/s  device 0.007 GB
+  samples total ms: 0.202
+  memory: requested 0.0070 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1741 GB
+  e2e W5v  pinned host images -> final disparity on host: 0.248 ms (min 0.248 max 0.248, n=1)
+  samples e2e ms: 0.248
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v edge2/e_265x13_d252_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge2/e_265x13_d256_rand  265x13x256  cells 0.9M  version W5v
+  aggregation: 32 lanes x 8 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v  census 0.014  cost/memset 0.010  agg 0.145  wta+lr 0.032  total 0.201 ms (min 0.201 max 0.201, n=1)  agg 48.6 Gcell-upd/s  device 0.007 GB
+  samples total ms: 0.201
+  memory: requested 0.0071 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1741 GB
+  e2e W5v  pinned host images -> final disparity on host: 0.248 ms (min 0.248 max 0.248, n=1)
+  samples e2e ms: 0.248
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v edge2/e_265x13_d256_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_257x9_d256_rand  257x9x256  cells 0.6M  version W5v
+  aggregation: 16 lanes x 16 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v  census 0.014  cost/memset 0.010  agg 0.595  wta+lr 0.032  total 0.650 ms (min 0.650 max 0.650, n=1)  agg 8.0 Gcell-upd/s  device 0.005 GB
+  samples total ms: 0.650
+  memory: requested 0.0048 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1720 GB
+  e2e W5v  pinned host images -> final disparity on host: 0.700 ms (min 0.700 max 0.700, n=1)
+  samples e2e ms: 0.700
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v edge/e_257x9_d256_rand --lanes 16 : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_257x9_d132_rand  257x9x132  cells 0.3M  version W5v2
+  aggregation: 32 lanes x 8 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v2  census 0.014  cost/memset 0.010  agg 0.141  wta+lr 0.031  total 0.196 ms (min 0.196 max 0.196, n=1)  agg 17.4 Gcell-upd/s  device 0.002 GB
+  samples total ms: 0.196
+  memory: requested 0.0025 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1699 GB
+  e2e W5v2  pinned host images -> final disparity on host: 0.242 ms (min 0.242 max 0.242, n=1)
+  samples e2e ms: 0.242
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v2 edge/e_257x9_d132_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_257x9_d196_rand  257x9x196  cells 0.5M  version W5v2
+  aggregation: 32 lanes x 8 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v2  census 0.014  cost/memset 0.010  agg 0.142  wta+lr 0.032  total 0.197 ms (min 0.197 max 0.197, n=1)  agg 25.5 Gcell-upd/s  device 0.004 GB
+  samples total ms: 0.197
+  memory: requested 0.0037 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1699 GB
+  e2e W5v2  pinned host images -> final disparity on host: 0.245 ms (min 0.245 max 0.245, n=1)
+  samples e2e ms: 0.245
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v2 edge/e_257x9_d196_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge2/e_265x13_d192_rand  265x13x192  cells 0.7M  version W5v2
+  aggregation: 32 lanes x 8 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v2  census 0.014  cost/memset 0.010  agg 0.148  wta+lr 0.033  total 0.204 ms (min 0.204 max 0.204, n=1)  agg 35.8 Gcell-upd/s  device 0.005 GB
+  samples total ms: 0.204
+  memory: requested 0.0054 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1720 GB
+  e2e W5v2  pinned host images -> final disparity on host: 0.247 ms (min 0.247 max 0.247, n=1)
+  samples e2e ms: 0.247
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v2 edge2/e_265x13_d192_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge2/e_265x13_d252_rand  265x13x252  cells 0.9M  version W5v2
+  aggregation: 32 lanes x 8 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v2  census 0.014  cost/memset 0.010  agg 0.147  wta+lr 0.033  total 0.204 ms (min 0.204 max 0.204, n=1)  agg 47.2 Gcell-upd/s  device 0.007 GB
+  samples total ms: 0.204
+  memory: requested 0.0070 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1741 GB
+  e2e W5v2  pinned host images -> final disparity on host: 0.249 ms (min 0.249 max 0.249, n=1)
+  samples e2e ms: 0.249
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v2 edge2/e_265x13_d252_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge2/e_265x13_d256_rand  265x13x256  cells 0.9M  version W5v2
+  aggregation: 32 lanes x 8 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v2  census 0.014  cost/memset 0.010  agg 0.147  wta+lr 0.033  total 0.204 ms (min 0.204 max 0.204, n=1)  agg 47.9 Gcell-upd/s  device 0.007 GB
+  samples total ms: 0.204
+  memory: requested 0.0071 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1741 GB
+  e2e W5v2  pinned host images -> final disparity on host: 0.249 ms (min 0.249 max 0.249, n=1)
+  samples e2e ms: 0.249
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v2 edge2/e_265x13_d256_rand : FAIL rc=255 
+========= COMPUTE-SANITIZER
+data /home/pp26s052/sgm/data/edge/e_257x9_d256_rand  257x9x256  cells 0.6M  version W5v2
+  aggregation: 16 lanes x 16 disparities per path
+  device AMD Radeon AI PRO R9700 (gfx1201), 32 CUs, wave 32, LDS/block 65536, mem 34.2 GB
+gpu W5v2  census 0.014  cost/memset 0.010  agg 0.596  wta+lr 0.032  total 0.652 ms (min 0.652 max 0.652, n=1)  agg 8.0 Gcell-upd/s  device 0.005 GB
+  samples total ms: 0.652
+  memory: requested 0.0048 GB (8.00 bytes/cell + 24.0 bytes/pixel); hipMemGetInfo from baseline after warm-up 0.1720 GB
+  e2e W5v2  pinned host images -> final disparity on host: 0.695 ms (min 0.695 max 0.695, n=1)
+  samples e2e ms: 0.695
+  check: ALL MATCH reference disparities (3/3 files)
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v2 edge/e_257x9_d256_rand --lanes 16 : FAIL rc=255 
+## summary section 8: PASS 27  FAIL 12  UNSUPPORTED 0
+srun: error: gpu4: task 0: Exited with exit code 1

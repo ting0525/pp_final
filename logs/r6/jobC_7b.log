@@ -1,0 +1,13 @@
+srun: job 425429 queued and waiting for resources
+srun: job 425429 has been allocated resources
+# jobC 2026-12-17T02:39:58Z src bd5553355195 binary 8db1a262afaa host gpu4 job 425429 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 7b. compute-sanitizer memcheck
+SANITIZER memcheck W8 tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W8 edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W8 edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W8 edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W8b tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W8b edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W8b edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W8b edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+## summary section 7b: PASS 8  FAIL 0  UNSUPPORTED 0

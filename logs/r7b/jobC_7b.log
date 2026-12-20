@@ -1,0 +1,9 @@
+srun: job 425457 queued and waiting for resources
+srun: job 425457 has been allocated resources
+# jobC 2026-12-17T02:56:27Z src 1df29d7c6b4e binary be7db382506c host gpu4 job 425457 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 7b. compute-sanitizer memcheck
+SANITIZER memcheck W5v2 tiny : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5v2 edge/e_257x9_d144_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5v2 edge/e_17x13_d256_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5v2 edge/e_1x1_d4_const : ok ERROR SUMMARY: 0 errors
+## summary section 7b: PASS 4  FAIL 0  UNSUPPORTED 0

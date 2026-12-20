@@ -1,0 +1,16 @@
+# jobC 2026-12-17T02:15:15Z src 4e215ace7b39 binary 6f63d3d650e0 host gpu4 job 425390 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 4c. motofull: three disparities
+RESULT motofull W0 disp-only : PASS
+RESULT motofull W1 disp-only : PASS
+RESULT motofull W2 disp-only : PASS
+RESULT motofull W3 disp-only : PASS
+RESULT motofull W3s disp-only : PASS
+RESULT motofull W4 disp-only : PASS
+RESULT motofull W0t disp-only : PASS
+RESULT motofull W4t disp-only : PASS
+RESULT motofull W5 disp-only : PASS
+RESULT motofull W6 disp-only : PASS
+RESULT motofull W5t disp-only : PASS
+RESULT motofull W6t disp-only : PASS
+RESULT motofull W7 disp-only : PASS
+## summary section 4c: PASS 13  FAIL 0  UNSUPPORTED 0

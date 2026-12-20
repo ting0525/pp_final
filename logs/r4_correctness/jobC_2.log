@@ -1,0 +1,32 @@
+srun: job 425385 queued and waiting for resources
+srun: job 425385 has been allocated resources
+# jobC 2026-12-17T02:12:21Z src 4e215ace7b39 binary 6f63d3d650e0 host gpu4 job 425385 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 2. C++ CPU reference vs Python reference (C, S, census, three disparities)
+RESULT edge/e_40x9_d128_ramp cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_257x9_d144_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_40x24_d144_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_8x9_d16_ramp cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_17x13_d16_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_40x7_d16_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_7x11_d16_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_9x8_d16_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_33x20_d192_ramp cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_64x48_d256_const cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_17x13_d256_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_1x1_d4_const cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_9x1_d4_ramp cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_1x9_d4_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_9x7_d4_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_17x13_d64_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_17x13_d68_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT edge/e_3x2_d8_rand cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT tiny cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT cones cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT teddy cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT moto128 cpu  : PASS  結果：7 個正確，0 個錯誤
+RESULT moto144 cpu  : PASS  結果：7 個正確，0 個錯誤
+## summary section 2: PASS 27  FAIL 0  UNSUPPORTED 0

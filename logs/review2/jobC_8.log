@@ -1,0 +1,59 @@
+srun: job 425861 queued and waiting for resources
+srun: job 425861 has been allocated resources
+# jobC 2026-12-17T08:26:05Z src 1df29d7c6b4e binary be7db382506c host gpu4 job 425861 gpu NVIDIA GeForce RTX 5090, 595.112.07
+## 8. vector census loads at the boundary: W5 (control), W5v, W5v2
+RESULT edge2/e_265x13_d192_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W5  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W5 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d192_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W5v  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W5v --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W5v --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5v --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d192_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d252_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d132_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d196_rand W5v2  : PASS aggregation: 32 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_40x9_d128_ramp W5v2 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d128_rand W5v2 --lanes 16 : PASS aggregation: 16 lanes x 8 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge/e_257x9_d256_rand W5v2 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+RESULT edge2/e_265x13_d256_rand W5v2 --lanes 16 : PASS aggregation: 16 lanes x 16 disparities per path 結果：13 個正確，0 個錯誤
+SANITIZER memcheck W5v edge/e_257x9_d132_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5v edge/e_257x9_d196_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5v edge2/e_265x13_d192_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5v edge2/e_265x13_d252_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5v edge2/e_265x13_d256_rand : ok ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+unknown argument W5v
+usage: sgm <datadir> <version> [reps>0] [--dump outdir] [--block 32..256, multiple of 32] [--lanes 8|16|32] [--noref]
+       sgm selftest
+  the three reference disparities (disp_left/right/final.i16) must exist in datadir unless --noref;
+  exit 0 = ran and matched (or --noref), 3 = mismatch, 64 = bad arguments / unsupported, 1 = bad input files
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v edge/e_257x9_d256_rand --lanes 16 : FAIL rc=255 
+SANITIZER memcheck W5v2 edge/e_257x9_d132_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5v2 edge/e_257x9_d196_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5v2 edge2/e_265x13_d192_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5v2 edge2/e_265x13_d252_rand : ok ERROR SUMMARY: 0 errors
+SANITIZER memcheck W5v2 edge2/e_265x13_d256_rand : ok ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+unknown argument W5v2
+usage: sgm <datadir> <version> [reps>0] [--dump outdir] [--block 32..256, multiple of 32] [--lanes 8|16|32] [--noref]
+       sgm selftest
+  the three reference disparities (disp_left/right/final.i16) must exist in datadir unless --noref;
+  exit 0 = ran and matched (or --noref), 3 = mismatch, 64 = bad arguments / unsupported, 1 = bad input files
+========= Error: Target application terminated before first instrumented API call
+SANITIZER memcheck W5v2 edge/e_257x9_d256_rand --lanes 16 : FAIL rc=255 
+## summary section 8: PASS 37  FAIL 2  UNSUPPORTED 0
+srun: error: gpu4: task 0: Exited with exit code 1
