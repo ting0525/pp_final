@@ -86,11 +86,11 @@ def run_verify():
     out_w_self = run_cmd(["./build/sgm_w", "selftest"], "sgm_w_selftest")
     w_ok = "selftest: PASS" in out_w_self
 
-    print(f"  {'Check Item':<36} | {'Status':<8} | {'Details'}")
-    print(f"  {'-' * 36}-+-{'-' * 8}-+-{'-' * 38}")
-    print(f"  {'Unit Tests (6-px DP + Synthetic)':<36} | {C_GREEN}{'PASS' if unit_ok else 'FAIL':<8}{C_RESET} | Hand-calc & synthetic match")
-    print(f"  {'GPU V1c vs. CPU V0 (1482x1000x128)':<36} | {C_GREEN}{'PASS' if v1c_ok else 'FAIL':<8}{C_RESET} | census/S/dispL/R/LR all diff = 0")
-    print(f"  {'GPU W-Series Selftest (paths/atomic)':<36} | {C_GREEN}{'PASS' if w_ok else 'FAIL':<8}{C_RESET} | Path cover + 64b atomic + WTA OK")
+    print(f"  {'Check Item':<38} | {'Status':<8} | {'Details'}")
+    print(f"  {'-' * 38}-+-{'-' * 8}-+-{'-' * 38}")
+    print(f"  {'Unit Tests (6-px DP + Synthetic)':<38} | {C_GREEN}{'PASS' if unit_ok else 'FAIL':<8}{C_RESET} | Hand-calc & synthetic match")
+    print(f"  {'GPU On-the-fly vs. CPU Ref (1.9M px)':<38} | {C_GREEN}{'PASS' if v1c_ok else 'FAIL':<8}{C_RESET} | census/S/dispL/R/LR all diff = 0")
+    print(f"  {'GPU 8-Dir Parallel Selftest (atomic)':<38} | {C_GREEN}{'PASS' if w_ok else 'FAIL':<8}{C_RESET} | Path cover + 64b atomic + WTA OK")
 
 
 def collect_cpu():
@@ -102,7 +102,7 @@ def collect_cpu():
         "cpu_v0",
     )
     t_v0 = parse_float(out_v0, "total_ms")
-    rows.append(("V0  (CPU 1T)", "Scalar reference (Golden)", t_v0, None, "15.88% / 7.68%"))
+    rows.append(("CPU-1T-Ref", "Single-thread scalar (Golden)", t_v0, None, "err 15.88%/7.68%"))
 
     out_v4 = run_cmd(
         ["./build/sgm_cpu", "--version", "v4", "--threads", "8", "--left", LEFT, "--right", RIGHT,
@@ -111,25 +111,25 @@ def collect_cpu():
     )
     t_v4 = parse_float(out_v4, "total_ms")
     v4_ok = parse_kv(out_v4, "diff_dispLR") == "0"
-    rows.append(("V4  (CPU 8T)", "OpenMP + 64-way AVX-512", t_v4, None, "diff=0" if v4_ok else "DIFF!"))
+    rows.append(("CPU-8T-AVX", "8-thread OpenMP + 64-way AVX-512", t_v4, None, "diff=0" if v4_ok else "DIFF!"))
     return rows, t_v0
 
 
 def collect_v_series():
-    print(f"  {C_DIM}Running Tim's GPU V-Series (v1a..v1c, v2a..v2c, v3, v3c)...{C_RESET}", flush=True)
+    print(f"  {C_DIM}Running Shared-S GPU versions (8-pass & 4-pass merged)...{C_RESET}", flush=True)
     v_specs = [
-        ("v1a", [], "8-pass, 4B/4B baseline"),
-        ("v1b", [], "8-pass, 1B C / 2B S (-61% mem)"),
-        ("v1c", [], "8-pass, On-the-fly Census (-73% mem)"),
-        ("v2a", ["--K", "1", "--Wb", "4"], "4-pass merged, 1 row/launch"),
-        ("v2b", ["--K", "8", "--Wb", "32"], "4-pass merged + Halo tile"),
-        ("v2c", [], "4-pass merged + grid.sync()"),
-        ("v3",  ["--K", "8", "--Wb", "32"], "V2b + On-the-fly Census"),
-        ("v3c", [], "V2c + On-the-fly (Barrier 43.8%)"),
+        ("v1a", [], "8Pass-4B4B",   "8-pass, int32 C & int32 S (base)"),
+        ("v1b", [], "8Pass-1B2B",   "8-pass, uint8 C / uint16 S (-61%)"),
+        ("v1c", [], "8Pass-NoCost", "8-pass, On-the-fly Census (-73%)"),
+        ("v2a", ["--K", "1", "--Wb", "4"], "4Pass-PerRow", "4-pass merged, 1 row/launch"),
+        ("v2b", ["--K", "8", "--Wb", "32"], "4Pass-Halo",   "4-pass merged + trapezoid halo"),
+        ("v2c", [], "4Pass-Coop",   "4-pass merged + grid.sync()"),
+        ("v3",  ["--K", "8", "--Wb", "32"], "4Pass-HaloNC", "Halo tile + On-the-fly Census"),
+        ("v3c", [], "4Pass-CoopNC", "grid.sync() + NoCost (Stall 44%)"),
     ]
     rows = []
     t_v1a = None
-    for ver, extra, desc in v_specs:
+    for ver, extra, label, desc in v_specs:
         out = run_cmd(
             ["./build/sgm_gpu", "--version", ver, "--left", LEFT, "--right", RIGHT,
              "--D", "128", *extra, "--warmup", "3", "--iters", "10", "--gt", GT, "--gt-scale", "1"],
@@ -140,24 +140,24 @@ def collect_v_series():
         mem_mb = mem_b / (1024.0 * 1024.0) if mem_b else None
         if ver == "v1a":
             t_v1a = ms
-        rows.append((f"{ver.upper():<3} (GPU-V)", desc, ms, mem_mb, "Full pipeline"))
+        rows.append((label, desc, ms, mem_mb, "Full pipeline"))
     return rows, t_v1a
 
 
 def collect_w_series(include_libsgm=True):
-    print(f"  {C_DIM}Running Chiu's GPU W-Series (W0..W5v2, W9w) + libSGM...{C_RESET}", flush=True)
+    print(f"  {C_DIM}Running Direction-Parallel GPU versions + libSGM...{C_RESET}", flush=True)
     w_specs = [
-        ("W0",   "1-warp reg, cost table + 2B S"),
-        ("W1",   "1-warp reg, on-the-fly + 2B S"),
-        ("W2",   "Write-only 8x1B L (sequential)"),
-        ("W3",   "Write-only 8x1B L (1-launch 8-dir)"),
-        ("W5",   "W3 + half2 packed DP"),
-        ("W5v2", "W5 + 16B vec load (Best W)"),
-        ("W9w",  "2B S + 64-bit atomicAdd parallel"),
+        ("W0",   "1Warp-Base",   "1-warp reg, cost table + 2B S"),
+        ("W1",   "1Warp-NoCost", "1-warp reg, on-the-fly + 2B S"),
+        ("W2",   "8Dir-1BL-Seq", "Write-only 8x1B L (sequential)"),
+        ("W3",   "8Dir-1BL-Par", "Write-only 8x1B L (8-dir parallel)"),
+        ("W5",   "8Dir-half2",   "8-dir parallel + half2 packed DP"),
+        ("W5v2", "8Dir-VecBest", "half2 + 16B vec load (Fastest)"),
+        ("W9w",  "Atomic-2BS",   "2B S + 64-bit atomicAdd parallel"),
     ]
     rows = []
     t_w0 = None
-    for ver, desc in w_specs:
+    for ver, label, desc in w_specs:
         out = run_cmd(["./build/sgm_w", W_DIR, ver, "10", "--noref"], f"gpu_{ver}")
         m_tot = re.search(r"total\s+([0-9.]+)\s+ms", out)
         m_e2e = re.search(r"final disparity on host:\s+([0-9.]+)\s+ms", out)
@@ -167,7 +167,7 @@ def collect_w_series(include_libsgm=True):
         mem_mb = float(m_mem.group(1)) * 1024.0 if m_mem else None
         if ver == "W0":
             t_w0 = ms_e2e
-        rows.append((f"{ver:<4}(GPU-W)", desc, ms_e2e, mem_mb, f"kernel {ms_kernel:.2f}ms"))
+        rows.append((label, desc, ms_e2e, mem_mb, f"kernel {ms_kernel:.2f}ms"))
 
     if include_libsgm and (ROOT / "build" / "bench_libsgm").exists():
         out_lib = run_cmd(
@@ -195,9 +195,9 @@ def print_bench_table(rows, ref_ms, ref_label):
         mem_str = f"{mem_mb:6.0f}MB" if mem_mb is not None else "       -"
         spd = f"{ref_ms / ms:6.2f}x" if (ref_ms and ms) else "       -"
         color = ""
-        if "V1C" in ver or "W5v2" in ver:
+        if "NoCost" in ver or "VecBest" in ver:
             color = C_GREEN + C_BOLD
-        elif "V3C" in ver or "V2B" in ver:
+        elif "Coop" in ver or "Halo" in ver:
             color = C_YELLOW
         elif "libSGM" in ver:
             color = C_CYAN + C_BOLD
@@ -236,11 +236,11 @@ def run_special():
     err_4p = parse_float(out_4p, "bad2_lr_pct")
     err_8p = parse_float(out_8p, "bad2_lr_pct")
 
-    print(f"  [A] 170-SM Wave Quantization (V2b, K=16, agg_vert_diag):")
+    print(f"  [A] 170-SM Wave Quantization (4-Pass Halo Tile, K=16, agg_vert_diag):")
     print(f"      Wb=8 (186 blocks = 2 waves on 170 SMs) : {t_w8:6.2f} ms")
     print(f"      Wb=9 (165 blocks = 1 wave  on 170 SMs) : {C_GREEN}{t_w9:6.2f} ms  ({wave_gain:+.1f}% faster!){C_RESET}")
     print()
-    print(f"  [B] Speed vs. Accuracy Tradeoff (V1c, Motorcycle Half):")
+    print(f"  [B] Speed vs. Accuracy Tradeoff (8-Pass On-the-Fly, Motorcycle Half):")
     print(f"      4-Path (H + V only) : {t_4p:6.2f} ms  |  L-R bad-2px = {err_4p:.2f}%  ({t_8p/t_4p:.2f}x faster)")
     print(f"      8-Path (+ Diagonals): {t_8p:6.2f} ms  |  L-R bad-2px = {err_8p:.2f}%  (error {err_4p - err_8p:+.2f}%)")
 
@@ -260,11 +260,11 @@ def main():
     ).strip()
 
     titles = {
-        "all": "NTHU PP Final Demo — ALL Experiments (V-Series + W-Series + libSGM)",
+        "all": "Group 35 Final Demo — ALL SGM Experiments (Shared-S + 8-Dir Parallel + libSGM)",
         "verify": "Demo 1/5 — Correctness Verification (100% Bit-Exact 0-diff)",
-        "cpu": "Demo 2/5 — CPU Baseline (V0 Scalar vs. V4 8T AVX-512)",
-        "v": "Demo 3/5 — Tim's GPU V-Series (Compression + On-the-fly + 4-Pass Merge)",
-        "w": "Demo 4/5 — Chiu's GPU W-Series (1-Warp Reg + 1B L + half2) & libSGM",
+        "cpu": "Demo 2/5 — CPU Baseline (Single-Thread Scalar vs. 8-Thread AVX-512)",
+        "v": "Demo 3/5 — Shared-S GPU Optimization (Compression, On-the-Fly & 4-Pass Merge)",
+        "w": "Demo 4/5 — Direction-Parallel GPU (1-Warp Reg, 1B L, half2, Atomic) & libSGM",
         "special": "Demo 5/5 — Special Microarchitecture & Accuracy Experiments",
     }
     header(titles[args.part])
@@ -281,13 +281,13 @@ def main():
         rows, t_v0 = collect_cpu()
         print_bench_table(rows, t_v0, "vs V0")
     elif args.part == "v":
-        header("Tim's GPU V-Series Benchmark")
+        header("Shared-S GPU Benchmark (8-Pass Compression vs. 4-Pass Merged)")
         rows, t_v1a = collect_v_series()
-        print_bench_table(rows, t_v1a, "vs V1A")
+        print_bench_table(rows, t_v1a, "vs Base")
     elif args.part == "w":
-        header("Chiu's GPU W-Series & libSGM Benchmark")
+        header("Direction-Parallel GPU & libSGM Benchmark")
         rows, t_w0 = collect_w_series(include_libsgm=True)
-        print_bench_table(rows, t_w0, "vs W0")
+        print_bench_table(rows, t_w0, "vs Base")
     elif args.part == "special":
         run_special()
     else:
