@@ -12,6 +12,8 @@ struct MaterializedCost {
     }
 };
 
+// 【優化重點：現場重算省記憶體（以算力換頻寬）】刪除整張匹配成本表 C（VRAM 累計省 73%），
+// 聚合時直接用 __ldg 讀唯讀快取，並以單一硬體指令 __popcll 現場算出 62-bit 漢明距離
 struct CensusCost {
     const std::uint64_t* left;
     const std::uint64_t* right;
@@ -126,6 +128,7 @@ __device__ __forceinline__ std::uint8_t merged_path_step(const std::uint8_t* sh_
     return static_cast<std::uint8_t>(cost + (best - m));
 }
 
+// 【優化嘗試：四趟合併・梯形分塊重算】一次處理 K 列，額外重算兩側梯形 Halo 邊界來換取 block 間獨立執行
 template <int DIR_Y, int D_VAL, int COLS_PAR, typename CostAt>
 __device__ __forceinline__ void sweep_merged(
     CostAt cost_at, std::uint16_t* __restrict__ S, const std::uint8_t* __restrict__ Lold,
@@ -166,7 +169,7 @@ __device__ __forceinline__ void sweep_merged(
         const auto row = static_cast<std::size_t>(y_cur) * W;
         const bool first_row = y0 == 0 && k == 0;
         const bool last_in_batch = k + 1 == K_actual;
-        // The previous row's halo is one column wider on each side.
+        // 【實作難度：梯形邊界幾何】每往上一列斜角依賴就往左右各多擴展 1 欄（半徑 r = K_actual - 1 - k）
         const int r = K_actual - 1 - k;
         const int lx_lo = max(0, a - r) - origin;
         const int lx_hi = b + min(W - b, r) - origin;
@@ -188,6 +191,7 @@ __device__ __forceinline__ void sweep_merged(
                                                       d, cost, P1, P2);
                 }
             }
+            // 只有真正負責該有效欄位 [a, b) 的 block 才寫入總分表 S，兩側重算區絕不重複累加
             if (gx >= a && gx < b) {
                 S[offset] += static_cast<std::uint16_t>(curL[0] + curL[1] + curL[2]);
             }

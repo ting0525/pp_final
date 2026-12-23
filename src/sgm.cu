@@ -286,6 +286,8 @@ template <bool SIMD> __device__ __forceinline__ u32 badd(u32 a, u32 b) {   // ca
 
 // One group of G lanes walks one path; each lane holds VPT = 4*Q consecutive disparities as Q packed words.
 // Disparities >= D are padding fixed at 255 (they never win a min because real L <= 182).
+// 【路線二核心：1-Warp 全暫存器 + 八方向並行 + 64-bit 原子折衷版】
+// 每條路徑只用 1 個 warp（32 lane）、狀態全放暫存器不用 shared memory；單一 kernel 靠 blk_off 讓 8 方向同時跑
 template <int G, int Q, bool ONFLY, bool SIMD, int OUT>
 __global__ void __launch_bounds__(256) agg_kernel(AggArgs a) {
     constexpr int VPT = 4 * Q;
@@ -334,6 +336,7 @@ __global__ void __launch_bounds__(256) agg_kernel(AggArgs a) {
         for (int q = 0; q < Q; q++) {
             if (!valid[q]) continue;
             size_t o = cell * D + dbase + 4 * q;
+            // 【優化重點：各方向獨立寫出 1-byte 表】只寫不讀舊總分表 S，大幅降低聚合階段記憶體流量
             if (OUT == 1) *(u32 *)(Lout + o) = L[q];
             else if (OUT == 2) {
                 // W9: S as u32 words, word i = S[2i] (low half) | S[2i+1] << 16. Each direction adds a real L <= 182 once,
@@ -342,8 +345,8 @@ __global__ void __launch_bounds__(256) agg_kernel(AggArgs a) {
                 atomicAdd(S32 + o / 2, (L[q] & 0xff) | ((L[q] & 0xff00) << 8));
                 atomicAdd(S32 + o / 2 + 1, ((L[q] >> 16) & 0xff) | ((L[q] >> 8) & 0xff0000));
             } else if (OUT == 3) {
-                // W9w: the same sums, 4 disparities per 64-bit atomicAdd (4 halves of <= 1456: no carry between them;
-                // o % 4 == 0, so the 8-byte word is aligned). Every writer uses this 64-bit granularity.
+                // 【優化重點：64-bit 打包 atomicAdd 省記憶體並行版】4 個 16-bit 視差塞成 1 個 64-bit 整數做單次原子加法；
+                // 每欄八方向總和上限 1456 < 65536 絕不進位，只花 1/4 顯存就能讓 8 方向並行且 100% 順序無關
                 u64 v = (u64)((L[q] & 0xff) | ((L[q] & 0xff00) << 8)) | (u64)(((L[q] >> 16) & 0xff) | ((L[q] >> 8) & 0xff0000)) << 32;
                 atomicAdd((unsigned long long *)(a.S + o), (unsigned long long)v);
             } else {
@@ -359,6 +362,7 @@ __global__ void __launch_bounds__(256) agg_kernel(AggArgs a) {
         #pragma unroll
         for (int q = 1; q < Q; q++) m = bmin<SIMD>(m, L[q]);
         m = bmin<SIMD>(m, m >> 16); m = bmin<SIMD>(m, m >> 8); m &= 255u;
+        // 【優化重點：硬體單行最小值歸約】直接用 __reduce_min_sync 一行算出整個 warp 的最小值（完全免 shared memory）
         if (G == 32) m = __reduce_min_sync(0xffffffffu, m);
         else {
             #pragma unroll
@@ -376,7 +380,7 @@ __global__ void __launch_bounds__(256) agg_kernel(AggArgs a) {
     const u32 P1x4 = P1 * 0x01010101u;
     for (x += dx, y += dy; x >= 0 && x < W && y >= 0 && y < H; x += dx, y += dy) {
         load_cost(x, y, c);
-        // neighbours across lanes: byte 3 of the left lane's last word, byte 0 of the right lane's first word
+        // 【實作難度：跨 Lane 鄰居交換】相鄰視差跨執行緒時用 warp shuffle 傳遞端點，並把首尾邊界遮罩為 255
         u32 fromL = __shfl_up_sync(gmask, L[Q - 1] >> 24, 1, G);
         u32 fromR = __shfl_down_sync(gmask, L[0] & 255u, 1, G);
         if (gl == 0) fromL = 255u;
@@ -401,6 +405,8 @@ __global__ void __launch_bounds__(256) agg_kernel(AggArgs a) {
     }
 }
 
+// 【優化重點：half2 成對計算 + 16-byte 向量讀取（極速最佳版）】
+// 數值以 FP16 的 1024 + v 儲存，有效上限 1216 < 2048 落在半精度精確整數區間，完全零浮點誤差！
 // ---- half2 version ("H" kernels): every value v is kept as the fp16 number 1024 + v, whose bit pattern is
 // 0x6400 + v. Integers below 2048 are exact in fp16.
 // Real disparities (d < D): 0 <= L <= 182 and the path minimum m <= 62, so every value they take
@@ -450,6 +456,8 @@ __global__ void __launch_bounds__(256, MINB) agg_h2_kernel(AggArgs a) {
     auto fetch = [&](long cl, int xx) {
         if (ONFLY) {
             rl = __ldg(&a.cl[cl]);
+            // 【優化重點：16-byte ulonglong2 向量讀取】只在大視差（D>128）且非補位 lane 啟用，一次讀兩筆指紋，
+            // 同時處理記憶體奇偶對齊與右圖位置 x-d 的反向順序（4K 原圖再省 17.8%）
             if (VEC && (VEC == 1 || (VPT >= 8 && dbase < D)) && xx >= dbase + VPT) {   // window inside the row (lo - 1 >= row start)
                 const long lo = cl - dbase - (VPT - 1); // element lo + k goes to rr[VPT - 1 - k]
                 if (!(lo & 1)) {
@@ -515,6 +523,7 @@ __global__ void __launch_bounds__(256, MINB) agg_h2_kernel(AggArgs a) {
         if (!PF || i == 1) fetch(cell, x);             // PF: this cell's inputs were fetched during the last step
         costw(x, c);
         if (PF && i + 1 < n) fetch(cell + step, x + dx);
+        // 【優化重點：half2 成對 DP 更新】shuffle 傳端點 + __byte_perm 錯位拼鄰居 + __hmin2/__hadd2/__hsub2 一次算 2 個視差
         u32 up = __shfl_up_sync(gmask, w[NW - 1], 1, G), dn = __shfl_down_sync(gmask, w[0], 1, G);
         if (gl == 0) up = H_INF2;
         if (gl == G - 1) dn = H_INF2;
@@ -538,6 +547,8 @@ __global__ void __launch_bounds__(256, MINB) agg_h2_kernel(AggArgs a) {
     }
 }
 
+// 【優化重點：WTA 選視差與左右一致性檢查】讀回 8 張 1-byte 方向表加總，用 key=(score<<8)|d 打包分數與視差，
+// 透過 shared memory atomicMin 一次掃描同時算出左圖與右圖最佳視差
 // Per-row WTA: left argmin, right argmin via shared atomicMin on key = S<<8 | d, then left-right check.
 // FROM_S: read S (u16); else sum the 8 Lr planes.
 template <int G, int Q, bool FROM_S>

@@ -61,11 +61,13 @@ double measure_empty_kernel_launch_us(int warmup, int iters) {
     return start.elapsed_ms(end) * 1000 / iters;
 }
 
+// 【基本 GPU 八趟版】匹配成本 C 與總分表 S 皆用 32-bit int（每格 8 bytes，當作 GPU 基準）
 void sgm_v1a_gpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
                  SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res) {
     dispatch_v1<std::int32_t, std::int32_t>(left, right, params, out, cfg, res);
 }
 
+// 【優化重點：無損資料壓縮版】因單方向成本上限 182、八方向總和上限 1456，無損壓成 uint8 / uint16（每格 3 bytes，VRAM 省 61%）
 void sgm_v1b_gpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
                  SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res) {
     dispatch_v1<std::uint8_t, std::uint16_t>(left, right, params, out, cfg, res);

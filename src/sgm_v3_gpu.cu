@@ -60,6 +60,7 @@ void run_v3(const GrayImage& left, const GrayImage& right, const SgmParams& para
         launch_vert_diag, launch_horiz);
 }
 
+// 【優化重點：八趟現場重算省記憶體版】不配置匹配成本表 C，直接透過 CensusCost 在聚合迴圈內現場重算成本
 template <int D_VAL>
 __global__ void aggregate_v1c_path_kernel(const std::uint64_t* __restrict__ censusL,
                                           const std::uint64_t* __restrict__ censusR,
@@ -114,6 +115,7 @@ __global__ void aggregate_v1c_path_kernel(const std::uint64_t* __restrict__ cens
         const int best = min(min(p_same, m + P2), min(p_m1, p_p1));
         row = static_cast<std::size_t>(y) * W;
         offset = (row + x) * D_VAL + d;
+        // 現場呼叫 CensusCost（__ldg + __popcll）算出當前格匹配成本，完全不碰大表 C
         const int cur_cost = cost_at(row, x, d, offset);
         curL = static_cast<std::uint8_t>(cur_cost + (best - m));
         S[offset] += static_cast<std::uint16_t>(curL);

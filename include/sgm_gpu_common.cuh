@@ -17,6 +17,7 @@ inline constexpr int directions[][2] = {
     {1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}
 };
 
+// 【優化重點：Warp 內最小值歸約】用 __shfl_down_sync 跨 lane 交換找最小值，完全不佔用 shared memory
 static __device__ __forceinline__ int warp_min(int value) {
     for (int delta = 16; delta > 0; delta /= 2) {
         value = min(value, __shfl_down_sync(0xffffffffu, value, delta));
@@ -24,10 +25,12 @@ static __device__ __forceinline__ int warp_min(int value) {
     return value;
 }
 
+// 【優化起點：基本 GPU 八趟版】每條掃描路徑交給一個 CUDA block，各執行緒負責一個視差 d
 template <typename CostT, typename SumT, int D_VAL>
 static __global__ void aggregate_v1_kernel(const CostT* __restrict__ C, SumT* __restrict__ S,
                                           int W, int H, int dx, int dy, int P1, int P2) {
     constexpr int NUM_WARPS = D_VAL / 32;
+    // 【實作難度：雙緩衝隔離新舊狀態】開兩份緩衝區交替讀寫避免 race condition，左右各加 1 格哨兵省去邊界 if 判斷
     __shared__ int sh_L[2][D_VAL + 2];
     __shared__ int warp_mins[2][NUM_WARPS];
 
@@ -60,6 +63,7 @@ static __global__ void aggregate_v1_kernel(const CostT* __restrict__ C, SumT* __
     }
     __syncthreads();
 
+    // 【實作難度：Ping-Pong 推進路徑】prev_b 唯讀上一格、cur_b 寫入目前格，每像素只靠單次 __syncthreads() 同步
     int prev_b = 0;
     for (x += dx, y += dy; x >= 0 && x < W && y >= 0 && y < H; x += dx, y += dy) {
         const int cur_b = prev_b ^ 1;

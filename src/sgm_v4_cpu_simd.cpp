@@ -33,6 +33,7 @@ void add_paths(__m256i values, std::uint16_t* sum) {
     _mm512_storeu_si512(sum, _mm512_add_epi16(_mm512_loadu_si512(sum), paths));
 }
 
+// 【CPU 加速對照：64-way AVX-512 向量化】一次計算 64 個 8-bit 路徑成本，再分兩組各 32 筆擴展成 16-bit 加進總分表 S
 void aggregate_step_simd(const std::uint8_t* cost, const std::uint8_t* previous,
                          std::uint8_t* current, std::uint16_t* sum, int D, int P1, int P2) {
     auto minima = _mm512_load_si512(previous);
@@ -90,6 +91,7 @@ void aggregate_direction(int width, int height, int dx, int dy, const SgmParams&
         first[-1] = first[D] = second[-1] = second[D] = pad_cost;
 
         #ifdef _OPENMP
+        // 【CPU 多核心分工】8 執行緒動態領取路徑（每次 16 條），平衡斜角路徑長短不一的工作量
         #pragma omp for schedule(dynamic, 16)
         #endif
         for (std::int64_t route = 0; route < top_routes + side_routes; ++route) {

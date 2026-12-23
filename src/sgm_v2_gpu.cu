@@ -54,6 +54,7 @@ void run_v2(const GrayImage& left, const GrayImage& right, const SgmParams& para
 
 }  // namespace
 
+// 【優化嘗試：四趟合併・逐列啟動版】強制 K=1，每掃一列就重新啟動一次 kernel（半尺寸上下共 2000 次 launch）
 void sgm_v2a_gpu(const GrayImage& left, const GrayImage& right, const SgmParams& params,
                  SgmOutputs* out, const GpuBenchConfig& cfg, GpuBenchResult& res) {
     auto single_row = cfg;

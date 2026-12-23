@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NTHU Parallel Programming Final Project — Modular Readable Live Demo Runner
+NTHU Parallel Programming Final Project — Modular Readable Live Demo Runne
 Usage:
   python3 scripts/demo_all.py [--part all|verify|cpu|v|w|special]
 Full raw output is saved to results/demo_<part>.log for auditing.
@@ -291,8 +291,7 @@ def main():
     elif args.part == "special":
         run_special()
     else:
-        run_verify()
-        header("2. Main Benchmark: All Versions on Motorcycle Half (1482x1000, D=128, 8p)")
+        header("Main Benchmark: All Versions on Motorcycle Half (1482x1000, D=128, 8p)")
         r_cpu, t_v0 = collect_cpu()
         r_v, _ = collect_v_series()
         r_w, _ = collect_w_series(include_libsgm=True)
